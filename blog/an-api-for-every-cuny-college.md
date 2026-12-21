@@ -38,7 +38,7 @@ The federal IPEDS id doesn't save you either: the Graduate Center and four of th
 
 I also wrote seven **[Agent Skills](https://cuny.apievangelist.com/skills/)** that let an AI agent answer questions about CUNY by calling these sources directly: resolving a college's keys, enrollment, outcomes, finding which colleges offer a program, searching Academic Works, finding research datasets, and finding an API CUNY already publishes. Which CUNY colleges offer an open nursing program is one SODA query today; 48 programs come back.
 
-The gateway at `api.cuny.apievangelist.com` is designed but not deployed yet. For now the skills, and anyone else, call the sources directly.
+**Update, later the same day:** the operations bound to NY Open Data are now live on the [NYC API](https://nyc.apievangelist.com/api/), at `https://api.nyc.apievangelist.com/cuny/colleges/<college>/...`: 136 of them, mirrored weekly from data.ny.gov, with the same free key as the rest of New York. The Academic Works and WordPress operations still call their sources directly.
 
 ## Research, not just administration
 

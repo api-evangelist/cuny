@@ -8,8 +8,8 @@ info:
     name: CC BY-NC-SA 4.0
     url: https://creativecommons.org/licenses/by-nc-sa/4.0/
 servers:
-- url: https://api.cuny.apievangelist.com
-  description: Planned. Not deployed; call the x-source endpoints directly.
+- url: https://api.nyc.apievangelist.com/cuny
+  description: 'Live for every operation bound to NY Open Data (x-source kind soda), from a weekly mirror. Others: call x-source directly.'
 security:
 - apiKey: []
 components:
@@ -18,7 +18,7 @@ components:
       type: apiKey
       in: header
       name: x-api-key
-      description: A free key, as on the NYC API. Planned with the gateway.
+      description: A free key from https://api.nyc.apievangelist.com/keys (GitHub sign-in; 1,000 calls a day).
 paths:
   /colleges/bmcc:
     get:

@@ -12,7 +12,7 @@
  "servers": [
   {
    "url": "https://api.cuny.apievangelist.com/ny-uhmt",
-   "description": "Planned"
+   "description": "Planned, once the network agrees to an API"
   }
  ],
  "security": [

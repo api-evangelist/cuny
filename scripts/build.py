@@ -214,9 +214,9 @@ def openapi(c, ops):
             "info": {"title": f"{c['name']} API", "version": "0.1.0",
                      "description": f"Design-first API for {c['name']} (CUNY). Each operation names the public source it is bound to in x-source; x-status is bound (a public source answers), partial, gap (no public source holds it) or design (a workflow with no API today).",
                      "license": {"name": "CC BY-NC-SA 4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}},
-            "servers": [{"url": "https://api.cuny.apievangelist.com", "description": "Planned. Not deployed; call the x-source endpoints directly."}],
+            "servers": [{"url": "https://api.nyc.apievangelist.com/cuny", "description": "Live for every operation bound to NY Open Data (x-source kind soda), from a weekly mirror. Others: call x-source directly."}],
             "security": [{"apiKey": []}],
-            "components": {"securitySchemes": {"apiKey": {"type": "apiKey", "in": "header", "name": "x-api-key", "description": "A free key, as on the NYC API. Planned with the gateway."}}},
+            "components": {"securitySchemes": {"apiKey": {"type": "apiKey", "in": "header", "name": "x-api-key", "description": "A free key from https://api.nyc.apievangelist.com/keys (GitHub sign-in; 1,000 calls a day)."}}},
             "paths": paths}
 
 
@@ -277,7 +277,7 @@ for c in manifest["colleges"]:
         b = BADGE[o["status"]]
         s = o["source"]
         if s["kind"] == "soda":
-            src = f'<a href="https://data.ny.gov/d/{s["dataset"]}">NY Open Data {s["dataset"]}</a>' + (f' · {s["rows"]:,} rows' if s.get("rows") else "")
+            src = f'<a href="https://data.ny.gov/d/{s["dataset"]}">NY Open Data {s["dataset"]}</a>' + (f' · {s["rows"]:,} rows' if s.get("rows") else "") + (f' · <b><a href="https://api.nyc.apievangelist.com/cuny{o["path"]}">live</a></b>' if o["status"] == "bound" else "")
         elif s["kind"] == "oai-pmh":
             src = f'<a href="{s["url"]}?verb=ListSets">Academic Works OAI-PMH</a> <code>{s["params"].get("set") or s.get("filter")}</code>'
         elif s["kind"] == "wordpress":
@@ -298,7 +298,7 @@ for c in manifest["colleges"]:
 <div class="stat"><b>{cnt.get('design',0)}</b><span>design only</span></div></div></div></div>
 <section><div class="wrap"><div class="section-head"><div class="k">The API</div><h2>{html.escape(c['name'])} API</h2>
 <p class="muted">Each operation is designed in the shared shape and bound to the public endpoint that already holds the data.
-The gateway at <code>api.cuny.apievangelist.com</code> is planned, not deployed, so for now the source links are what you call.
+Every operation bound to NY Open Data answers live on the <a href="https://nyc.apievangelist.com/api/">NYC API</a> at <code>https://api.nyc.apievangelist.com/cuny/colleges/…</code>, from a weekly mirror, with a free key. The others link to their source.
 Contract: <a href="openapi.yaml">openapi.yaml</a> · <a href="openapi.json">openapi.json</a>.</p></div>
 <div class="tablewrap"><table><thead><tr><th>Operation</th><th>Status</th><th>Schema</th><th>Source</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div></div></section>
 <section><div class="wrap"><div class="section-head"><div class="k">Keys</div><h2>One college, many names</h2>
@@ -419,7 +419,7 @@ description: {title}. {when}
 
 # {title}
 
-Part of [CUNY Exploration]({SITE}/skills/). Read-only. Calls public CUNY sources directly; no key needed.
+Part of [CUNY Exploration]({SITE}/skills/). Read-only. Calls public CUNY sources directly; no key needed. The NY Open Data parts are also served in the designed shape at `https://api.nyc.apievangelist.com/cuny/colleges/<slug>/<enrollment|retention|programs|employees|state-aid>` with a free key from https://api.nyc.apievangelist.com/keys, sent as `x-api-key`.
 
 ## When to use
 

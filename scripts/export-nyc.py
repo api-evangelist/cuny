@@ -1,0 +1,106 @@
+"""Export the CUNY college APIs into the NYC API (api.nyc.apievangelist.com/cuny/...).
+
+Writes, into the sibling nyc repo:
+  data/bindings-cuny.json        one binding per (college, operation) bound to NY Open Data (data.ny.gov)
+  cuny/openapi/cuny-colleges.yaml the same operations, schemas inlined, so the NYC route builder
+                                  can read parameters, kind and record shape
+Only SODA-bound operations go: Academic Works (OAI-PMH) and WordPress stay direct sources on
+cuny.apievangelist.com, since the NYC mirror only copies Socrata datasets.
+Run after scripts/build.py.  python3 scripts/export-nyc.py [path-to-nyc-repo]
+"""
+import json, os, sys, pathlib, re, yaml, datetime
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+NYC = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ROOT.parent / "nyc")
+os.chdir(ROOT)
+HOST = "https://data.ny.gov"
+M = json.load(open("data/manifest.json"))
+COMMONS = {f.stem: json.load(open(f)) for f in pathlib.Path("commons").glob("*.json")}
+DS_NAME = {"irqs-74ez": "CUNY University Campus Locations", "487n-fp4r": "CUNY Enrollment Trends by College",
+           "ba86-tr5c": "CUNY Retention and Graduation Rates", "28gk-bu58": "CUNY Programs",
+           "95p4-ep6e": "CUNY Employee Headcount", "c7f2-hjqd": "Excelsior Scholarship Recipients by College (HESC)"}
+OWNER = {"c7f2-hjqd": "HESC"}
+
+# designed field -> source column, per dataset (from each commons schema's x-source map)
+COLLEGE_FIELDS = {"name": "campus", "type": {"$column": "college_or_institution_type", "$map": {
+                      "Senior Colleges": "Senior College", "Comprehensive Colleges": "Comprehensive College",
+                      "Community Colleges": "Community College", "Graduate Colleges": "Graduate and Professional School",
+                      "Honors Colleges": "Honors College"}}, "website": "campus_website",
+                  "address": "address", "city": "city", "zip": "zip", "lat": "lat", "long": "long"}
+SCHEMA_OF = {"listEnrollment": "enrollment-record", "listRetention": "retention-record", "listPrograms": "program",
+             "listEmployees": "employee-headcount", "listStateAid": "state-aid-award", "getCollege": "college"}
+FILTERS = {  # query parameters each list operation accepts (exact match on a source column)
+    "listEnrollment": {"fallTerm": "fall_term", "enrollmentType": "enrollment_type_description"},
+    "listRetention": {"fallTerm": "fall_term", "measure": "record_type_description"},
+    "listPrograms": {"cip": "cip_2020_code", "award": "award_name", "measure": "record_type", "period": "period"},
+    "listEmployees": {"year": "year"},
+    "listStateAid": {"academicYear": "academic_year"},
+}
+
+
+def inline(schema):
+    """The schema with no $ref and no x- keys, type first (the NYC route builder reads it as text)."""
+    s = {k: v for k, v in schema.items() if not k.startswith("x-") and not k.startswith("$")}
+    if "properties" in s:
+        s["properties"] = {k: inline(COMMONS[v["$ref"][:-5]]) if "$ref" in v else inline(v) for k, v in s["properties"].items()}
+    out = {"type": s.pop("type")} if "type" in s else {}
+    out.update(s)
+    return out
+
+
+def camel(slug):
+    return "".join(p.capitalize() for p in slug.split("-"))
+
+
+bindings, paths = [], {}
+for c in M["colleges"]:
+    for o in c["operations"]:
+        src = o["source"]
+        if o["status"] != "bound" or src.get("kind") != "soda" or o["method"] != "get":
+            continue
+        ds = src["dataset"]
+        schema = COMMONS[SCHEMA_OF[o["operationId"]]]
+        if o["operationId"] == "getCollege":
+            fields = {"slug": {"$value": c["slug"]}, **COLLEGE_FIELDS}
+        else:
+            fields = dict(schema["x-source"]["map"])
+        b = {"operationId": o["operationId"] + camel(c["slug"]), "method": "GET", "path": o["path"],
+             "status": "bound", "domain": "cuny", "dataset": ds, "host": HOST,
+             "datasetName": DS_NAME[ds], "owner": OWNER.get(ds, "CUNY"), "fields": fields,
+             "filters": FILTERS.get(o["operationId"], {}), "where": src["where"],
+             "note": f"{c['name']}, from NY Open Data {ds} (data.ny.gov). Designed at https://cuny.apievangelist.com/{c['slug']}/"}
+        bindings.append(b)
+        rec = inline(schema)
+        if o["many"]:
+            body = {"type": "object", "properties": {"data": {"type": "array", "items": rec}, "meta": {"type": "object"}, "links": {"type": "object"}}}
+            params = [{"name": k, "in": "query", "schema": {"type": "string"}} for k in FILTERS.get(o["operationId"], {})] + \
+                     [{"name": "limit", "in": "query", "schema": {"type": "integer", "maximum": 1000}}, {"name": "cursor", "in": "query", "schema": {"type": "string"}}]
+        else:
+            body, params = {"type": "object", "properties": {"data": rec, "meta": {"type": "object"}, "links": {"type": "object"}}}, []
+        paths[o["path"]] = {"get": {"operationId": b["operationId"], "summary": f"{c['name']}: {o['summary']}", "tags": [c["name"]],
+                                    **({"parameters": params} if params else {}),
+                                    "responses": {"200": {"description": "OK", "content": {"application/json": {"schema": body}}}}}}
+
+# every college at once, from the campus dataset
+slug_map = {c["keys"]["openDataNames"]["campus"]: c["slug"] for c in M["colleges"] if c["keys"]["openDataNames"].get("campus")}
+bindings.append({"operationId": "listColleges", "method": "GET", "path": "/colleges", "status": "bound", "domain": "cuny",
+                 "dataset": "irqs-74ez", "host": HOST, "datasetName": DS_NAME["irqs-74ez"], "owner": "CUNY",
+                 "fields": {"slug": {"$column": "campus", "$map": slug_map}, **COLLEGE_FIELDS},
+                 "filters": {"type": "college_or_institution_type", "city": "city"}, "where": None,
+                 "note": "Every CUNY college and school, from NY Open Data irqs-74ez. slug is the key the per-college routes use."})
+paths["/colleges"] = {"get": {"operationId": "listColleges", "summary": "Every CUNY college and school", "tags": ["CUNY"],
+    "parameters": [{"name": "type", "in": "query", "schema": {"type": "string"}}, {"name": "city", "in": "query", "schema": {"type": "string"}},
+                   {"name": "limit", "in": "query", "schema": {"type": "integer"}}],
+    "responses": {"200": {"description": "OK", "content": {"application/json": {"schema": {"type": "object", "properties": {
+        "data": {"type": "array", "items": inline(COMMONS["college"])}, "meta": {"type": "object"}, "links": {"type": "object"}}}}}}}}}
+
+api = {"openapi": "3.1.0", "info": {"title": "CUNY colleges (served by the NYC API)", "version": "0.1.0",
+       "description": "Generated by cuny.apievangelist.com scripts/export-nyc.py. Each college's API is designed at https://cuny.apievangelist.com/<college>/; these are its operations bound to NY Open Data (data.ny.gov), served at https://api.nyc.apievangelist.com/cuny."},
+       "servers": [{"url": "https://api.nyc.apievangelist.com/cuny"}], "paths": dict(sorted(paths.items()))}
+(NYC / "cuny" / "openapi").mkdir(parents=True, exist_ok=True)
+open(NYC / "cuny" / "openapi" / "cuny-colleges.yaml", "w").write(
+    "# GENERATED by cuny.apievangelist.com scripts/export-nyc.py: edit the CUNY repo, not this file.\n" +
+    yaml.safe_dump(api, sort_keys=False, allow_unicode=True, width=200))
+json.dump({"generated": datetime.date.today().isoformat(), "source": "https://github.com/api-evangelist/cuny (scripts/export-nyc.py)",
+           "operations": bindings}, open(NYC / "data" / "bindings-cuny.json", "w"), indent=1)
+print(f"{len(bindings)} CUNY bindings over {len({b['dataset'] for b in bindings})} data.ny.gov datasets -> {NYC}")

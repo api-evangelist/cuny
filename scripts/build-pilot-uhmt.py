@@ -44,7 +44,7 @@ api = {"openapi": "3.1.0",
      "x-status says how each operation is served today. Station metadata and quality are published by API Evangelist. Readings stay with the network: "
      "its data policy asks users to register, limits use to non-commercial purposes and requires citation, so a served observations API waits for the network's agreement. Cite: " + CITE),
    "license": {"name": "CC BY-NC-SA 4.0 (this contract and the station metadata). Readings: the network's data policy", "url": "https://crest.cuny.edu/uhmt/data.html"}},
- "servers": [{"url": "https://api.cuny.apievangelist.com/ny-uhmt", "description": "Planned"}],
+ "servers": [{"url": "https://api.cuny.apievangelist.com/ny-uhmt", "description": "Planned, once the network agrees to an API"}],
  "security": [{"apiKey": []}],
  "components": {"securitySchemes": {"apiKey": {"type": "apiKey", "in": "header", "name": "x-api-key"}}},
  "paths": {

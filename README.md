@@ -12,6 +12,7 @@
 - **`commons/`:** 16 shared JSON Schemas that every college API `$ref`s, plus the college key crosswalk.
 - **`skills/`:** 7 Agent Skills (`SKILL.md`) that call the public sources directly.
 - **`inventory/` and `research/`:** the CUNY API inventory, and the research data that's ready to become an API. The sources for these are in `docs/`.
+- **Live API:** every operation bound to NY Open Data is served by the NYC API at `https://api.nyc.apievangelist.com/cuny/...`. `scripts/export-nyc.py` writes the bindings and the contract into the sibling nyc repo.
 - **`blog/`:** the posts are listed in `blog/posts.json`, and the Markdown sits next to it.
 - **`data/`:**
   - `colleges.json`: the hand-kept registry, with every name each source uses
