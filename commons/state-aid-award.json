@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuny.apievangelist.com/commons/state-aid-award.json",
+  "title": "State aid award",
+  "type": "object",
+  "properties": {
+    "academicYear": {
+      "type": "string"
+    },
+    "program": {
+      "type": "string"
+    },
+    "tapCollegeCode": {
+      "type": "string"
+    },
+    "recipients": {
+      "type": "integer"
+    },
+    "dollars": {
+      "type": "number"
+    }
+  },
+  "x-source": {
+    "dataset": "c7f2-hjqd",
+    "map": {
+      "academicYear": "academic_year",
+      "program": "scholarship_name",
+      "tapCollegeCode": "tap_college_code",
+      "recipients": "scholarship_headcount",
+      "dollars": "scholarship_dollars"
+    }
+  }
+}

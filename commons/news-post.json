@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuny.apievangelist.com/commons/news-post.json",
+  "title": "News post",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "date": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "link": {
+      "type": "string",
+      "format": "uri"
+    },
+    "excerpt": {
+      "type": "string"
+    }
+  },
+  "x-source": {
+    "kind": "wordpress",
+    "path": "/wp-json/wp/v2/posts"
+  }
+}

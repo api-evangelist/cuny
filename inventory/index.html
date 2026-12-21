@@ -1,0 +1,299 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>CUNY API Inventory · CUNY Exploration</title>
+<meta name="description" content="What CUNY already publishes as APIs, across its colleges, research centers and shared systems."><link rel="canonical" href="https://cuny.apievangelist.com/inventory/">
+<meta property="og:title" content="CUNY API Inventory · CUNY Exploration"><meta property="og:description" content="What CUNY already publishes as APIs, across its colleges, research centers and shared systems.">
+<meta property="og:url" content="https://cuny.apievangelist.com/inventory/"><meta property="og:site_name" content="CUNY Exploration">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%232f5bb7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css"></head><body><div class="nav"><div class="wrap" style="display:flex;align-items:center;gap:18px;height:58px;flex-wrap:wrap">
+<a class="brand" href="/"><span class="dot"></span>CUNY Exploration</a>
+<a class="link" href="/#colleges">Colleges</a><a class="link" href="/inventory/">API inventory</a>
+<a class="link" href="/research/">Research data</a><a class="link" href="/commons/">Commons</a>
+<a class="link" href="/skills/">Skills</a><a class="link" href="/blog/">Blog</a>
+<span style="flex:1"></span><a class="link ghost" href="https://nyc.apievangelist.com/">NYC Exploration ↗</a></div></div><div class="dhead"><div class="wrap"><h1>CUNY API Inventory</h1><p class="lead muted">What CUNY already publishes as APIs, across its colleges, research centers and shared systems.</p></div></div><section class="plain"><div class="wrap md"><p>The bar for this inventory is deliberately low: <strong>anything
+published as an API counts</strong>, official or not. These are the
+building blocks the <a href="https://academic-research.apievangelist.com/">APIs for Academic Research</a> playbook
+aims to amplify and evolve.</p>
+<p><strong>How it was compiled:</strong></p>
+<ul>
+<li>Searches across CUNY-wide systems, the 11 senior colleges, the 7
+community colleges, Macaulay and SPS, and the graduate and professional
+schools.</li>
+<li>A sweep of 891 <code>*.cuny.edu</code> hostnames from public
+certificate logs.</li>
+<li>Checks of GitHub, Hugging Face, Zenodo, re3data, ROR and
+OpenAlex.</li>
+</ul>
+<p>Every entry was checked live on November 4, 2026, using read-only
+requests, unless it's marked <em>unverified</em>.</p>
+<h2 id="at-a-glance">At a glance</h2>
+<ul>
+<li><strong>AI and developer APIs.</strong> CUNY is ahead of most
+universities here. The CUNY AI Lab publishes a model API, an MCP server
+and open-source client libraries.</li>
+<li><strong>Open data APIs.</strong> CUNY publishes enrollment,
+retention and graduation, programs, degrees and campus data through New
+York's open data portal.</li>
+<li><strong>Scholarship APIs.</strong> Academic Works exposes every
+campus's scholarship, and Manifold has an open API for
+publications.</li>
+<li><strong>The gaps.</strong> There's no single place that lists any of
+this, and almost nothing exposes <strong>research data</strong> as an
+API. The research centers and archives publish tools and data with no
+API behind them.</li>
+</ul>
+<h2 id="1-ai-and-developer-apis">1. AI and developer APIs</h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Unit</th>
+<th>Kind</th>
+<th>Access</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://ailab.gc.cuny.edu/docs/api-keys/">CAIL Model
+API</a>: OpenAI-compatible model listing and chat completions, plus a <a
+href="https://ailab.gc.cuny.edu/models">model registry</a> and a
+sandbox</td>
+<td>CUNY AI Lab (Graduate Center)</td>
+<td>REST</td>
+<td>Personal key after CUNY sign-in</td>
+<td>Docs and registry are live. <em>The base URL is shown only after
+sign-in and is unverified.</em></td>
+</tr>
+<tr>
+<td>Kale Deploy MCP server</td>
+<td>CUNY AI Lab</td>
+<td>MCP (remote, OAuth)</td>
+<td>Sign-in, scope <code>cail:deploy</code></td>
+<td>The endpoint answers with a standard OAuth challenge, and its
+protected-resource metadata is published. Schemas are in <a
+href="https://github.com/CUNY-AI-Lab/cail-deploy">cail-deploy</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/CUNY-AI-Lab">CUNY AI Lab on GitHub</a>:
+47 repositories, including client, identity and sandbox libraries and an
+npm package</td>
+<td>CUNY AI Lab</td>
+<td>Source code and SDKs</td>
+<td>Open</td>
+<td>Live</td>
+</tr>
+<tr>
+<td>Brightspace Valence API</td>
+<td>CUNY-wide learning management system</td>
+<td>REST</td>
+<td>OAuth2 / app key</td>
+<td><code>brightspace.cuny.edu/d2l/api/versions/</code> returns version
+JSON</td>
+</tr>
+<tr>
+<td><a href="https://apps.ccny.cuny.edu/">Apps@CCNY</a>: "a PHP
+framework and API to … build and maintain apps that use CCNY's data
+sources"</td>
+<td>City College</td>
+<td>Internal API</td>
+<td>Sign-in</td>
+<td>Live</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-open-data-apis">2. Open data APIs</h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Unit</th>
+<th>Kind</th>
+<th>Access</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eight CUNY datasets on <a href="https://data.ny.gov/">NY Open
+Data</a>: campus locations, enrollment, retention and graduation,
+programs, degrees, employee headcount</td>
+<td>CUNY</td>
+<td>Socrata SODA REST</td>
+<td>Open</td>
+<td>For example, <a
+href="https://data.ny.gov/resource/ba86-tr5c.json">retention and
+graduation</a> returns JSON</td>
+</tr>
+<tr>
+<td>CUNY Service Corps and "Community Connect: Bronx" datasets on <a
+href="https://opendata.cityofnewyork.us/">NYC Open Data</a></td>
+<td>Lehman College / CUNY Service Corps</td>
+<td>Socrata SODA REST</td>
+<td>Open</td>
+<td>Listed in the NYC catalog API</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-research-and-scholarship-apis">3. Research and scholarship
+APIs</h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Unit</th>
+<th>Kind</th>
+<th>Access</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://academicworks.cuny.edu/">CUNY Academic Works</a>:
+one repository with a set per campus. It includes Graduate Center
+dissertations, Public Health theses, the CUNY Law Review, Labor and
+Urban Studies, Macaulay, BMCC bulletins, Bronx yearbooks and finding
+aids, Hostos journals, LaGuardia archives, open course materials and
+Brooklyn College galleries</td>
+<td>CUNY Libraries</td>
+<td>OAI-PMH</td>
+<td>Open</td>
+<td><a
+href="https://academicworks.cuny.edu/do/oai/?verb=ListSets">ListSets</a>
+returns XML</td>
+</tr>
+<tr>
+<td><a href="https://cuny.manifoldapp.org/">CUNY Manifold</a>: open
+digital publications and course texts, including community-college
+editions</td>
+<td>Graduate Center</td>
+<td>JSON:API</td>
+<td>Open</td>
+<td><a href="https://cuny.manifoldapp.org/api/v1/projects">Projects</a>
+returns JSON</td>
+</tr>
+<tr>
+<td>Library systems (Ex Libris Alma REST and Primo)</td>
+<td>Office of Library Services</td>
+<td>REST (vendor)</td>
+<td>Key issued by OLS; Primo limited to CUNY IP addresses</td>
+<td><a href="https://ols-support.cuny.edu/systems/alma/api">Alma</a>, <a
+href="https://ols-support.cuny.edu/systems/primo/apis">Primo</a></td>
+</tr>
+<tr>
+<td>CUNY in the scholarly registries: Crossref (485 DOIs), ROR (CUNY
+plus 24 child records), OpenAlex</td>
+<td>Described by third parties</td>
+<td>REST</td>
+<td>Open</td>
+<td><a href="https://api.crossref.org/members/14919">Crossref member
+14919</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-website-content-apis">4. Website content APIs</h2>
+<p>Open WordPress JSON APIs, which serve web pages and posts rather than
+research data:</p>
+<ul>
+<li><strong>Central and the Graduate Center:</strong> <a
+href="https://www.cuny.edu/wp-json/">CUNY</a> and the <a
+href="https://asrc.gc.cuny.edu/wp-json/">Advanced Science Research
+Center</a>.</li>
+<li><strong>Senior colleges:</strong> <a
+href="https://openlab.citytech.cuny.edu/wp-json/">City Tech OpenLab</a>,
+Baruch, Brooklyn, Queens, Medgar Evers.</li>
+<li><strong>Community colleges and Macaulay:</strong> BMCC, LaGuardia,
+Bronx, Guttman, Macaulay.</li>
+<li><strong>Graduate and professional schools:</strong> Public Health
+(including the <a
+href="https://www.cunyurbanfoodpolicy.org/wp-json/">Urban Food Policy
+Institute</a>), the School of Law, Labor and Urban Studies.</li>
+<li><strong>Research centers:</strong> John Jay's <a
+href="https://datacollaborativeforjustice.org/wp-json/">Data
+Collaborative for Justice</a>.</li>
+</ul>
+<h2 id="5-probably-has-an-api-but-it-isnt-reachable-unverified">5.
+Probably has an API, but it isn't reachable (unverified)</h2>
+<ul>
+<li><strong>ArchivesSpace</strong> at Baruch, Staten Island, the
+Graduate Center library, Hunter (Centro), Brooklyn, Kingsborough and
+Medgar Evers, and the CUNY archives. All refuse automated requests.</li>
+<li><strong>The CUNY Academic Commons</strong>, which runs on WordPress
+and BuddyPress. It sits behind a captcha.</li>
+<li><strong>The CUNY Digital History Archive</strong>, which runs on
+Omeka. It sits behind a bot check.</li>
+<li><strong>A Graduate Center New Media Lab archive</strong> on Omeka S.
+It answers <code>"API is disabled"</code>.</li>
+<li><strong>A GitLab at the School of Professional Studies</strong> and
+<strong>the CUNY HPC Center.</strong> Neither could be reached.</li>
+</ul>
+<h2 id="6-public-data-tools-with-no-api-yet">6. Public data tools with
+no API yet</h2>
+<p>These are the strongest candidates for the playbook. Each one already
+publishes valuable data to people, but not to software.</p>
+<ul>
+<li><strong>Center for Urban Research (Graduate Center):</strong> <a
+href="https://redistrictingandyou.org/">Redistricting &amp; You</a>, the
+<a href="https://www.urbanresearchmaps.org/">CUNY Mapping Service</a>,
+and the <a href="https://www.censushardtocountmaps2020.us/">Census 2020
+Hard to Count Map</a>.</li>
+<li><strong>Newmark Graduate School of Journalism:</strong> the
+community and ethnic media maps for NYC, New York State and LGBTQ
+media.</li>
+<li><strong>LaGuardia &amp; Wagner Archives</strong> (LaGuardia
+Community College).</li>
+<li><strong>Dominican Studies Institute library database</strong> (City
+College).</li>
+</ul>
+<h2 id="7-open-source-and-community-built">7. Open source and
+community-built</h2>
+<ul>
+<li><strong>Graduate Center open source:</strong>
+<ul>
+<li><a
+href="https://github.com/cuny-academic-commons/commons-in-a-box">Commons
+In A Box</a> and 39 other repositories from the CUNY Academic
+Commons.</li>
+<li><a href="https://github.com/GCDigitalFellows">GC Digital
+Fellows</a>, 73 repositories of data and API workshops.</li>
+<li><a href="https://github.com/ManifoldScholar">Manifold</a>.</li>
+</ul></li>
+<li><strong>Built by students:</strong> at least five unofficial
+CUNYfirst APIs, such as <a
+href="https://github.com/CUNYSuite/CunyFirstAPI">CUNYSuite/CunyFirstAPI</a>
+and <a
+href="https://github.com/QuaziH/CUNYfirst-API">QuaziH/CUNYfirst-API</a>,
+plus bootcamp APIs from BMCC. This is clear demand for data CUNY doesn't
+yet serve.</li>
+<li><strong>On GitHub:</strong> 177 organizations match "cuny",
+including CUNY Libraries, the CUNY AI Lab, the Journalism School and
+Public Health. None publishes an OpenAPI, GraphQL or MCP specification
+yet.</li>
+<li><strong>Hugging Face:</strong> an organization named for the City
+College of New York exists. <em>It's unverified as official.</em></li>
+</ul>
+<h2 id="not-found">Not found</h2>
+<ul>
+<li><strong>No front door:</strong> there's no university-wide developer
+portal or API catalog.</li>
+<li><strong>No research data:</strong> nothing from the Advanced Science
+Research Center or its core facilities.</li>
+<li><strong>No other API technologies</strong> anywhere probed: no IIIF,
+SPARQL, GraphQL, Dataverse, CKAN, GeoServer or
+<code>llms.txt</code>.</li>
+</ul>
+<h2 id="what-this-suggests">What this suggests</h2>
+<p>CUNY has more APIs than it appears to. The first step costs little:
+one public page that lists what's here, with machine-readable
+descriptions, so other researchers, developers and AI agents can find
+it. After that, the work is the playbook itself. Assess the research
+data and tools in sections 5 and 6, then pilot the first research
+API.</p>
+<p><em>Compiled by <a
+href="https://apievangelist.com/about/kin-lane/">Kin Lane</a>, API
+Evangelist. This is a first pass, so corrections and additions are
+welcome at <a
+href="mailto:kin@apievangelist.com"><span>kin@apievangelist.com</span></a>.</em></p>
+</div></section><footer><div class="wrap">A sister site to <a href="https://nyc.apievangelist.com/">NYC Exploration</a>, where CUNY is one of the
+city's agencies (<a href="https://nyc.apievangelist.com/cuny/">its NYC page</a>). The method for turning research into APIs is the
+<a href="https://academic-research.apievangelist.com/">APIs for Academic Research</a> playbook. By <a href="https://apievangelist.com">API Evangelist</a>.
+Content CC BY-NC-SA 4.0. Not affiliated with or endorsed by CUNY. <a href="https://github.com/api-evangelist/cuny">Repository</a>.</div></footer></body></html>

@@ -1,0 +1,473 @@
+openapi: 3.1.0
+info:
+  title: Queens College API
+  version: 0.1.0
+  description: Design-first API for Queens College (CUNY). Each operation names the public source it is bound to in x-source; x-status is bound (a public source answers), partial, gap (no public source
+    holds it) or design (a workflow with no API today).
+  license:
+    name: CC BY-NC-SA 4.0
+    url: https://creativecommons.org/licenses/by-nc-sa/4.0/
+servers:
+- url: https://api.cuny.apievangelist.com
+  description: Planned. Not deployed; call the x-source endpoints directly.
+security:
+- apiKey: []
+components:
+  securitySchemes:
+    apiKey:
+      type: apiKey
+      in: header
+      name: x-api-key
+      description: A free key, as on the NYC API. Planned with the gateway.
+paths:
+  /colleges/queens:
+    get:
+      operationId: getCollege
+      summary: The college, its location and every key it goes by
+      tags:
+      - Queens College
+      x-status: bound
+      x-source:
+        kind: soda
+        dataset: irqs-74ez
+        url: https://data.ny.gov/resource/irqs-74ez.json
+        where: campus='Queens College'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: ../commons/envelope.json
+                - properties:
+                    data:
+                      $ref: ../commons/college.json
+        '404':
+          description: Not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../commons/problem.json
+  /colleges/queens/enrollment:
+    get:
+      operationId: listEnrollment
+      summary: Fall enrollment by type, since 1990
+      tags:
+      - Queens College
+      x-status: bound
+      x-source:
+        kind: soda
+        dataset: 487n-fp4r
+        url: https://data.ny.gov/resource/487n-fp4r.json
+        where: college_name='CUNY Queens College'
+        rows: 185
+      parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          maximum: 1000
+          default: 100
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          default: 0
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: ../commons/envelope.json
+                - properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: ../commons/enrollment-record.json
+        '404':
+          description: Not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../commons/problem.json
+  /colleges/queens/retention:
+    get:
+      operationId: listRetention
+      summary: Retention and graduation rates by entering cohort
+      tags:
+      - Queens College
+      x-status: bound
+      x-source:
+        kind: soda
+        dataset: ba86-tr5c
+        url: https://data.ny.gov/resource/ba86-tr5c.json
+        where: college='CUNY Queens College'
+        rows: 63
+      parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          maximum: 1000
+          default: 100
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          default: 0
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: ../commons/envelope.json
+                - properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: ../commons/retention-record.json
+        '404':
+          description: Not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../commons/problem.json
+  /colleges/queens/programs:
+    get:
+      operationId: listPrograms
+      summary: Registered programs, with CIP codes and enrollment/degree counts
+      tags:
+      - Queens College
+      x-status: bound
+      x-source:
+        kind: soda
+        dataset: 28gk-bu58
+        url: https://data.ny.gov/resource/28gk-bu58.json
+        where: college='Queens College'
+        rows: 14256
+      parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          maximum: 1000
+          default: 100
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          default: 0
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: ../commons/envelope.json
+                - properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: ../commons/program.json
+        '404':
+          description: Not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../commons/problem.json
+  /colleges/queens/employees:
+    get:
+      operationId: listEmployees
+      summary: Employee and faculty headcount by year
+      tags:
+      - Queens College
+      x-status: bound
+      x-source:
+        kind: soda
+        dataset: 95p4-ep6e
+        url: https://data.ny.gov/resource/95p4-ep6e.json
+        where: cuny_institution='Queens College'
+        rows: 16
+      parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          maximum: 1000
+          default: 100
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          default: 0
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: ../commons/envelope.json
+                - properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: ../commons/employee-headcount.json
+        '404':
+          description: Not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../commons/problem.json
+  /colleges/queens/state-aid:
+    get:
+      operationId: listStateAid
+      summary: Excelsior Scholarship recipients and dollars
+      tags:
+      - Queens College
+      x-status: bound
+      x-source:
+        kind: soda
+        dataset: c7f2-hjqd
+        url: https://data.ny.gov/resource/c7f2-hjqd.json
+        where: tap_college_code='1416'
+        rows: null
+      parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          maximum: 1000
+          default: 100
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          default: 0
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: ../commons/envelope.json
+                - properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: ../commons/state-aid-award.json
+        '404':
+          description: Not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../commons/problem.json
+  /colleges/queens/collections:
+    get:
+      operationId: listCollections
+      summary: Academic Works collections (OAI-PMH sets)
+      tags:
+      - Queens College
+      x-status: bound
+      x-source:
+        kind: oai-pmh
+        url: https://academicworks.cuny.edu/do/oai/
+        params:
+          verb: ListSets
+        filter: setSpec starts with publication:qc
+        rows: 4
+      parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          maximum: 1000
+          default: 100
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          default: 0
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: ../commons/envelope.json
+                - properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: ../commons/collection.json
+        '404':
+          description: Not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../commons/problem.json
+  /colleges/queens/scholarship:
+    get:
+      operationId: listScholarship
+      summary: Works in the college's Academic Works community
+      tags:
+      - Queens College
+      x-status: bound
+      x-source:
+        kind: oai-pmh
+        url: https://academicworks.cuny.edu/do/oai/
+        params:
+          verb: ListRecords
+          metadataPrefix: oai_dc
+          set: publication:qc
+      parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          maximum: 1000
+          default: 100
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          default: 0
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: ../commons/envelope.json
+                - properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: ../commons/scholarship-record.json
+        '404':
+          description: Not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../commons/problem.json
+  /colleges/queens/news:
+    get:
+      operationId: listNews
+      summary: Latest news posts from the college website
+      tags:
+      - Queens College
+      x-status: partial
+      x-source:
+        kind: wordpress
+        url: https://qc.cuny.edu/wp-json/wp/v2/posts
+        note: WordPress REST answers, but the posts collection returned no posts; news is likely a custom post type
+      parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          maximum: 1000
+          default: 100
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          default: 0
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: ../commons/envelope.json
+                - properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: ../commons/news-post.json
+        '404':
+          description: Not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../commons/problem.json
+  /colleges/queens/courses:
+    get:
+      operationId: listCourses
+      summary: Course catalog by term
+      tags:
+      - Queens College
+      x-status: design
+      x-source:
+        kind: none
+        note: Locked in CUNYfirst (Oracle PeopleSoft); no public API
+      parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          maximum: 1000
+          default: 100
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          default: 0
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: ../commons/envelope.json
+                - properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: ../commons/course.json
+        '404':
+          description: Not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../commons/problem.json
+  /colleges/queens/applications:
+    post:
+      operationId: createApplication
+      summary: Start an admissions application
+      tags:
+      - Queens College
+      x-status: design
+      x-source:
+        kind: none
+        note: Write design. Applications go through the CUNY Application today
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../commons/admissions-application.json
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: ../commons/admissions-application.json
+        '400':
+          description: Invalid application
+          content:
+            application/problem+json:
+              schema:
+                $ref: ../commons/problem.json

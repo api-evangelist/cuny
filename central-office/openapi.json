@@ -1,0 +1,763 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "CUNY Central Office API",
+  "version": "0.1.0",
+  "description": "Design-first API for CUNY Central Office (CUNY). Each operation names the public source it is bound to in x-source; x-status is bound (a public source answers), partial, gap (no public source holds it) or design (a workflow with no API today).",
+  "license": {
+   "name": "CC BY-NC-SA 4.0",
+   "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  }
+ },
+ "servers": [
+  {
+   "url": "https://api.cuny.apievangelist.com",
+   "description": "Planned. Not deployed; call the x-source endpoints directly."
+  }
+ ],
+ "security": [
+  {
+   "apiKey": []
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "apiKey": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "x-api-key",
+    "description": "A free key, as on the NYC API. Planned with the gateway."
+   }
+  }
+ },
+ "paths": {
+  "/colleges/central-office": {
+   "get": {
+    "operationId": "getCollege",
+    "summary": "The college, its location and every key it goes by",
+    "tags": [
+     "CUNY Central Office"
+    ],
+    "x-status": "partial",
+    "x-source": {
+     "kind": "registry",
+     "note": "From this project's college registry; no campus row in NY Open Data"
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "../commons/envelope.json"
+          },
+          {
+           "properties": {
+            "data": {
+             "$ref": "../commons/college.json"
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "../commons/problem.json"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/colleges/central-office/enrollment": {
+   "get": {
+    "operationId": "listEnrollment",
+    "summary": "Fall enrollment by type, since 1990",
+    "tags": [
+     "CUNY Central Office"
+    ],
+    "x-status": "gap",
+    "x-source": {
+     "kind": "none",
+     "note": "CUNY Enrollment Trends by College: Beginning Fall 1990 has no rows for this college"
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "default": 100
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "default": 0
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "../commons/envelope.json"
+          },
+          {
+           "properties": {
+            "data": {
+             "type": "array",
+             "items": {
+              "$ref": "../commons/enrollment-record.json"
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "../commons/problem.json"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/colleges/central-office/retention": {
+   "get": {
+    "operationId": "listRetention",
+    "summary": "Retention and graduation rates by entering cohort",
+    "tags": [
+     "CUNY Central Office"
+    ],
+    "x-status": "gap",
+    "x-source": {
+     "kind": "none",
+     "note": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college"
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "default": 100
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "default": 0
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "../commons/envelope.json"
+          },
+          {
+           "properties": {
+            "data": {
+             "type": "array",
+             "items": {
+              "$ref": "../commons/retention-record.json"
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "../commons/problem.json"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/colleges/central-office/programs": {
+   "get": {
+    "operationId": "listPrograms",
+    "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+    "tags": [
+     "CUNY Central Office"
+    ],
+    "x-status": "gap",
+    "x-source": {
+     "kind": "none",
+     "note": "CUNY Programs: Beginning Fall 2008 has no rows for this college"
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "default": 100
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "default": 0
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "../commons/envelope.json"
+          },
+          {
+           "properties": {
+            "data": {
+             "type": "array",
+             "items": {
+              "$ref": "../commons/program.json"
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "../commons/problem.json"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/colleges/central-office/employees": {
+   "get": {
+    "operationId": "listEmployees",
+    "summary": "Employee and faculty headcount by year",
+    "tags": [
+     "CUNY Central Office"
+    ],
+    "x-status": "bound",
+    "x-source": {
+     "kind": "soda",
+     "dataset": "95p4-ep6e",
+     "url": "https://data.ny.gov/resource/95p4-ep6e.json",
+     "where": "cuny_institution='Central Office'",
+     "rows": 16
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "default": 100
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "default": 0
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "../commons/envelope.json"
+          },
+          {
+           "properties": {
+            "data": {
+             "type": "array",
+             "items": {
+              "$ref": "../commons/employee-headcount.json"
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "../commons/problem.json"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/colleges/central-office/state-aid": {
+   "get": {
+    "operationId": "listStateAid",
+    "summary": "Excelsior Scholarship recipients and dollars",
+    "tags": [
+     "CUNY Central Office"
+    ],
+    "x-status": "gap",
+    "x-source": {
+     "kind": "none",
+     "note": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college"
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "default": 100
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "default": 0
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "../commons/envelope.json"
+          },
+          {
+           "properties": {
+            "data": {
+             "type": "array",
+             "items": {
+              "$ref": "../commons/state-aid-award.json"
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "../commons/problem.json"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/colleges/central-office/collections": {
+   "get": {
+    "operationId": "listCollections",
+    "summary": "Academic Works collections (OAI-PMH sets)",
+    "tags": [
+     "CUNY Central Office"
+    ],
+    "x-status": "bound",
+    "x-source": {
+     "kind": "oai-pmh",
+     "url": "https://academicworks.cuny.edu/do/oai/",
+     "params": {
+      "verb": "ListSets"
+     },
+     "filter": "setSpec starts with publication:al",
+     "rows": 1
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "default": 100
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "default": 0
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "../commons/envelope.json"
+          },
+          {
+           "properties": {
+            "data": {
+             "type": "array",
+             "items": {
+              "$ref": "../commons/collection.json"
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "../commons/problem.json"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/colleges/central-office/scholarship": {
+   "get": {
+    "operationId": "listScholarship",
+    "summary": "Works in the college's Academic Works community",
+    "tags": [
+     "CUNY Central Office"
+    ],
+    "x-status": "bound",
+    "x-source": {
+     "kind": "oai-pmh",
+     "url": "https://academicworks.cuny.edu/do/oai/",
+     "params": {
+      "verb": "ListRecords",
+      "metadataPrefix": "oai_dc",
+      "set": "publication:al"
+     }
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "default": 100
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "default": 0
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "../commons/envelope.json"
+          },
+          {
+           "properties": {
+            "data": {
+             "type": "array",
+             "items": {
+              "$ref": "../commons/scholarship-record.json"
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "../commons/problem.json"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/colleges/central-office/news": {
+   "get": {
+    "operationId": "listNews",
+    "summary": "Latest news posts from the college website",
+    "tags": [
+     "CUNY Central Office"
+    ],
+    "x-status": "partial",
+    "x-source": {
+     "kind": "wordpress",
+     "url": "https://cuny.edu/wp-json/wp/v2/posts",
+     "note": "WordPress REST answers, but the posts collection returned no posts; news is likely a custom post type"
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "default": 100
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "default": 0
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "../commons/envelope.json"
+          },
+          {
+           "properties": {
+            "data": {
+             "type": "array",
+             "items": {
+              "$ref": "../commons/news-post.json"
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "../commons/problem.json"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/colleges/central-office/courses": {
+   "get": {
+    "operationId": "listCourses",
+    "summary": "Course catalog by term",
+    "tags": [
+     "CUNY Central Office"
+    ],
+    "x-status": "design",
+    "x-source": {
+     "kind": "none",
+     "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "default": 100
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "default": 0
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "../commons/envelope.json"
+          },
+          {
+           "properties": {
+            "data": {
+             "type": "array",
+             "items": {
+              "$ref": "../commons/course.json"
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "../commons/problem.json"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/colleges/central-office/applications": {
+   "post": {
+    "operationId": "createApplication",
+    "summary": "Start an admissions application",
+    "tags": [
+     "CUNY Central Office"
+    ],
+    "x-status": "design",
+    "x-source": {
+     "kind": "none",
+     "note": "Write design. Applications go through the CUNY Application today"
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "../commons/admissions-application.json"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Created",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "../commons/admissions-application.json"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Invalid application",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "../commons/problem.json"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

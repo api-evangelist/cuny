@@ -1,0 +1,29 @@
+---
+name: cuny-research-data
+description: Find research datasets credited to CUNY. Use when someone wants data produced by CUNY researchers, not administrative statistics.
+---
+
+# Find research datasets credited to CUNY
+
+Part of [CUNY Exploration](https://cuny.apievangelist.com/skills/). Read-only. Calls public CUNY sources directly; no key needed.
+
+## When to use
+
+Use when someone wants data produced by CUNY researchers, not administrative statistics.
+
+## How
+
+DataCite registers them, with the creator's affiliation:
+
+```
+curl -sg "https://api.datacite.org/dois?query=creators.affiliation.name:%22City%20University%20of%20New%20York%22&resource-type-id=dataset&page[size]=25"
+```
+
+That returned 2,118 datasets when checked on 2026-12-21; `meta.total` gives the current count.
+
+For the ranked shortlist of research data that is ready to become an API, read https://cuny.apievangelist.com/research/. Always give the DOI.
+
+## Rules
+
+- Answer from what the source returns. If a college has no rows, say the data isn't published; don't estimate.
+- Give the source URL with every number.

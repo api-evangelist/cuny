@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuny.apievangelist.com/commons/admissions-application.json",
+  "title": "Admissions application",
+  "description": "Design only: a net-new write. Applications go through the CUNY Application today.",
+  "type": "object",
+  "properties": {
+    "college": {
+      "type": "string"
+    },
+    "programIrpCode": {
+      "type": "string"
+    },
+    "term": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "submitted",
+        "in-review",
+        "decided"
+      ]
+    }
+  }
+}

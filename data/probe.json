@@ -1,0 +1,818 @@
+[
+ {
+  "slug": "baruch",
+  "checked": "2026-12-21",
+  "wordpress": {
+   "url": "https://baruch.cuny.edu/wp-json/",
+   "name": "Baruch College",
+   "namespaces": [
+    "oembed/1.0",
+    "akismet/v1",
+    "cms-tpv/v1",
+    "members/v1",
+    "redirection/v1",
+    "simple-history/v1",
+    "simple-sitemap/v1",
+    "wordfence-login-security/v1",
+    "wordfence/v1",
+    "aioseo/v1",
+    "wppp/v1",
+    "duplicate-post/v1",
+    "useronline/v1",
+    "hub-connector/v1",
+    "wpmudev_blc/v1",
+    "wpmudev_pcs/v1",
+    "wp/v2",
+    "wp-site-health/v1",
+    "wp-block-editor/v1",
+    "wp-abilities/v1"
+   ],
+   "posts": false,
+   "postsStatus": 200
+  },
+  "opendata": {
+   "campus": 1,
+   "retention": 63,
+   "programs": 4356,
+   "enrollment": 185,
+   "headcount": 16
+  }
+ },
+ {
+  "slug": "brooklyn",
+  "checked": "2026-12-21",
+  "wordpress_tries": [
+   [
+    "https://brooklyn.cuny.edu/wp-json/",
+    0
+   ],
+   [
+    "https://www.brooklyn.cuny.edu/wp-json/",
+    404
+   ]
+  ],
+  "opendata": {
+   "campus": 1,
+   "retention": 63,
+   "programs": 10944,
+   "enrollment": 185,
+   "headcount": 16
+  }
+ },
+ {
+  "slug": "ccny",
+  "checked": "2026-12-21",
+  "wordpress_tries": [
+   [
+    "https://ccny.cuny.edu/wp-json/",
+    0
+   ],
+   [
+    "https://www.ccny.cuny.edu/wp-json/",
+    404
+   ]
+  ],
+  "opendata": {
+   "campus": 1,
+   "retention": 63,
+   "programs": 11088,
+   "enrollment": 185,
+   "headcount": 16
+  }
+ },
+ {
+  "slug": "hunter",
+  "checked": "2026-12-21",
+  "wordpress": {
+   "url": "https://hunter.cuny.edu/wp-json/",
+   "name": "Hunter College",
+   "namespaces": [
+    "oembed/1.0",
+    "real-media-library/v1",
+    "real-product-manager-wp-client/v1",
+    "real-utils/v1",
+    "wordfence/v1",
+    "aioseo/v1",
+    "epkb-admin/v1",
+    "m-chart/v1",
+    "redirection/v1",
+    "aam/v2",
+    "liquidweb/harbor/v1",
+    "tribe/event-aggregator/v1",
+    "tribe/events/v1",
+    "tribe/views/v2",
+    "tec/v2/onboarding",
+    "tec/v1",
+    "tribe/zapier/v1",
+    "tribe/power-automate/v1",
+    "objectcache/v1",
+    "duplicate-post/v1",
+    "wpgmza/v1",
+    "wp-smush/v1",
+    "hub-connector/v1",
+    "realmedialibrary/v1",
+    "wp/v2",
+    "wp-site-health/v1",
+    "wp-block-editor/v1",
+    "wp-abilities/v1"
+   ],
+   "posts": false,
+   "postsStatus": 200
+  },
+  "opendata": {
+   "campus": 1,
+   "retention": 63,
+   "programs": 14832,
+   "enrollment": 185,
+   "headcount": 16
+  }
+ },
+ {
+  "slug": "john-jay",
+  "checked": "2026-12-21",
+  "wordpress_tries": [
+   [
+    "https://jjay.cuny.edu/wp-json/",
+    404
+   ],
+   [
+    "https://www.jjay.cuny.edu/wp-json/",
+    404
+   ]
+  ],
+  "opendata": {
+   "campus": 1,
+   "retention": 63,
+   "programs": 5256,
+   "enrollment": 185,
+   "headcount": 16
+  }
+ },
+ {
+  "slug": "lehman",
+  "checked": "2026-12-21",
+  "wordpress_tries": [
+   [
+    "https://lehman.cuny.edu/wp-json/",
+    0
+   ],
+   [
+    "https://www.lehman.cuny.edu/wp-json/",
+    404
+   ]
+  ],
+  "opendata": {
+   "campus": 1,
+   "retention": 63,
+   "programs": 10548,
+   "enrollment": 185,
+   "headcount": 16
+  }
+ },
+ {
+  "slug": "queens",
+  "checked": "2026-12-21",
+  "wordpress": {
+   "url": "https://qc.cuny.edu/wp-json/",
+   "name": "Queens College",
+   "namespaces": [
+    "oembed/1.0",
+    "wicked-folders/v1",
+    "yoast/v1",
+    "wpdatatables/v1",
+    "wpmudev-dashboard/v1",
+    "aam/v2",
+    "wp-rollback/v1",
+    "health-check/v1",
+    "font-awesome/v1",
+    "hummingbird/v1",
+    "divi/v1",
+    "wpmudev_blc/v1",
+    "code-snippets/v1",
+    "wp-abilities/v1",
+    "mcp",
+    "wp/v2",
+    "wp-site-health/v1",
+    "wp-block-editor/v1"
+   ],
+   "posts": false,
+   "postsStatus": 200
+  },
+  "opendata": {
+   "campus": 1,
+   "retention": 63,
+   "programs": 14256,
+   "enrollment": 185,
+   "headcount": 16
+  }
+ },
+ {
+  "slug": "york",
+  "checked": "2026-12-21",
+  "wordpress_tries": [
+   [
+    "https://york.cuny.edu/wp-json/",
+    404
+   ],
+   [
+    "https://www.york.cuny.edu/wp-json/",
+    404
+   ]
+  ],
+  "opendata": {
+   "campus": 1,
+   "retention": 63,
+   "programs": 4248,
+   "enrollment": 170,
+   "headcount": 16
+  }
+ },
+ {
+  "slug": "medgar-evers",
+  "checked": "2026-12-21",
+  "wordpress": {
+   "url": "https://mec.cuny.edu/wp-json/",
+   "name": "Medgar Evers College",
+   "namespaces": [
+    "aioseo/v1",
+    "contact-form-7/v1",
+    "ets/v1",
+    "ninja-forms-submissions",
+    "ninja-forms-views",
+    "post-smtp/v1",
+    "post-smtp/v2",
+    "psd/v1",
+    "v1",
+    "tribe/event-aggregator/v1",
+    "tribe/events/v1",
+    "tribe/views/v2",
+    "tec/v2/onboarding",
+    "tec/v1",
+    "filebird/v1",
+    "filebird/public/v1",
+    "monsterinsights/v1",
+    "wpstg-routes/v1",
+    "edac/v1",
+    "ajax-search-lite",
+    "hub-connector/v1",
+    "wpmudev_blc/v1",
+    "accessibility-checker/v1",
+    "omapp/v1",
+    "wpmudev_pcs/v1",
+    "wp/v2",
+    "wp-site-health/v1",
+    "wp-block-editor/v1",
+    "wp-abilities/v1"
+   ],
+   "posts": true,
+   "postsStatus": 200
+  },
+  "opendata": {
+   "campus": 1,
+   "retention": 63,
+   "programs": 1368,
+   "enrollment": 148,
+   "headcount": 16
+  }
+ },
+ {
+  "slug": "city-tech",
+  "checked": "2026-12-21",
+  "wordpress_tries": [
+   [
+    "https://citytech.cuny.edu/wp-json/",
+    404
+   ],
+   [
+    "https://www.citytech.cuny.edu/wp-json/",
+    404
+   ]
+  ],
+  "opendata": {
+   "campus": 1,
+   "retention": 56,
+   "programs": 3096,
+   "enrollment": 148,
+   "headcount": 16
+  }
+ },
+ {
+  "slug": "csi",
+  "checked": "2026-12-21",
+  "wordpress_tries": [
+   [
+    "https://csi.cuny.edu/wp-json/",
+    404
+   ],
+   [
+    "https://www.csi.cuny.edu/wp-json/",
+    404
+   ]
+  ],
+  "opendata": {
+   "campus": 1,
+   "retention": 63,
+   "programs": 7452,
+   "enrollment": 185,
+   "headcount": 16
+  }
+ },
+ {
+  "slug": "bmcc",
+  "checked": "2026-12-21",
+  "wordpress_tries": [
+   [
+    "https://bmcc.cuny.edu/wp-json/",
+    0
+   ]
+  ],
+  "wordpress": {
+   "url": "https://www.bmcc.cuny.edu/wp-json/",
+   "name": "BMCC",
+   "namespaces": [
+    "oembed/1.0",
+    "real-media-library/v1",
+    "real-product-manager-wp-client/v1",
+    "real-utils/v1",
+    "redirection/v1",
+    "sliderrevolution",
+    "aam/v2",
+    "aam/v2/service",
+    "aam/v1",
+    "tec/migrations/v1",
+    "liquidweb/harbor/v1",
+    "tec/tickets/onboarding",
+    "tribe/tickets/v1",
+    "tribe/event-aggregator/v1",
+    "tribe/events/v1",
+    "tribe/views/v2",
+    "tec/v2/onboarding",
+    "tec/v1",
+    "tribe/zapier/v1",
+    "tribe/power-automate/v1",
+    "cptui/v1",
+    "realmedialibrary/v1",
+    "wp/v2",
+    "wp-site-health/v1",
+    "wp-block-editor/v1",
+    "wp-abilities/v1"
+   ],
+   "posts": false,
+   "postsStatus": 200
+  },
+  "opendata": {
+   "campus": 1,
+   "retention": 66,
+   "programs": 2484,
+   "enrollment": 148,
+   "headcount": 16
+  }
+ },
+ {
+  "slug": "bronx-cc",
+  "checked": "2026-12-21",
+  "wordpress_tries": [
+   [
+    "https://bcc.cuny.edu/wp-json/",
+    0
+   ]
+  ],
+  "wordpress": {
+   "url": "https://www.bcc.cuny.edu/wp-json/",
+   "name": "Bronx Community College",
+   "namespaces": [
+    "oembed/1.0",
+    "cms-tpv/v1",
+    "contact-form-7/v1",
+    "ewd-premium-helper/v1",
+    "foogallery/v1",
+    "sliderrevolution",
+    "string-locator/v1",
+    "wordfence-login-security/v1",
+    "wordfence/v1",
+    "yoast/v1",
+    "wp-super-cache/v1",
+    "tec/migrations/v1",
+    "tribe/event-aggregator/v1",
+    "tribe/events/v1",
+    "tribe/views/v2",
+    "tec/v2/onboarding",
+    "tec/v1",
+    "cptui/v1",
+    "duplicate-post/v1",
+    "gtm4wp/v2",
+    "tribe_events/v2",
+    "ewd-ufaq/v1",
+    "hub-connector/v1",
+    "wpmudev_blc/v1",
+    "quadlayers/search-exclude",
+    "wpmudev_pcs/v1",
+    "wp/v2",
+    "wp-site-health/v1",
+    "wp-block-editor/v1",
+    "wp-abilities/v1"
+   ],
+   "posts": true,
+   "postsStatus": 200
+  },
+  "opendata": {
+   "campus": 1,
+   "retention": 66,
+   "programs": 2376,
+   "enrollment": 148,
+   "headcount": 16
+  }
+ },
+ {
+  "slug": "guttman",
+  "checked": "2026-12-21",
+  "wordpress_tries": [
+   [
+    "https://guttman.cuny.edu/wp-json/",
+    200
+   ],
+   [
+    "https://www.guttman.cuny.edu/wp-json/",
+    200
+   ]
+  ],
+  "opendata": {
+   "campus": 1,
+   "retention": 25,
+   "programs": 360,
+   "enrollment": 48,
+   "headcount": 13
+  }
+ },
+ {
+  "slug": "hostos",
+  "checked": "2026-12-21",
+  "wordpress_tries": [
+   [
+    "https://hostos.cuny.edu/wp-json/",
+    404
+   ],
+   [
+    "https://www.hostos.cuny.edu/wp-json/",
+    404
+   ]
+  ],
+  "opendata": {
+   "campus": 1,
+   "retention": 66,
+   "programs": 1260,
+   "enrollment": 148,
+   "headcount": 16
+  }
+ },
+ {
+  "slug": "kingsborough",
+  "checked": "2026-12-21",
+  "wordpress_tries": [
+   [
+    "https://kbcc.cuny.edu/wp-json/",
+    0
+   ],
+   [
+    "https://www.kbcc.cuny.edu/wp-json/",
+    404
+   ]
+  ],
+  "opendata": {
+   "campus": 1,
+   "retention": 66,
+   "programs": 2340,
+   "enrollment": 148,
+   "headcount": 16
+  }
+ },
+ {
+  "slug": "laguardia",
+  "checked": "2026-12-21",
+  "wordpress": {
+   "url": "https://laguardia.edu/wp-json/",
+   "name": "LaGuardia Community College",
+   "namespaces": [
+    "oembed/1.0",
+    "search-filter/v1",
+    "wicked-folders/v1",
+    "elementor-mcp-composer/v1.0.22",
+    "elementor-one/v1",
+    "tec/migrations/v1",
+    "liquidweb/harbor/v1",
+    "tribe/event-aggregator/v1",
+    "tribe/events/v1",
+    "tribe/views/v2",
+    "tec/v2/onboarding",
+    "tec/v1",
+    "tribe/zapier/v1",
+    "tribe/power-automate/v1",
+    "search-filter-pro/v1",
+    "cptui/v1",
+    "duplicate-post/v1",
+    "elementor/v1",
+    "elementor-pro/v1",
+    "wp-mail-smtp/v1",
+    "wp-mail-smtp/setup-wizard/v1",
+    "elementor-hello-elementor/v1",
+    "elementor/v1/documents",
+    "elementor-ai/v1",
+    "mcp",
+    "wp/v2",
+    "wp-site-health/v1",
+    "wp-block-editor/v1",
+    "wp-abilities/v1"
+   ],
+   "posts": true,
+   "postsStatus": 200
+  },
+  "opendata": {
+   "campus": 1,
+   "retention": 66,
+   "programs": 2304,
+   "enrollment": 148,
+   "headcount": 16
+  }
+ },
+ {
+  "slug": "queensborough",
+  "checked": "2026-12-21",
+  "wordpress_tries": [
+   [
+    "https://qcc.cuny.edu/wp-json/",
+    0
+   ],
+   [
+    "https://www.qcc.cuny.edu/wp-json/",
+    200
+   ]
+  ],
+  "opendata": {
+   "campus": 1,
+   "retention": 66,
+   "programs": 2340,
+   "enrollment": 148,
+   "headcount": 16
+  }
+ },
+ {
+  "slug": "graduate-center",
+  "checked": "2026-12-21",
+  "wordpress_tries": [
+   [
+    "https://gc.cuny.edu/wp-json/",
+    403
+   ],
+   [
+    "https://www.gc.cuny.edu/wp-json/",
+    403
+   ]
+  ],
+  "opendata": {
+   "campus": 1,
+   "retention": null,
+   "programs": 3240,
+   "enrollment": 74,
+   "headcount": 17
+  }
+ },
+ {
+  "slug": "law",
+  "checked": "2026-12-21",
+  "wordpress_tries": [
+   [
+    "https://law.cuny.edu/wp-json/",
+    0
+   ]
+  ],
+  "wordpress": {
+   "url": "https://www.law.cuny.edu/wp-json/",
+   "name": "CUNY School of Law",
+   "namespaces": [
+    "oembed/1.0",
+    "burns-tickets/v1",
+    "fsd/v1",
+    "yoast/v1",
+    "liquidweb/harbor/v1",
+    "tribe/tickets/v1",
+    "tec/tickets/onboarding",
+    "tec/v1",
+    "tribe/event-aggregator/v1",
+    "tribe/events/v1",
+    "tribe/views/v2",
+    "tec/v2/onboarding",
+    "tribe/zapier/v1",
+    "tribe/power-automate/v1",
+    "tec/esm/v1",
+    "health-check/v1",
+    "google-site-kit/v1",
+    "wp/v2",
+    "wp-site-health/v1",
+    "wp-block-editor/v1",
+    "wp-abilities/v1"
+   ],
+   "posts": true,
+   "postsStatus": 200
+  },
+  "opendata": {
+   "campus": 1,
+   "retention": null,
+   "programs": 180,
+   "enrollment": 74,
+   "headcount": 16
+  }
+ },
+ {
+  "slug": "journalism",
+  "checked": "2026-12-21",
+  "wordpress_tries": [
+   [
+    "https://journalism.cuny.edu/wp-json/",
+    202
+   ],
+   [
+    "https://www.journalism.cuny.edu/wp-json/",
+    202
+   ]
+  ],
+  "opendata": {
+   "campus": 1,
+   "retention": null,
+   "programs": 144,
+   "enrollment": 42,
+   "headcount": null
+  }
+ },
+ {
+  "slug": "public-health",
+  "checked": "2026-12-21",
+  "wordpress": {
+   "url": "https://sph.cuny.edu/wp-json/",
+   "name": "CUNY Graduate School of Public Health &amp; Health Policy",
+   "namespaces": [
+    "oembed/1.0",
+    "code-snippets/v1",
+    "cky/v1",
+    "redirection/v1",
+    "simple-page-ordering/v1",
+    "wordfence/v1",
+    "yoast/v1",
+    "wp-rollback/v1",
+    "tribe/tickets/v1",
+    "tribe/event-aggregator/v1",
+    "tribe/events/v1",
+    "gravityforms/v2",
+    "pys-facebook/v1",
+    "wp/v2",
+    "wp-site-health/v1",
+    "wp-block-editor/v1"
+   ],
+   "posts": true,
+   "postsStatus": 200
+  },
+  "opendata": {
+   "campus": 1,
+   "retention": null,
+   "programs": 468,
+   "enrollment": 22,
+   "headcount": null
+  }
+ },
+ {
+  "slug": "sps",
+  "checked": "2026-12-21",
+  "wordpress_tries": [
+   [
+    "https://sps.cuny.edu/wp-json/",
+    404
+   ],
+   [
+    "https://www.sps.cuny.edu/wp-json/",
+    404
+   ]
+  ],
+  "opendata": {
+   "campus": 1,
+   "retention": null,
+   "programs": 1980,
+   "enrollment": 91,
+   "headcount": null
+  }
+ },
+ {
+  "slug": "labor-urban",
+  "checked": "2026-12-21",
+  "wordpress": {
+   "url": "https://slu.cuny.edu/wp-json/",
+   "name": "CUNY School of Labor and Urban Studies",
+   "namespaces": [
+    "oembed/1.0",
+    "hub-connector/v1",
+    "wpmudev_blc/v1",
+    "wpmudev_pcs/v1",
+    "wp/v2",
+    "wp-site-health/v1",
+    "wp-block-editor/v1",
+    "wp-abilities/v1"
+   ],
+   "posts": true,
+   "postsStatus": 200
+  },
+  "opendata": {
+   "campus": 1,
+   "retention": 1,
+   "programs": 648,
+   "enrollment": 43,
+   "headcount": null
+  }
+ },
+ {
+  "slug": "medicine",
+  "checked": "2026-12-21",
+  "opendata": {
+   "campus": 1,
+   "retention": null,
+   "programs": 36,
+   "enrollment": 22,
+   "headcount": null
+  }
+ },
+ {
+  "slug": "macaulay",
+  "checked": "2026-12-21",
+  "wordpress": {
+   "url": "https://macaulay.cuny.edu/wp-json/",
+   "name": "Macaulay Honors College",
+   "namespaces": [
+    "oembed/1.0",
+    "akismet/v1",
+    "cms-tpv/v1",
+    "contentviews/v1",
+    "one-time-login/v1",
+    "pys-profile/v1",
+    "pys/v1",
+    "redirection/v1",
+    "wordfence-login-security/v1",
+    "wordfence/v1",
+    "wp-super-cache/v1",
+    "wpdatatables/v1",
+    "accessibility-checker-audit-history/v1",
+    "accessibility-checker/v1",
+    "google-site-kit/v1",
+    "ee/v4.8.29",
+    "ee/v4.8.33",
+    "ee/v4.8.34",
+    "ee/v4.8.36",
+    "pys-facebook/v1",
+    "pys-openai/v1",
+    "accessibility-checker-pro/v1",
+    "gwiz/v1",
+    "wp-abilities/v1",
+    "mcp",
+    "wp/v2",
+    "wp-site-health/v1",
+    "wp-block-editor/v1"
+   ],
+   "posts": true,
+   "postsStatus": 200
+  },
+  "opendata": {
+   "campus": 1,
+   "retention": null,
+   "programs": null,
+   "enrollment": null,
+   "headcount": null
+  }
+ },
+ {
+  "slug": "central-office",
+  "checked": "2026-12-21",
+  "wordpress": {
+   "url": "https://cuny.edu/wp-json/",
+   "name": "The City University of New York",
+   "namespaces": [
+    "oembed/1.0",
+    "wp-super-cache/v1",
+    "wpmudev-dashboard/v1",
+    "members/v1",
+    "sliderrevolution",
+    "cptui/v1",
+    "wp-mail-smtp/setup-wizard/v1",
+    "wpmudev_blc/v1",
+    "wp/v2",
+    "wp-site-health/v1",
+    "wp-block-editor/v1",
+    "wp-abilities/v1"
+   ],
+   "posts": false,
+   "postsStatus": 200
+  },
+  "opendata": {
+   "campus": null,
+   "retention": null,
+   "programs": null,
+   "enrollment": null,
+   "headcount": 16
+  }
+ }
+]

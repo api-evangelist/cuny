@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuny.apievangelist.com/commons/retention-record.json",
+  "title": "Retention and graduation record",
+  "type": "object",
+  "properties": {
+    "college": {
+      "type": "string"
+    },
+    "fallTerm": {
+      "type": "string"
+    },
+    "measure": {
+      "type": "string"
+    },
+    "headCount": {
+      "type": "integer"
+    },
+    "percentage": {
+      "type": "number"
+    }
+  },
+  "x-source": {
+    "dataset": "ba86-tr5c",
+    "map": {
+      "college": "college",
+      "fallTerm": "fall_term",
+      "measure": "record_type_description",
+      "headCount": "head_count",
+      "percentage": "percentage"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuny.apievangelist.com/commons/college.json",
+  "title": "College",
+  "description": "A CUNY college, school or unit. The slug is this project's key; every other identifier is in keys.",
+  "type": "object",
+  "required": [
+    "slug",
+    "name",
+    "type"
+  ],
+  "properties": {
+    "slug": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "Senior College",
+        "Comprehensive College",
+        "Community College",
+        "Graduate and Professional School",
+        "Honors College",
+        "University-wide"
+      ]
+    },
+    "website": {
+      "type": "string",
+      "format": "uri"
+    },
+    "address": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "zip": {
+      "type": "string"
+    },
+    "lat": {
+      "type": "number"
+    },
+    "long": {
+      "type": "number"
+    },
+    "keys": {
+      "$ref": "college-keys.json"
+    }
+  }
+}

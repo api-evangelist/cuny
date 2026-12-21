@@ -1,0 +1,5492 @@
+{
+ "generated": "2026-12-21",
+ "colleges": [
+  {
+   "slug": "baruch",
+   "name": "Baruch College",
+   "type": "Senior College",
+   "host": "baruch.cuny.edu",
+   "keys": {
+    "ipeds": "190512",
+    "tapCollegeCode": "1409",
+    "academicWorksSet": "publication:bb",
+    "openDataNames": {
+     "campus": "Baruch College",
+     "retention": "CUNY Baruch College",
+     "programs": "Baruch College",
+     "enrollment": "CUNY Baruch College",
+     "headcount": [
+      "Baruch College"
+     ]
+    }
+   },
+   "wordpress": "https://baruch.cuny.edu/wp-json/",
+   "opendataRows": {
+    "campus": 1,
+    "retention": 63,
+    "programs": 4356,
+    "enrollment": 185,
+    "headcount": 16
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/baruch",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='Baruch College'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/baruch/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "487n-fp4r",
+      "url": "https://data.ny.gov/resource/487n-fp4r.json",
+      "where": "college_name='CUNY Baruch College'",
+      "rows": 185
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/baruch/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "ba86-tr5c",
+      "url": "https://data.ny.gov/resource/ba86-tr5c.json",
+      "where": "college='CUNY Baruch College'",
+      "rows": 63
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/baruch/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "28gk-bu58",
+      "url": "https://data.ny.gov/resource/28gk-bu58.json",
+      "where": "college='Baruch College'",
+      "rows": 4356
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/baruch/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "95p4-ep6e",
+      "url": "https://data.ny.gov/resource/95p4-ep6e.json",
+      "where": "cuny_institution='Baruch College'",
+      "rows": 16
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/baruch/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "c7f2-hjqd",
+      "url": "https://data.ny.gov/resource/c7f2-hjqd.json",
+      "where": "tap_college_code='1409'",
+      "rows": null
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/baruch/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:bb",
+      "rows": 7
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/baruch/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:bb"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/baruch/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "partial",
+     "source": {
+      "kind": "wordpress",
+      "url": "https://baruch.cuny.edu/wp-json/wp/v2/posts",
+      "note": "WordPress REST answers, but the posts collection returned no posts; news is likely a custom post type"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/baruch/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/baruch/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 8,
+    "partial": 1,
+    "design": 2
+   }
+  },
+  {
+   "slug": "brooklyn",
+   "name": "Brooklyn College",
+   "type": "Senior College",
+   "host": "brooklyn.cuny.edu",
+   "keys": {
+    "ipeds": "190549",
+    "tapCollegeCode": "1410",
+    "academicWorksSet": "publication:bc",
+    "openDataNames": {
+     "campus": "Brooklyn College",
+     "retention": "CUNY Brooklyn College",
+     "programs": "Brooklyn College",
+     "enrollment": "CUNY Brooklyn College",
+     "headcount": [
+      "Brooklyn College"
+     ]
+    }
+   },
+   "wordpress": null,
+   "opendataRows": {
+    "campus": 1,
+    "retention": 63,
+    "programs": 10944,
+    "enrollment": 185,
+    "headcount": 16
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/brooklyn",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='Brooklyn College'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/brooklyn/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "487n-fp4r",
+      "url": "https://data.ny.gov/resource/487n-fp4r.json",
+      "where": "college_name='CUNY Brooklyn College'",
+      "rows": 185
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/brooklyn/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "ba86-tr5c",
+      "url": "https://data.ny.gov/resource/ba86-tr5c.json",
+      "where": "college='CUNY Brooklyn College'",
+      "rows": 63
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/brooklyn/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "28gk-bu58",
+      "url": "https://data.ny.gov/resource/28gk-bu58.json",
+      "where": "college='Brooklyn College'",
+      "rows": 10944
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/brooklyn/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "95p4-ep6e",
+      "url": "https://data.ny.gov/resource/95p4-ep6e.json",
+      "where": "cuny_institution='Brooklyn College'",
+      "rows": 16
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/brooklyn/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "c7f2-hjqd",
+      "url": "https://data.ny.gov/resource/c7f2-hjqd.json",
+      "where": "tap_college_code='1410'",
+      "rows": null
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/brooklyn/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:bc",
+      "rows": 22
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/brooklyn/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:bc"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/brooklyn/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "No open WordPress REST API answered on the college host when checked"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/brooklyn/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/brooklyn/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 8,
+    "gap": 1,
+    "design": 2
+   }
+  },
+  {
+   "slug": "ccny",
+   "name": "The City College of New York",
+   "type": "Senior College",
+   "host": "ccny.cuny.edu",
+   "keys": {
+    "ipeds": "190567",
+    "tapCollegeCode": "1411",
+    "academicWorksSet": "publication:cc",
+    "openDataNames": {
+     "campus": "The City College of New York",
+     "retention": "CUNY City College",
+     "programs": "City College",
+     "enrollment": "CUNY City College",
+     "headcount": [
+      "City College"
+     ]
+    }
+   },
+   "wordpress": null,
+   "opendataRows": {
+    "campus": 1,
+    "retention": 63,
+    "programs": 11088,
+    "enrollment": 185,
+    "headcount": 16
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/ccny",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='The City College of New York'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/ccny/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "487n-fp4r",
+      "url": "https://data.ny.gov/resource/487n-fp4r.json",
+      "where": "college_name='CUNY City College'",
+      "rows": 185
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/ccny/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "ba86-tr5c",
+      "url": "https://data.ny.gov/resource/ba86-tr5c.json",
+      "where": "college='CUNY City College'",
+      "rows": 63
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/ccny/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "28gk-bu58",
+      "url": "https://data.ny.gov/resource/28gk-bu58.json",
+      "where": "college='City College'",
+      "rows": 11088
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/ccny/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "95p4-ep6e",
+      "url": "https://data.ny.gov/resource/95p4-ep6e.json",
+      "where": "cuny_institution='City College'",
+      "rows": 16
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/ccny/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "c7f2-hjqd",
+      "url": "https://data.ny.gov/resource/c7f2-hjqd.json",
+      "where": "tap_college_code='1411'",
+      "rows": null
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/ccny/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:cc",
+      "rows": 10
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/ccny/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:cc"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/ccny/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "No open WordPress REST API answered on the college host when checked"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/ccny/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/ccny/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 8,
+    "gap": 1,
+    "design": 2
+   }
+  },
+  {
+   "slug": "hunter",
+   "name": "Hunter College",
+   "type": "Senior College",
+   "host": "hunter.cuny.edu",
+   "keys": {
+    "ipeds": "190594",
+    "tapCollegeCode": "1413",
+    "academicWorksSet": "publication:hc",
+    "openDataNames": {
+     "campus": "Hunter College",
+     "retention": "CUNY Hunter College",
+     "programs": "Hunter College",
+     "enrollment": "CUNY Hunter College",
+     "headcount": [
+      "Hunter College"
+     ]
+    }
+   },
+   "wordpress": "https://hunter.cuny.edu/wp-json/",
+   "opendataRows": {
+    "campus": 1,
+    "retention": 63,
+    "programs": 14832,
+    "enrollment": 185,
+    "headcount": 16
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/hunter",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='Hunter College'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/hunter/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "487n-fp4r",
+      "url": "https://data.ny.gov/resource/487n-fp4r.json",
+      "where": "college_name='CUNY Hunter College'",
+      "rows": 185
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/hunter/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "ba86-tr5c",
+      "url": "https://data.ny.gov/resource/ba86-tr5c.json",
+      "where": "college='CUNY Hunter College'",
+      "rows": 63
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/hunter/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "28gk-bu58",
+      "url": "https://data.ny.gov/resource/28gk-bu58.json",
+      "where": "college='Hunter College'",
+      "rows": 14832
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/hunter/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "95p4-ep6e",
+      "url": "https://data.ny.gov/resource/95p4-ep6e.json",
+      "where": "cuny_institution='Hunter College'",
+      "rows": 16
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/hunter/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "c7f2-hjqd",
+      "url": "https://data.ny.gov/resource/c7f2-hjqd.json",
+      "where": "tap_college_code='1413'",
+      "rows": null
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/hunter/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:hc",
+      "rows": 4
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/hunter/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:hc"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/hunter/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "partial",
+     "source": {
+      "kind": "wordpress",
+      "url": "https://hunter.cuny.edu/wp-json/wp/v2/posts",
+      "note": "WordPress REST answers, but the posts collection returned no posts; news is likely a custom post type"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/hunter/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/hunter/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 8,
+    "partial": 1,
+    "design": 2
+   }
+  },
+  {
+   "slug": "john-jay",
+   "name": "John Jay College of Criminal Justice",
+   "type": "Senior College",
+   "host": "jjay.cuny.edu",
+   "keys": {
+    "ipeds": "190600",
+    "tapCollegeCode": "1414",
+    "academicWorksSet": "publication:jj",
+    "openDataNames": {
+     "campus": "John Jay College of Criminal Justice",
+     "retention": "CUNY John Jay College of Criminal Justice",
+     "programs": "John Jay College",
+     "enrollment": "CUNY John Jay College of Criminal Justice",
+     "headcount": [
+      "John Jay College",
+      "John Jay College of Criminal Justice"
+     ]
+    }
+   },
+   "wordpress": null,
+   "opendataRows": {
+    "campus": 1,
+    "retention": 63,
+    "programs": 5256,
+    "enrollment": 185,
+    "headcount": 16
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/john-jay",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='John Jay College of Criminal Justice'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/john-jay/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "487n-fp4r",
+      "url": "https://data.ny.gov/resource/487n-fp4r.json",
+      "where": "college_name='CUNY John Jay College of Criminal Justice'",
+      "rows": 185
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/john-jay/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "ba86-tr5c",
+      "url": "https://data.ny.gov/resource/ba86-tr5c.json",
+      "where": "college='CUNY John Jay College of Criminal Justice'",
+      "rows": 63
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/john-jay/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "28gk-bu58",
+      "url": "https://data.ny.gov/resource/28gk-bu58.json",
+      "where": "college='John Jay College'",
+      "rows": 5256
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/john-jay/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "95p4-ep6e",
+      "url": "https://data.ny.gov/resource/95p4-ep6e.json",
+      "where": "cuny_institution='John Jay College' OR cuny_institution='John Jay College of Criminal Justice'",
+      "rows": 16
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/john-jay/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "c7f2-hjqd",
+      "url": "https://data.ny.gov/resource/c7f2-hjqd.json",
+      "where": "tap_college_code='1414'",
+      "rows": null
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/john-jay/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:jj",
+      "rows": 9
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/john-jay/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:jj"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/john-jay/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "No open WordPress REST API answered on the college host when checked"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/john-jay/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/john-jay/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 8,
+    "gap": 1,
+    "design": 2
+   }
+  },
+  {
+   "slug": "lehman",
+   "name": "Lehman College",
+   "type": "Senior College",
+   "host": "lehman.cuny.edu",
+   "keys": {
+    "ipeds": "190637",
+    "tapCollegeCode": "1412",
+    "academicWorksSet": "publication:le",
+    "openDataNames": {
+     "campus": "Lehman College",
+     "retention": "CUNY Lehman College",
+     "programs": "Lehman College",
+     "enrollment": "CUNY Lehman College",
+     "headcount": [
+      "Lehman College"
+     ]
+    }
+   },
+   "wordpress": null,
+   "opendataRows": {
+    "campus": 1,
+    "retention": 63,
+    "programs": 10548,
+    "enrollment": 185,
+    "headcount": 16
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/lehman",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='Lehman College'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/lehman/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "487n-fp4r",
+      "url": "https://data.ny.gov/resource/487n-fp4r.json",
+      "where": "college_name='CUNY Lehman College'",
+      "rows": 185
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/lehman/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "ba86-tr5c",
+      "url": "https://data.ny.gov/resource/ba86-tr5c.json",
+      "where": "college='CUNY Lehman College'",
+      "rows": 63
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/lehman/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "28gk-bu58",
+      "url": "https://data.ny.gov/resource/28gk-bu58.json",
+      "where": "college='Lehman College'",
+      "rows": 10548
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/lehman/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "95p4-ep6e",
+      "url": "https://data.ny.gov/resource/95p4-ep6e.json",
+      "where": "cuny_institution='Lehman College'",
+      "rows": 16
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/lehman/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "c7f2-hjqd",
+      "url": "https://data.ny.gov/resource/c7f2-hjqd.json",
+      "where": "tap_college_code='1412'",
+      "rows": null
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/lehman/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:le",
+      "rows": 6
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/lehman/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:le"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/lehman/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "No open WordPress REST API answered on the college host when checked"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/lehman/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/lehman/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 8,
+    "gap": 1,
+    "design": 2
+   }
+  },
+  {
+   "slug": "queens",
+   "name": "Queens College",
+   "type": "Senior College",
+   "host": "qc.cuny.edu",
+   "keys": {
+    "ipeds": "190664",
+    "tapCollegeCode": "1416",
+    "academicWorksSet": "publication:qc",
+    "openDataNames": {
+     "campus": "Queens College",
+     "retention": "CUNY Queens College",
+     "programs": "Queens College",
+     "enrollment": "CUNY Queens College",
+     "headcount": [
+      "Queens College"
+     ]
+    }
+   },
+   "wordpress": "https://qc.cuny.edu/wp-json/",
+   "opendataRows": {
+    "campus": 1,
+    "retention": 63,
+    "programs": 14256,
+    "enrollment": 185,
+    "headcount": 16
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/queens",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='Queens College'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/queens/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "487n-fp4r",
+      "url": "https://data.ny.gov/resource/487n-fp4r.json",
+      "where": "college_name='CUNY Queens College'",
+      "rows": 185
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/queens/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "ba86-tr5c",
+      "url": "https://data.ny.gov/resource/ba86-tr5c.json",
+      "where": "college='CUNY Queens College'",
+      "rows": 63
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/queens/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "28gk-bu58",
+      "url": "https://data.ny.gov/resource/28gk-bu58.json",
+      "where": "college='Queens College'",
+      "rows": 14256
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/queens/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "95p4-ep6e",
+      "url": "https://data.ny.gov/resource/95p4-ep6e.json",
+      "where": "cuny_institution='Queens College'",
+      "rows": 16
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/queens/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "c7f2-hjqd",
+      "url": "https://data.ny.gov/resource/c7f2-hjqd.json",
+      "where": "tap_college_code='1416'",
+      "rows": null
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/queens/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:qc",
+      "rows": 4
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/queens/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:qc"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/queens/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "partial",
+     "source": {
+      "kind": "wordpress",
+      "url": "https://qc.cuny.edu/wp-json/wp/v2/posts",
+      "note": "WordPress REST answers, but the posts collection returned no posts; news is likely a custom post type"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/queens/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/queens/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 8,
+    "partial": 1,
+    "design": 2
+   }
+  },
+  {
+   "slug": "york",
+   "name": "York College",
+   "type": "Senior College",
+   "host": "york.cuny.edu",
+   "keys": {
+    "ipeds": "190691",
+    "tapCollegeCode": "1418",
+    "academicWorksSet": "publication:yc",
+    "openDataNames": {
+     "campus": "York College",
+     "retention": "CUNY York College",
+     "programs": "York College",
+     "enrollment": "CUNY York College",
+     "headcount": [
+      "York College"
+     ]
+    }
+   },
+   "wordpress": null,
+   "opendataRows": {
+    "campus": 1,
+    "retention": 63,
+    "programs": 4248,
+    "enrollment": 170,
+    "headcount": 16
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/york",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='York College'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/york/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "487n-fp4r",
+      "url": "https://data.ny.gov/resource/487n-fp4r.json",
+      "where": "college_name='CUNY York College'",
+      "rows": 170
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/york/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "ba86-tr5c",
+      "url": "https://data.ny.gov/resource/ba86-tr5c.json",
+      "where": "college='CUNY York College'",
+      "rows": 63
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/york/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "28gk-bu58",
+      "url": "https://data.ny.gov/resource/28gk-bu58.json",
+      "where": "college='York College'",
+      "rows": 4248
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/york/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "95p4-ep6e",
+      "url": "https://data.ny.gov/resource/95p4-ep6e.json",
+      "where": "cuny_institution='York College'",
+      "rows": 16
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/york/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "c7f2-hjqd",
+      "url": "https://data.ny.gov/resource/c7f2-hjqd.json",
+      "where": "tap_college_code='1418'",
+      "rows": null
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/york/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:yc",
+      "rows": 5
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/york/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:yc"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/york/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "No open WordPress REST API answered on the college host when checked"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/york/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/york/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 8,
+    "gap": 1,
+    "design": 2
+   }
+  },
+  {
+   "slug": "medgar-evers",
+   "name": "Medgar Evers College",
+   "type": "Comprehensive College",
+   "host": "mec.cuny.edu",
+   "keys": {
+    "ipeds": "190646",
+    "tapCollegeCode": "1415",
+    "academicWorksSet": "publication:me",
+    "openDataNames": {
+     "campus": "Medgar Evers College",
+     "retention": "CUNY Medgar Evers College",
+     "programs": "Medgar Evers College",
+     "enrollment": "CUNY Medgar Evers College",
+     "headcount": [
+      "Medgar Evers College"
+     ]
+    }
+   },
+   "wordpress": "https://mec.cuny.edu/wp-json/",
+   "opendataRows": {
+    "campus": 1,
+    "retention": 63,
+    "programs": 1368,
+    "enrollment": 148,
+    "headcount": 16
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/medgar-evers",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='Medgar Evers College'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/medgar-evers/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "487n-fp4r",
+      "url": "https://data.ny.gov/resource/487n-fp4r.json",
+      "where": "college_name='CUNY Medgar Evers College'",
+      "rows": 148
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/medgar-evers/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "ba86-tr5c",
+      "url": "https://data.ny.gov/resource/ba86-tr5c.json",
+      "where": "college='CUNY Medgar Evers College'",
+      "rows": 63
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/medgar-evers/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "28gk-bu58",
+      "url": "https://data.ny.gov/resource/28gk-bu58.json",
+      "where": "college='Medgar Evers College'",
+      "rows": 1368
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/medgar-evers/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "95p4-ep6e",
+      "url": "https://data.ny.gov/resource/95p4-ep6e.json",
+      "where": "cuny_institution='Medgar Evers College'",
+      "rows": 16
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/medgar-evers/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "c7f2-hjqd",
+      "url": "https://data.ny.gov/resource/c7f2-hjqd.json",
+      "where": "tap_college_code='1415'",
+      "rows": null
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/medgar-evers/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:me",
+      "rows": 3
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/medgar-evers/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:me"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/medgar-evers/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "bound",
+     "source": {
+      "kind": "wordpress",
+      "url": "https://mec.cuny.edu/wp-json/wp/v2/posts",
+      "params": {
+       "per_page": 10,
+       "_fields": "id,date,title,link,excerpt"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/medgar-evers/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/medgar-evers/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 9,
+    "design": 2
+   }
+  },
+  {
+   "slug": "city-tech",
+   "name": "New York City College of Technology",
+   "type": "Comprehensive College",
+   "host": "citytech.cuny.edu",
+   "keys": {
+    "ipeds": "190655",
+    "tapCollegeCode": "1405",
+    "academicWorksSet": "publication:ny",
+    "openDataNames": {
+     "campus": "New York City College of Technology",
+     "retention": "CUNY New York City College of Technology",
+     "programs": "NYC College of Technology",
+     "enrollment": "CUNY New York City College of Technology",
+     "headcount": [
+      "NYC College of Technology",
+      "New York City College of Technology"
+     ]
+    }
+   },
+   "wordpress": null,
+   "opendataRows": {
+    "campus": 1,
+    "retention": 56,
+    "programs": 3096,
+    "enrollment": 148,
+    "headcount": 16
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/city-tech",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='New York City College of Technology'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/city-tech/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "487n-fp4r",
+      "url": "https://data.ny.gov/resource/487n-fp4r.json",
+      "where": "college_name='CUNY New York City College of Technology'",
+      "rows": 148
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/city-tech/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "ba86-tr5c",
+      "url": "https://data.ny.gov/resource/ba86-tr5c.json",
+      "where": "college='CUNY New York City College of Technology'",
+      "rows": 56
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/city-tech/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "28gk-bu58",
+      "url": "https://data.ny.gov/resource/28gk-bu58.json",
+      "where": "college='NYC College of Technology'",
+      "rows": 3096
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/city-tech/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "95p4-ep6e",
+      "url": "https://data.ny.gov/resource/95p4-ep6e.json",
+      "where": "cuny_institution='NYC College of Technology' OR cuny_institution='New York City College of Technology'",
+      "rows": 16
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/city-tech/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "c7f2-hjqd",
+      "url": "https://data.ny.gov/resource/c7f2-hjqd.json",
+      "where": "tap_college_code='1405'",
+      "rows": null
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/city-tech/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:ny",
+      "rows": 13
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/city-tech/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:ny"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/city-tech/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "No open WordPress REST API answered on the college host when checked"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/city-tech/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/city-tech/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 8,
+    "gap": 1,
+    "design": 2
+   }
+  },
+  {
+   "slug": "csi",
+   "name": "College of Staten Island",
+   "type": "Comprehensive College",
+   "host": "csi.cuny.edu",
+   "keys": {
+    "ipeds": "190558",
+    "tapCollegeCode": "1417",
+    "academicWorksSet": "publication:si",
+    "openDataNames": {
+     "campus": "College of Staten Island",
+     "retention": "CUNY College of Staten Island",
+     "programs": "The College of Staten Island",
+     "enrollment": "CUNY College of Staten Island",
+     "headcount": [
+      "College of Staten Island"
+     ]
+    }
+   },
+   "wordpress": null,
+   "opendataRows": {
+    "campus": 1,
+    "retention": 63,
+    "programs": 7452,
+    "enrollment": 185,
+    "headcount": 16
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/csi",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='College of Staten Island'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/csi/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "487n-fp4r",
+      "url": "https://data.ny.gov/resource/487n-fp4r.json",
+      "where": "college_name='CUNY College of Staten Island'",
+      "rows": 185
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/csi/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "ba86-tr5c",
+      "url": "https://data.ny.gov/resource/ba86-tr5c.json",
+      "where": "college='CUNY College of Staten Island'",
+      "rows": 63
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/csi/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "28gk-bu58",
+      "url": "https://data.ny.gov/resource/28gk-bu58.json",
+      "where": "college='The College of Staten Island'",
+      "rows": 7452
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/csi/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "95p4-ep6e",
+      "url": "https://data.ny.gov/resource/95p4-ep6e.json",
+      "where": "cuny_institution='College of Staten Island'",
+      "rows": 16
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/csi/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "c7f2-hjqd",
+      "url": "https://data.ny.gov/resource/c7f2-hjqd.json",
+      "where": "tap_college_code='1417'",
+      "rows": null
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/csi/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:si",
+      "rows": 5
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/csi/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:si"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/csi/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "No open WordPress REST API answered on the college host when checked"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/csi/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/csi/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 8,
+    "gap": 1,
+    "design": 2
+   }
+  },
+  {
+   "slug": "bmcc",
+   "name": "Borough of Manhattan Community College",
+   "type": "Community College",
+   "host": "bmcc.cuny.edu",
+   "keys": {
+    "ipeds": "190521",
+    "tapCollegeCode": "1404",
+    "academicWorksSet": "publication:bm",
+    "openDataNames": {
+     "campus": "Borough of Manhattan Community College",
+     "retention": "CUNY Borough of Manhattan Community College",
+     "programs": "Borough of Manhattan Community College",
+     "enrollment": "CUNY Borough of Manhattan Community College",
+     "headcount": [
+      "Borough of Manhattan CC",
+      "Borough of Manhattan Community College"
+     ]
+    }
+   },
+   "wordpress": "https://www.bmcc.cuny.edu/wp-json/",
+   "opendataRows": {
+    "campus": 1,
+    "retention": 66,
+    "programs": 2484,
+    "enrollment": 148,
+    "headcount": 16
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/bmcc",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='Borough of Manhattan Community College'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/bmcc/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "487n-fp4r",
+      "url": "https://data.ny.gov/resource/487n-fp4r.json",
+      "where": "college_name='CUNY Borough of Manhattan Community College'",
+      "rows": 148
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/bmcc/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "ba86-tr5c",
+      "url": "https://data.ny.gov/resource/ba86-tr5c.json",
+      "where": "college='CUNY Borough of Manhattan Community College'",
+      "rows": 66
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/bmcc/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "28gk-bu58",
+      "url": "https://data.ny.gov/resource/28gk-bu58.json",
+      "where": "college='Borough of Manhattan Community College'",
+      "rows": 2484
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/bmcc/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "95p4-ep6e",
+      "url": "https://data.ny.gov/resource/95p4-ep6e.json",
+      "where": "cuny_institution='Borough of Manhattan CC' OR cuny_institution='Borough of Manhattan Community College'",
+      "rows": 16
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/bmcc/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "c7f2-hjqd",
+      "url": "https://data.ny.gov/resource/c7f2-hjqd.json",
+      "where": "tap_college_code='1404'",
+      "rows": null
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/bmcc/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:bm",
+      "rows": 5
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/bmcc/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:bm"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/bmcc/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "partial",
+     "source": {
+      "kind": "wordpress",
+      "url": "https://www.bmcc.cuny.edu/wp-json/wp/v2/posts",
+      "note": "WordPress REST answers, but the posts collection returned no posts; news is likely a custom post type"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/bmcc/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/bmcc/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 8,
+    "partial": 1,
+    "design": 2
+   }
+  },
+  {
+   "slug": "bronx-cc",
+   "name": "Bronx Community College",
+   "type": "Community College",
+   "host": "bcc.cuny.edu",
+   "keys": {
+    "ipeds": "190530",
+    "tapCollegeCode": "1400",
+    "academicWorksSet": "publication:bx",
+    "openDataNames": {
+     "campus": "Bronx Community College",
+     "retention": "CUNY Bronx Community College",
+     "programs": "Bronx Community College",
+     "enrollment": "CUNY Bronx Community College",
+     "headcount": [
+      "Bronx CC",
+      "Bronx Community College"
+     ]
+    }
+   },
+   "wordpress": "https://www.bcc.cuny.edu/wp-json/",
+   "opendataRows": {
+    "campus": 1,
+    "retention": 66,
+    "programs": 2376,
+    "enrollment": 148,
+    "headcount": 16
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/bronx-cc",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='Bronx Community College'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/bronx-cc/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "487n-fp4r",
+      "url": "https://data.ny.gov/resource/487n-fp4r.json",
+      "where": "college_name='CUNY Bronx Community College'",
+      "rows": 148
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/bronx-cc/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "ba86-tr5c",
+      "url": "https://data.ny.gov/resource/ba86-tr5c.json",
+      "where": "college='CUNY Bronx Community College'",
+      "rows": 66
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/bronx-cc/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "28gk-bu58",
+      "url": "https://data.ny.gov/resource/28gk-bu58.json",
+      "where": "college='Bronx Community College'",
+      "rows": 2376
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/bronx-cc/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "95p4-ep6e",
+      "url": "https://data.ny.gov/resource/95p4-ep6e.json",
+      "where": "cuny_institution='Bronx CC' OR cuny_institution='Bronx Community College'",
+      "rows": 16
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/bronx-cc/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "c7f2-hjqd",
+      "url": "https://data.ny.gov/resource/c7f2-hjqd.json",
+      "where": "tap_college_code='1400'",
+      "rows": null
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/bronx-cc/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:bx",
+      "rows": 11
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/bronx-cc/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:bx"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/bronx-cc/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "bound",
+     "source": {
+      "kind": "wordpress",
+      "url": "https://www.bcc.cuny.edu/wp-json/wp/v2/posts",
+      "params": {
+       "per_page": 10,
+       "_fields": "id,date,title,link,excerpt"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/bronx-cc/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/bronx-cc/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 9,
+    "design": 2
+   }
+  },
+  {
+   "slug": "guttman",
+   "name": "Guttman Community College",
+   "type": "Community College",
+   "host": "guttman.cuny.edu",
+   "keys": {
+    "ipeds": "475565",
+    "tapCollegeCode": "1421",
+    "academicWorksSet": "publication:nc",
+    "openDataNames": {
+     "campus": "Guttman Community College",
+     "retention": "CUNY Guttman Community College",
+     "programs": "Guttman Community College",
+     "enrollment": "CUNY Guttman Community College",
+     "headcount": [
+      "Guttman Community College"
+     ]
+    }
+   },
+   "wordpress": null,
+   "opendataRows": {
+    "campus": 1,
+    "retention": 25,
+    "programs": 360,
+    "enrollment": 48,
+    "headcount": 13
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/guttman",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='Guttman Community College'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/guttman/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "487n-fp4r",
+      "url": "https://data.ny.gov/resource/487n-fp4r.json",
+      "where": "college_name='CUNY Guttman Community College'",
+      "rows": 48
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/guttman/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "ba86-tr5c",
+      "url": "https://data.ny.gov/resource/ba86-tr5c.json",
+      "where": "college='CUNY Guttman Community College'",
+      "rows": 25
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/guttman/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "28gk-bu58",
+      "url": "https://data.ny.gov/resource/28gk-bu58.json",
+      "where": "college='Guttman Community College'",
+      "rows": 360
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/guttman/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "95p4-ep6e",
+      "url": "https://data.ny.gov/resource/95p4-ep6e.json",
+      "where": "cuny_institution='Guttman Community College'",
+      "rows": 13
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/guttman/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "c7f2-hjqd",
+      "url": "https://data.ny.gov/resource/c7f2-hjqd.json",
+      "where": "tap_college_code='1421'",
+      "rows": null
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/guttman/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:nc",
+      "rows": 6
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/guttman/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:nc"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/guttman/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "No open WordPress REST API answered on the college host when checked"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/guttman/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/guttman/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 8,
+    "gap": 1,
+    "design": 2
+   }
+  },
+  {
+   "slug": "hostos",
+   "name": "Hostos Community College",
+   "type": "Community College",
+   "host": "hostos.cuny.edu",
+   "keys": {
+    "ipeds": "190585",
+    "tapCollegeCode": "1401",
+    "academicWorksSet": "publication:ho",
+    "openDataNames": {
+     "campus": "Hostos Community College",
+     "retention": "CUNY Hostos Community College",
+     "programs": "Hostos Community College",
+     "enrollment": "CUNY Hostos Community College",
+     "headcount": [
+      "Hostos CC",
+      "Hostos Community College"
+     ]
+    }
+   },
+   "wordpress": null,
+   "opendataRows": {
+    "campus": 1,
+    "retention": 66,
+    "programs": 1260,
+    "enrollment": 148,
+    "headcount": 16
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/hostos",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='Hostos Community College'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/hostos/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "487n-fp4r",
+      "url": "https://data.ny.gov/resource/487n-fp4r.json",
+      "where": "college_name='CUNY Hostos Community College'",
+      "rows": 148
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/hostos/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "ba86-tr5c",
+      "url": "https://data.ny.gov/resource/ba86-tr5c.json",
+      "where": "college='CUNY Hostos Community College'",
+      "rows": 66
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/hostos/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "28gk-bu58",
+      "url": "https://data.ny.gov/resource/28gk-bu58.json",
+      "where": "college='Hostos Community College'",
+      "rows": 1260
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/hostos/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "95p4-ep6e",
+      "url": "https://data.ny.gov/resource/95p4-ep6e.json",
+      "where": "cuny_institution='Hostos CC' OR cuny_institution='Hostos Community College'",
+      "rows": 16
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/hostos/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "c7f2-hjqd",
+      "url": "https://data.ny.gov/resource/c7f2-hjqd.json",
+      "where": "tap_college_code='1401'",
+      "rows": null
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/hostos/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:ho",
+      "rows": 11
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/hostos/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:ho"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/hostos/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "No open WordPress REST API answered on the college host when checked"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/hostos/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/hostos/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 8,
+    "gap": 1,
+    "design": 2
+   }
+  },
+  {
+   "slug": "kingsborough",
+   "name": "Kingsborough Community College",
+   "type": "Community College",
+   "host": "kbcc.cuny.edu",
+   "keys": {
+    "ipeds": "190619",
+    "tapCollegeCode": "1402",
+    "academicWorksSet": "publication:kb",
+    "openDataNames": {
+     "campus": "Kingsborough Community College",
+     "retention": "CUNY Kingsborough Community College",
+     "programs": "Kingsborough Community College",
+     "enrollment": "CUNY Kingsborough Community College",
+     "headcount": [
+      "Kingsborough CC",
+      "Kingsborough Community College"
+     ]
+    }
+   },
+   "wordpress": null,
+   "opendataRows": {
+    "campus": 1,
+    "retention": 66,
+    "programs": 2340,
+    "enrollment": 148,
+    "headcount": 16
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/kingsborough",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='Kingsborough Community College'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/kingsborough/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "487n-fp4r",
+      "url": "https://data.ny.gov/resource/487n-fp4r.json",
+      "where": "college_name='CUNY Kingsborough Community College'",
+      "rows": 148
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/kingsborough/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "ba86-tr5c",
+      "url": "https://data.ny.gov/resource/ba86-tr5c.json",
+      "where": "college='CUNY Kingsborough Community College'",
+      "rows": 66
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/kingsborough/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "28gk-bu58",
+      "url": "https://data.ny.gov/resource/28gk-bu58.json",
+      "where": "college='Kingsborough Community College'",
+      "rows": 2340
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/kingsborough/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "95p4-ep6e",
+      "url": "https://data.ny.gov/resource/95p4-ep6e.json",
+      "where": "cuny_institution='Kingsborough CC' OR cuny_institution='Kingsborough Community College'",
+      "rows": 16
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/kingsborough/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "c7f2-hjqd",
+      "url": "https://data.ny.gov/resource/c7f2-hjqd.json",
+      "where": "tap_college_code='1402'",
+      "rows": null
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/kingsborough/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:kb",
+      "rows": 5
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/kingsborough/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:kb"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/kingsborough/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "No open WordPress REST API answered on the college host when checked"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/kingsborough/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/kingsborough/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 8,
+    "gap": 1,
+    "design": 2
+   }
+  },
+  {
+   "slug": "laguardia",
+   "name": "LaGuardia Community College",
+   "type": "Community College",
+   "host": "laguardia.edu",
+   "keys": {
+    "ipeds": "190628",
+    "tapCollegeCode": "1403",
+    "academicWorksSet": "publication:lg",
+    "openDataNames": {
+     "campus": "LaGuardia Community College",
+     "retention": "CUNY LaGuardia Community College",
+     "programs": "LaGuardia Community College",
+     "enrollment": "CUNY LaGuardia Community College",
+     "headcount": [
+      "LaGuardia CC",
+      "LaGuardia Community College"
+     ]
+    }
+   },
+   "wordpress": "https://laguardia.edu/wp-json/",
+   "opendataRows": {
+    "campus": 1,
+    "retention": 66,
+    "programs": 2304,
+    "enrollment": 148,
+    "headcount": 16
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/laguardia",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='LaGuardia Community College'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/laguardia/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "487n-fp4r",
+      "url": "https://data.ny.gov/resource/487n-fp4r.json",
+      "where": "college_name='CUNY LaGuardia Community College'",
+      "rows": 148
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/laguardia/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "ba86-tr5c",
+      "url": "https://data.ny.gov/resource/ba86-tr5c.json",
+      "where": "college='CUNY LaGuardia Community College'",
+      "rows": 66
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/laguardia/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "28gk-bu58",
+      "url": "https://data.ny.gov/resource/28gk-bu58.json",
+      "where": "college='LaGuardia Community College'",
+      "rows": 2304
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/laguardia/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "95p4-ep6e",
+      "url": "https://data.ny.gov/resource/95p4-ep6e.json",
+      "where": "cuny_institution='LaGuardia CC' OR cuny_institution='LaGuardia Community College'",
+      "rows": 16
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/laguardia/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "c7f2-hjqd",
+      "url": "https://data.ny.gov/resource/c7f2-hjqd.json",
+      "where": "tap_college_code='1403'",
+      "rows": null
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/laguardia/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:lg",
+      "rows": 17
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/laguardia/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:lg"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/laguardia/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "bound",
+     "source": {
+      "kind": "wordpress",
+      "url": "https://laguardia.edu/wp-json/wp/v2/posts",
+      "params": {
+       "per_page": 10,
+       "_fields": "id,date,title,link,excerpt"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/laguardia/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/laguardia/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 9,
+    "design": 2
+   }
+  },
+  {
+   "slug": "queensborough",
+   "name": "Queensborough Community College",
+   "type": "Community College",
+   "host": "qcc.cuny.edu",
+   "keys": {
+    "ipeds": "190673",
+    "tapCollegeCode": "1407",
+    "academicWorksSet": "publication:qb",
+    "openDataNames": {
+     "campus": "Queensborough Community College",
+     "retention": "CUNY Queensborough Community College",
+     "programs": "Queensborough Community College",
+     "enrollment": "CUNY Queensborough Community College",
+     "headcount": [
+      "Queensborough CC",
+      "Queensborough Community College"
+     ]
+    }
+   },
+   "wordpress": null,
+   "opendataRows": {
+    "campus": 1,
+    "retention": 66,
+    "programs": 2340,
+    "enrollment": 148,
+    "headcount": 16
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/queensborough",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='Queensborough Community College'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/queensborough/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "487n-fp4r",
+      "url": "https://data.ny.gov/resource/487n-fp4r.json",
+      "where": "college_name='CUNY Queensborough Community College'",
+      "rows": 148
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/queensborough/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "ba86-tr5c",
+      "url": "https://data.ny.gov/resource/ba86-tr5c.json",
+      "where": "college='CUNY Queensborough Community College'",
+      "rows": 66
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/queensborough/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "28gk-bu58",
+      "url": "https://data.ny.gov/resource/28gk-bu58.json",
+      "where": "college='Queensborough Community College'",
+      "rows": 2340
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/queensborough/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "95p4-ep6e",
+      "url": "https://data.ny.gov/resource/95p4-ep6e.json",
+      "where": "cuny_institution='Queensborough CC' OR cuny_institution='Queensborough Community College'",
+      "rows": 16
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/queensborough/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "c7f2-hjqd",
+      "url": "https://data.ny.gov/resource/c7f2-hjqd.json",
+      "where": "tap_college_code='1407'",
+      "rows": null
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/queensborough/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:qb",
+      "rows": 3
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/queensborough/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:qb"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/queensborough/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "No open WordPress REST API answered on the college host when checked"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/queensborough/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/queensborough/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 8,
+    "gap": 1,
+    "design": 2
+   }
+  },
+  {
+   "slug": "graduate-center",
+   "name": "The Graduate Center",
+   "type": "Graduate and Professional School",
+   "host": "gc.cuny.edu",
+   "keys": {
+    "ipeds": "190576",
+    "tapCollegeCode": "1420",
+    "academicWorksSet": "publication:gc",
+    "openDataNames": {
+     "campus": "The Graduate School and University Center",
+     "retention": null,
+     "programs": "Graduate Center",
+     "enrollment": "CUNY Graduate School and University Center",
+     "headcount": [
+      "Graduate Center",
+      "Graduate School and University Center"
+     ]
+    }
+   },
+   "wordpress": null,
+   "opendataRows": {
+    "campus": 1,
+    "retention": null,
+    "programs": 3240,
+    "enrollment": 74,
+    "headcount": 17
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/graduate-center",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='The Graduate School and University Center'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/graduate-center/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "487n-fp4r",
+      "url": "https://data.ny.gov/resource/487n-fp4r.json",
+      "where": "college_name='CUNY Graduate School and University Center'",
+      "rows": 74
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/graduate-center/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/graduate-center/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "28gk-bu58",
+      "url": "https://data.ny.gov/resource/28gk-bu58.json",
+      "where": "college='Graduate Center'",
+      "rows": 3240
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/graduate-center/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "95p4-ep6e",
+      "url": "https://data.ny.gov/resource/95p4-ep6e.json",
+      "where": "cuny_institution='Graduate Center' OR cuny_institution='Graduate School and University Center'",
+      "rows": 17
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/graduate-center/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "c7f2-hjqd",
+      "url": "https://data.ny.gov/resource/c7f2-hjqd.json",
+      "where": "tap_college_code='1420'",
+      "rows": null
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/graduate-center/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:gc",
+      "rows": 61
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/graduate-center/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:gc"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/graduate-center/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "No open WordPress REST API answered on the college host when checked"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/graduate-center/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/graduate-center/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 7,
+    "gap": 2,
+    "design": 2
+   }
+  },
+  {
+   "slug": "law",
+   "name": "CUNY School of Law",
+   "type": "Graduate and Professional School",
+   "host": "law.cuny.edu",
+   "keys": {
+    "ipeds": "190682",
+    "tapCollegeCode": null,
+    "academicWorksSet": "publication:cl",
+    "openDataNames": {
+     "campus": "School of Law",
+     "retention": null,
+     "programs": "CUNY Law School",
+     "enrollment": "CUNY Law School",
+     "headcount": [
+      "Law School"
+     ]
+    }
+   },
+   "wordpress": "https://www.law.cuny.edu/wp-json/",
+   "opendataRows": {
+    "campus": 1,
+    "retention": null,
+    "programs": 180,
+    "enrollment": 74,
+    "headcount": 16
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/law",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='School of Law'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/law/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "487n-fp4r",
+      "url": "https://data.ny.gov/resource/487n-fp4r.json",
+      "where": "college_name='CUNY Law School'",
+      "rows": 74
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/law/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/law/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "28gk-bu58",
+      "url": "https://data.ny.gov/resource/28gk-bu58.json",
+      "where": "college='CUNY Law School'",
+      "rows": 180
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/law/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "95p4-ep6e",
+      "url": "https://data.ny.gov/resource/95p4-ep6e.json",
+      "where": "cuny_institution='Law School'",
+      "rows": 16
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/law/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/law/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:cl",
+      "rows": 2
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/law/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:cl"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/law/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "bound",
+     "source": {
+      "kind": "wordpress",
+      "url": "https://www.law.cuny.edu/wp-json/wp/v2/posts",
+      "params": {
+       "per_page": 10,
+       "_fields": "id,date,title,link,excerpt"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/law/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/law/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 7,
+    "gap": 2,
+    "design": 2
+   }
+  },
+  {
+   "slug": "journalism",
+   "name": "Craig Newmark Graduate School of Journalism",
+   "type": "Graduate and Professional School",
+   "host": "journalism.cuny.edu",
+   "keys": {
+    "ipeds": "190576",
+    "tapCollegeCode": null,
+    "academicWorksSet": "publication:gj",
+    "openDataNames": {
+     "campus": "School of Journalism",
+     "retention": null,
+     "programs": "School of Journalism",
+     "enrollment": "CUNY School of Journalism",
+     "headcount": []
+    }
+   },
+   "wordpress": null,
+   "opendataRows": {
+    "campus": 1,
+    "retention": null,
+    "programs": 144,
+    "enrollment": 42,
+    "headcount": null
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/journalism",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='School of Journalism'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/journalism/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "487n-fp4r",
+      "url": "https://data.ny.gov/resource/487n-fp4r.json",
+      "where": "college_name='CUNY School of Journalism'",
+      "rows": 42
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/journalism/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/journalism/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "28gk-bu58",
+      "url": "https://data.ny.gov/resource/28gk-bu58.json",
+      "where": "college='School of Journalism'",
+      "rows": 144
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/journalism/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/journalism/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/journalism/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:gj",
+      "rows": 12
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/journalism/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:gj"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/journalism/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "No open WordPress REST API answered on the college host when checked"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/journalism/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/journalism/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 5,
+    "gap": 4,
+    "design": 2
+   }
+  },
+  {
+   "slug": "public-health",
+   "name": "CUNY Graduate School of Public Health and Health Policy",
+   "type": "Graduate and Professional School",
+   "host": "sph.cuny.edu",
+   "keys": {
+    "ipeds": "190576",
+    "tapCollegeCode": null,
+    "academicWorksSet": "publication:sph",
+    "openDataNames": {
+     "campus": "School of Public Health",
+     "retention": null,
+     "programs": "School of Public Health",
+     "enrollment": "CUNY School of Public Health",
+     "headcount": []
+    }
+   },
+   "wordpress": "https://sph.cuny.edu/wp-json/",
+   "opendataRows": {
+    "campus": 1,
+    "retention": null,
+    "programs": 468,
+    "enrollment": 22,
+    "headcount": null
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/public-health",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='School of Public Health'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/public-health/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "487n-fp4r",
+      "url": "https://data.ny.gov/resource/487n-fp4r.json",
+      "where": "college_name='CUNY School of Public Health'",
+      "rows": 22
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/public-health/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/public-health/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "28gk-bu58",
+      "url": "https://data.ny.gov/resource/28gk-bu58.json",
+      "where": "college='School of Public Health'",
+      "rows": 468
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/public-health/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/public-health/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/public-health/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:sph",
+      "rows": 9
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/public-health/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:sph"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/public-health/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "bound",
+     "source": {
+      "kind": "wordpress",
+      "url": "https://sph.cuny.edu/wp-json/wp/v2/posts",
+      "params": {
+       "per_page": 10,
+       "_fields": "id,date,title,link,excerpt"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/public-health/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/public-health/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 6,
+    "gap": 3,
+    "design": 2
+   }
+  },
+  {
+   "slug": "sps",
+   "name": "CUNY School of Professional Studies",
+   "type": "Graduate and Professional School",
+   "host": "sps.cuny.edu",
+   "keys": {
+    "ipeds": "190576",
+    "tapCollegeCode": null,
+    "academicWorksSet": "publication:sps",
+    "openDataNames": {
+     "campus": "School of Professional Studies",
+     "retention": null,
+     "programs": "School Prof Studies (GC)",
+     "enrollment": "CUNY School of Professional Studies",
+     "headcount": []
+    }
+   },
+   "wordpress": null,
+   "opendataRows": {
+    "campus": 1,
+    "retention": null,
+    "programs": 1980,
+    "enrollment": 91,
+    "headcount": null
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/sps",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='School of Professional Studies'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/sps/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "487n-fp4r",
+      "url": "https://data.ny.gov/resource/487n-fp4r.json",
+      "where": "college_name='CUNY School of Professional Studies'",
+      "rows": 91
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/sps/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/sps/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "28gk-bu58",
+      "url": "https://data.ny.gov/resource/28gk-bu58.json",
+      "where": "college='School Prof Studies (GC)'",
+      "rows": 1980
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/sps/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/sps/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/sps/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:sps",
+      "rows": 4
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/sps/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:sps"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/sps/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "No open WordPress REST API answered on the college host when checked"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/sps/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/sps/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 5,
+    "gap": 4,
+    "design": 2
+   }
+  },
+  {
+   "slug": "labor-urban",
+   "name": "CUNY School of Labor and Urban Studies",
+   "type": "Graduate and Professional School",
+   "host": "slu.cuny.edu",
+   "keys": {
+    "ipeds": "190576",
+    "tapCollegeCode": null,
+    "academicWorksSet": "publication:slu",
+    "openDataNames": {
+     "campus": "School of Labor and Urban Studies",
+     "retention": "CUNY School of Labor and Urban Studies",
+     "programs": "Labor and Urban Studies",
+     "enrollment": "CUNY School of Labor and Urban Studies",
+     "headcount": []
+    }
+   },
+   "wordpress": "https://slu.cuny.edu/wp-json/",
+   "opendataRows": {
+    "campus": 1,
+    "retention": 1,
+    "programs": 648,
+    "enrollment": 43,
+    "headcount": null
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/labor-urban",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='School of Labor and Urban Studies'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/labor-urban/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "487n-fp4r",
+      "url": "https://data.ny.gov/resource/487n-fp4r.json",
+      "where": "college_name='CUNY School of Labor and Urban Studies'",
+      "rows": 43
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/labor-urban/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "ba86-tr5c",
+      "url": "https://data.ny.gov/resource/ba86-tr5c.json",
+      "where": "college='CUNY School of Labor and Urban Studies'",
+      "rows": 1
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/labor-urban/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "28gk-bu58",
+      "url": "https://data.ny.gov/resource/28gk-bu58.json",
+      "where": "college='Labor and Urban Studies'",
+      "rows": 648
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/labor-urban/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/labor-urban/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/labor-urban/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:slu",
+      "rows": 2
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/labor-urban/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:slu"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/labor-urban/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "bound",
+     "source": {
+      "kind": "wordpress",
+      "url": "https://slu.cuny.edu/wp-json/wp/v2/posts",
+      "params": {
+       "per_page": 10,
+       "_fields": "id,date,title,link,excerpt"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/labor-urban/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/labor-urban/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 7,
+    "gap": 2,
+    "design": 2
+   }
+  },
+  {
+   "slug": "medicine",
+   "name": "CUNY School of Medicine",
+   "type": "Graduate and Professional School",
+   "host": "ccny.cuny.edu/csom",
+   "keys": {
+    "ipeds": "190567",
+    "tapCollegeCode": null,
+    "academicWorksSet": null,
+    "openDataNames": {
+     "campus": "School of Medicine",
+     "retention": null,
+     "programs": "Medical School (CC)",
+     "enrollment": "CUNY School of Medicine",
+     "headcount": []
+    }
+   },
+   "wordpress": null,
+   "opendataRows": {
+    "campus": 1,
+    "retention": null,
+    "programs": 36,
+    "enrollment": 22,
+    "headcount": null
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/medicine",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='School of Medicine'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/medicine/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "487n-fp4r",
+      "url": "https://data.ny.gov/resource/487n-fp4r.json",
+      "where": "college_name='CUNY School of Medicine'",
+      "rows": 22
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/medicine/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/medicine/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "28gk-bu58",
+      "url": "https://data.ny.gov/resource/28gk-bu58.json",
+      "where": "college='Medical School (CC)'",
+      "rows": 36
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/medicine/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/medicine/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/medicine/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "No Academic Works community of its own"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/medicine/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "No open WordPress REST API answered on the college host when checked"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/medicine/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/medicine/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 3,
+    "gap": 5,
+    "design": 2
+   }
+  },
+  {
+   "slug": "macaulay",
+   "name": "Macaulay Honors College",
+   "type": "Honors College",
+   "host": "macaulay.cuny.edu",
+   "keys": {
+    "ipeds": null,
+    "tapCollegeCode": null,
+    "academicWorksSet": "publication:mhc",
+    "openDataNames": {
+     "campus": "Macaulay Honors College",
+     "retention": null,
+     "programs": null,
+     "enrollment": null,
+     "headcount": []
+    }
+   },
+   "wordpress": "https://macaulay.cuny.edu/wp-json/",
+   "opendataRows": {
+    "campus": 1,
+    "retention": null,
+    "programs": null,
+    "enrollment": null,
+    "headcount": null
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/macaulay",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "irqs-74ez",
+      "url": "https://data.ny.gov/resource/irqs-74ez.json",
+      "where": "campus='Macaulay Honors College'"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/macaulay/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "CUNY Enrollment Trends by College: Beginning Fall 1990 has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/macaulay/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/macaulay/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "CUNY Programs: Beginning Fall 2008 has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/macaulay/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/macaulay/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/macaulay/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:mhc",
+      "rows": 3
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/macaulay/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:mhc"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/macaulay/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "bound",
+     "source": {
+      "kind": "wordpress",
+      "url": "https://macaulay.cuny.edu/wp-json/wp/v2/posts",
+      "params": {
+       "per_page": 10,
+       "_fields": "id,date,title,link,excerpt"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/macaulay/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/macaulay/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "bound": 4,
+    "gap": 5,
+    "design": 2
+   }
+  },
+  {
+   "slug": "central-office",
+   "name": "CUNY Central Office",
+   "type": "University-wide",
+   "host": "cuny.edu",
+   "keys": {
+    "ipeds": null,
+    "tapCollegeCode": null,
+    "academicWorksSet": "publication:al",
+    "openDataNames": {
+     "campus": null,
+     "retention": null,
+     "programs": null,
+     "enrollment": null,
+     "headcount": [
+      "Central Office"
+     ]
+    }
+   },
+   "wordpress": "https://cuny.edu/wp-json/",
+   "opendataRows": {
+    "campus": null,
+    "retention": null,
+    "programs": null,
+    "enrollment": null,
+    "headcount": 16
+   },
+   "checked": "2026-12-21",
+   "operations": [
+    {
+     "operationId": "getCollege",
+     "method": "get",
+     "path": "/colleges/central-office",
+     "summary": "The college, its location and every key it goes by",
+     "schema": "college",
+     "status": "partial",
+     "source": {
+      "kind": "registry",
+      "note": "From this project's college registry; no campus row in NY Open Data"
+     },
+     "many": false
+    },
+    {
+     "operationId": "listEnrollment",
+     "method": "get",
+     "path": "/colleges/central-office/enrollment",
+     "summary": "Fall enrollment by type, since 1990",
+     "schema": "enrollment-record",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "CUNY Enrollment Trends by College: Beginning Fall 1990 has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listRetention",
+     "method": "get",
+     "path": "/colleges/central-office/retention",
+     "summary": "Retention and graduation rates by entering cohort",
+     "schema": "retention-record",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listPrograms",
+     "method": "get",
+     "path": "/colleges/central-office/programs",
+     "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+     "schema": "program",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "CUNY Programs: Beginning Fall 2008 has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listEmployees",
+     "method": "get",
+     "path": "/colleges/central-office/employees",
+     "summary": "Employee and faculty headcount by year",
+     "schema": "employee-headcount",
+     "status": "bound",
+     "source": {
+      "kind": "soda",
+      "dataset": "95p4-ep6e",
+      "url": "https://data.ny.gov/resource/95p4-ep6e.json",
+      "where": "cuny_institution='Central Office'",
+      "rows": 16
+     },
+     "many": true
+    },
+    {
+     "operationId": "listStateAid",
+     "method": "get",
+     "path": "/colleges/central-office/state-aid",
+     "summary": "Excelsior Scholarship recipients and dollars",
+     "schema": "state-aid-award",
+     "status": "gap",
+     "source": {
+      "kind": "none",
+      "note": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCollections",
+     "method": "get",
+     "path": "/colleges/central-office/collections",
+     "summary": "Academic Works collections (OAI-PMH sets)",
+     "schema": "collection",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListSets"
+      },
+      "filter": "setSpec starts with publication:al",
+      "rows": 1
+     },
+     "many": true
+    },
+    {
+     "operationId": "listScholarship",
+     "method": "get",
+     "path": "/colleges/central-office/scholarship",
+     "summary": "Works in the college's Academic Works community",
+     "schema": "scholarship-record",
+     "status": "bound",
+     "source": {
+      "kind": "oai-pmh",
+      "url": "https://academicworks.cuny.edu/do/oai/",
+      "params": {
+       "verb": "ListRecords",
+       "metadataPrefix": "oai_dc",
+       "set": "publication:al"
+      }
+     },
+     "many": true
+    },
+    {
+     "operationId": "listNews",
+     "method": "get",
+     "path": "/colleges/central-office/news",
+     "summary": "Latest news posts from the college website",
+     "schema": "news-post",
+     "status": "partial",
+     "source": {
+      "kind": "wordpress",
+      "url": "https://cuny.edu/wp-json/wp/v2/posts",
+      "note": "WordPress REST answers, but the posts collection returned no posts; news is likely a custom post type"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listCourses",
+     "method": "get",
+     "path": "/colleges/central-office/courses",
+     "summary": "Course catalog by term",
+     "schema": "course",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+     },
+     "many": true
+    },
+    {
+     "operationId": "createApplication",
+     "method": "post",
+     "path": "/colleges/central-office/applications",
+     "summary": "Start an admissions application",
+     "schema": "admissions-application",
+     "status": "design",
+     "source": {
+      "kind": "none",
+      "note": "Write design. Applications go through the CUNY Application today"
+     },
+     "many": true
+    }
+   ],
+   "counts": {
+    "partial": 2,
+    "gap": 4,
+    "bound": 3,
+    "design": 2
+   }
+  }
+ ]
+}

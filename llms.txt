@@ -1,0 +1,45 @@
+# CUNY Exploration
+
+> A design-first API for each CUNY college and school, bound to the public sources CUNY already publishes (NY Open Data, Academic Works OAI-PMH, WordPress REST), with shared JSON Schemas and Agent Skills. Sister site to https://nyc.apievangelist.com.
+
+## Data
+- [Manifest](https://cuny.apievangelist.com/data/manifest.json): every college, its keys and its operations with sources
+- [Commons](https://cuny.apievangelist.com/commons/): shared schemas
+
+## Skills
+- [Resolve a CUNY college to every name and code it goes by](https://cuny.apievangelist.com/skills/cuny-college-keys/SKILL.md)
+- [Fall enrollment for a CUNY college or the whole university](https://cuny.apievangelist.com/skills/cuny-enrollment/SKILL.md)
+- [Retention and graduation rates for a CUNY college](https://cuny.apievangelist.com/skills/cuny-outcomes/SKILL.md)
+- [Find which CUNY colleges offer a program](https://cuny.apievangelist.com/skills/cuny-find-a-program/SKILL.md)
+- [Search what a CUNY college has published in Academic Works](https://cuny.apievangelist.com/skills/cuny-scholarship/SKILL.md)
+- [Find research datasets credited to CUNY](https://cuny.apievangelist.com/skills/cuny-research-data/SKILL.md)
+- [Find an API CUNY already publishes](https://cuny.apievangelist.com/skills/cuny-api-directory/SKILL.md)
+
+## APIs
+- [Baruch College](https://cuny.apievangelist.com/baruch/openapi.yaml)
+- [Brooklyn College](https://cuny.apievangelist.com/brooklyn/openapi.yaml)
+- [The City College of New York](https://cuny.apievangelist.com/ccny/openapi.yaml)
+- [Hunter College](https://cuny.apievangelist.com/hunter/openapi.yaml)
+- [John Jay College of Criminal Justice](https://cuny.apievangelist.com/john-jay/openapi.yaml)
+- [Lehman College](https://cuny.apievangelist.com/lehman/openapi.yaml)
+- [Queens College](https://cuny.apievangelist.com/queens/openapi.yaml)
+- [York College](https://cuny.apievangelist.com/york/openapi.yaml)
+- [Medgar Evers College](https://cuny.apievangelist.com/medgar-evers/openapi.yaml)
+- [New York City College of Technology](https://cuny.apievangelist.com/city-tech/openapi.yaml)
+- [College of Staten Island](https://cuny.apievangelist.com/csi/openapi.yaml)
+- [Borough of Manhattan Community College](https://cuny.apievangelist.com/bmcc/openapi.yaml)
+- [Bronx Community College](https://cuny.apievangelist.com/bronx-cc/openapi.yaml)
+- [Guttman Community College](https://cuny.apievangelist.com/guttman/openapi.yaml)
+- [Hostos Community College](https://cuny.apievangelist.com/hostos/openapi.yaml)
+- [Kingsborough Community College](https://cuny.apievangelist.com/kingsborough/openapi.yaml)
+- [LaGuardia Community College](https://cuny.apievangelist.com/laguardia/openapi.yaml)
+- [Queensborough Community College](https://cuny.apievangelist.com/queensborough/openapi.yaml)
+- [The Graduate Center](https://cuny.apievangelist.com/graduate-center/openapi.yaml)
+- [CUNY School of Law](https://cuny.apievangelist.com/law/openapi.yaml)
+- [Craig Newmark Graduate School of Journalism](https://cuny.apievangelist.com/journalism/openapi.yaml)
+- [CUNY Graduate School of Public Health and Health Policy](https://cuny.apievangelist.com/public-health/openapi.yaml)
+- [CUNY School of Professional Studies](https://cuny.apievangelist.com/sps/openapi.yaml)
+- [CUNY School of Labor and Urban Studies](https://cuny.apievangelist.com/labor-urban/openapi.yaml)
+- [CUNY School of Medicine](https://cuny.apievangelist.com/medicine/openapi.yaml)
+- [Macaulay Honors College](https://cuny.apievangelist.com/macaulay/openapi.yaml)
+- [CUNY Central Office](https://cuny.apievangelist.com/central-office/openapi.yaml)

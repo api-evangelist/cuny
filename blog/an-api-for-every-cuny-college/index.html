@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>An API for Every CUNY College, Built From What CUNY Already Publishes · CUNY Exploration</title>
+<meta name="description" content="I designed an API for each of CUNY&#x27;s 26 colleges and schools plus the Central Office. Of 296 operations, 194 are bound to a public source that answers today. The hard part isn&#x27;t the data; it&#x27;s that the same college goes by up to five names."><link rel="canonical" href="https://cuny.apievangelist.com/blog/an-api-for-every-cuny-college/">
+<meta property="og:title" content="An API for Every CUNY College, Built From What CUNY Already Publishes · CUNY Exploration"><meta property="og:description" content="I designed an API for each of CUNY&#x27;s 26 colleges and schools plus the Central Office. Of 296 operations, 194 are bound to a public source that answers today. The hard part isn&#x27;t the data; it&#x27;s that the same college goes by up to five names.">
+<meta property="og:url" content="https://cuny.apievangelist.com/blog/an-api-for-every-cuny-college/"><meta property="og:site_name" content="CUNY Exploration">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%232f5bb7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css"></head><body><div class="nav"><div class="wrap" style="display:flex;align-items:center;gap:18px;height:58px;flex-wrap:wrap">
+<a class="brand" href="/"><span class="dot"></span>CUNY Exploration</a>
+<a class="link" href="/#colleges">Colleges</a><a class="link" href="/inventory/">API inventory</a>
+<a class="link" href="/research/">Research data</a><a class="link" href="/commons/">Commons</a>
+<a class="link" href="/skills/">Skills</a><a class="link" href="/blog/">Blog</a>
+<span style="flex:1"></span><a class="link ghost" href="https://nyc.apievangelist.com/">NYC Exploration ↗</a></div></div><div class="dhead"><div class="wrap"><div class="small muted">2026-12-21 · Kin Lane</div><h1>An API for Every CUNY College, Built From What CUNY Already Publishes</h1></div></div><section class="plain"><div class="wrap md" style="max-width:760px"><p>When I mapped New York City government for <a
+href="https://nyc.apievangelist.com/">NYC Exploration</a>, the City
+University of New York looked like one of the emptiest agencies in the
+city. There was almost nothing under its name on NYC Open Data, its
+course catalog and applications live inside an Oracle PeopleSoft system
+with no public API, and its 25 or so colleges each run their own
+website. I gave it the verb <em>federate</em> and moved on.</p>
+<p>That turned out to be the wrong picture. CUNY sits between the city
+and the state: it's funded by both, and it publishes to the
+<strong>State</strong> open data portal rather than the city's. Once I
+looked there, and at what the colleges themselves publish, there was a
+lot more to work with. So CUNY now has its own sister site: <strong><a
+href="https://cuny.apievangelist.com/">CUNY
+Exploration</a></strong>.</p>
+<h2 id="what-i-did">What I did</h2>
+<p>I took the same approach I used for NYC, one level down. Instead of
+one API per city agency, there's one API per CUNY college or school: 26
+of them plus the Central Office. Each API has the same operations:</p>
+<ul>
+<li>the college itself, with its location and every key it goes by</li>
+<li>fall enrollment since 1990</li>
+<li>retention and graduation rates</li>
+<li>registered programs, with CIP codes</li>
+<li>employee and faculty headcount</li>
+<li>Excelsior Scholarship recipients and dollars</li>
+<li>its collections and scholarship in CUNY Academic Works</li>
+<li>its latest news</li>
+<li>its courses, and starting an application</li>
+</ul>
+<p>Every operation is designed first, in a shared shape, and then
+<strong>bound to the public endpoint that already holds the
+data</strong>: a NY Open Data (Socrata) dataset, the Academic Works
+OAI-PMH feed, or the college's own WordPress REST API.</p>
+<h2 id="what-i-found">What I found</h2>
+<p>Across the 27 APIs there are <strong>296 operations</strong>.
+<strong>194 of them are bound</strong> to a public source that returned
+data when I checked, and 6 more are partial. 42 have no public source
+anywhere I could find, and 54 are designs for workflows (courses and
+applications) that only exist inside CUNYfirst today.</p>
+<p>That's a much better starting point than most universities have.
+Eight CUNY datasets on data.ny.gov cover campuses, enrollment,
+retention, programs, degrees and staff. Academic Works exposes every
+college's theses, dissertations, articles and archives over OAI-PMH, in
+280 collections. 12 of the 27 college websites answered an open
+WordPress REST API, though only 7 of those serve their news through it.
+And the CUNY AI Lab already runs a model API and an MCP server.</p>
+<h2 id="the-real-problem-is-the-names">The real problem is the
+names</h2>
+<p>The data is there. What's missing is the thing that joins it. The
+same college goes by different names in different datasets, sometimes in
+the same dataset:</p>
+<ul>
+<li>"CUNY City College", "City College" and "The City College of New
+York"</li>
+<li>"NYC College of Technology", "New York City College of Technology"
+and "CUNY New York City College of Technology"</li>
+<li>"Bronx CC" and "Bronx Community College", in the same staffing
+dataset in different years</li>
+</ul>
+<p>The federal IPEDS id doesn't save you either: the Graduate Center and
+four of the schools it reports for share one. So the first piece of
+shared infrastructure isn't an API at all. It's a <strong><a
+href="https://cuny.apievangelist.com/commons/">college key
+crosswalk</a></strong> that resolves every source's name to one key.
+Every college API carries it, along with 16 shared JSON Schemas so that
+a program or an enrollment record means the same thing everywhere.</p>
+<h2 id="agents-first">Agents first</h2>
+<p>I also wrote seven <strong><a
+href="https://cuny.apievangelist.com/skills/">Agent Skills</a></strong>
+that let an AI agent answer questions about CUNY by calling these
+sources directly: resolving a college's keys, enrollment, outcomes,
+finding which colleges offer a program, searching Academic Works,
+finding research datasets, and finding an API CUNY already publishes.
+Which CUNY colleges offer an open nursing program is one SODA query
+today; 48 programs come back.</p>
+<p>The gateway at <code>api.cuny.apievangelist.com</code> is designed
+but not deployed yet. For now the skills, and anyone else, call the
+sources directly.</p>
+<h2 id="research-not-just-administration">Research, not just
+administration</h2>
+<p>Enrollment and programs are the easy part. The more interesting work
+is research data. DataCite lists <strong>2,118 datasets</strong> with a
+creator affiliated with the City University of New York, and almost none
+of them are available as an API. I've folded in the <a
+href="https://cuny.apievangelist.com/inventory/">CUNY API inventory</a>
+and the ranked list of <a
+href="https://cuny.apievangelist.com/research/">research data that's
+ready to become an API</a>, like CCNY's network of NYC weather
+stations.</p>
+<p>The method for turning one of those research projects into an API is
+the <strong><a href="https://academic-research.apievangelist.com/">APIs
+for Academic Research</a></strong> playbook. I'm going to keep building
+it out from what I've learned at API Evangelist and APIs.io, using CUNY
+as the worked example.</p>
+<p>CUNY is still part of <a
+href="https://nyc.apievangelist.com/cuny/">NYC Exploration</a>, since
+it's one of the city's agencies. This site is where it gets the
+attention it deserves.</p>
+</div></section><footer><div class="wrap">A sister site to <a href="https://nyc.apievangelist.com/">NYC Exploration</a>, where CUNY is one of the
+city's agencies (<a href="https://nyc.apievangelist.com/cuny/">its NYC page</a>). The method for turning research into APIs is the
+<a href="https://academic-research.apievangelist.com/">APIs for Academic Research</a> playbook. By <a href="https://apievangelist.com">API Evangelist</a>.
+Content CC BY-NC-SA 4.0. Not affiliated with or endorsed by CUNY. <a href="https://github.com/api-evangelist/cuny">Repository</a>.</div></footer></body></html>

@@ -1,0 +1,490 @@
+"""Build the CUNY Exploration site from data/colleges.json + data/probe.json.
+
+Generates, for each of the 26 colleges and schools plus the Central Office:
+  <slug>/openapi.yaml   — an OpenAPI 3.1 contract that $refs the shared commons schemas,
+                          each operation carrying x-source (the public endpoint it is bound to)
+  <slug>/index.html     — the college page
+and university-wide:
+  commons/*.json        — the shared JSON Schemas (one per object)
+  skills/<id>/SKILL.md  — Agent Skills that call the public sources directly
+  data/manifest.json    — everything the pages read
+Run after scripts/probe.py.  python3 scripts/build.py
+"""
+import json, os, html, datetime, subprocess, collections, pathlib, yaml
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+os.chdir(ROOT)
+SITE = "https://cuny.apievangelist.com"
+NYC = "https://nyc.apievangelist.com"
+PLAYBOOK = "https://academic-research.apievangelist.com"
+TODAY = datetime.date.today().isoformat()
+
+C = json.load(open("data/colleges.json"))
+P = {p["slug"]: p for p in json.load(open("data/probe.json"))}
+SETS = json.load(open("data/academicworks-sets.json"))
+
+# Academic Works OAI-PMH set prefix per college (from ListSets)
+AW = {"baruch": "bb", "brooklyn": "bc", "ccny": "cc", "hunter": "hc", "john-jay": "jj", "lehman": "le",
+      "queens": "qc", "york": "yc", "medgar-evers": "me", "city-tech": "ny", "csi": "si", "bmcc": "bm",
+      "bronx-cc": "bx", "guttman": "nc", "hostos": "ho", "kingsborough": "kb", "laguardia": "lg",
+      "queensborough": "qb", "graduate-center": "gc", "law": "cl", "journalism": "gj", "public-health": "sph",
+      "sps": "sps", "labor-urban": "slu", "macaulay": "mhc", "central-office": "al", "medicine": None}
+
+DATASETS = {
+    "campus":     {"id": "irqs-74ez", "col": "campus", "title": "CUNY University Campus Locations"},
+    "enrollment": {"id": "487n-fp4r", "col": "college_name", "title": "CUNY Enrollment Trends by College: Beginning Fall 1990"},
+    "retention":  {"id": "ba86-tr5c", "col": "college", "title": "CUNY Retention and Graduation Rates: Beginning 1990"},
+    "programs":   {"id": "28gk-bu58", "col": "college", "title": "CUNY Programs: Beginning Fall 2008"},
+    "headcount":  {"id": "95p4-ep6e", "col": "cuny_institution", "title": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009"},
+    "stateaid":   {"id": "c7f2-hjqd", "col": "tap_college_code", "title": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC)"},
+}
+SODA = "https://data.ny.gov/resource/{id}.json"
+
+
+def soda_where(key, c):
+    d = DATASETS[key]
+    if key == "stateaid":
+        return f"{d['col']}='{c['tap']}'" if c.get("tap") else None
+    v = c["names"].get(key)
+    vals = [x for x in (v if isinstance(v, list) else [v]) if x]
+    if not vals:
+        return None
+    return " OR ".join(f"{d['col']}='{x}'" for x in vals)
+
+
+# ---------------------------------------------------------------- commons schemas
+COMMONS = {
+ "college": {"title": "College", "description": "A CUNY college, school or unit. The slug is this project's key; every other identifier is in keys.",
+   "type": "object", "required": ["slug", "name", "type"],
+   "properties": {"slug": {"type": "string"}, "name": {"type": "string"},
+     "type": {"enum": ["Senior College", "Comprehensive College", "Community College", "Graduate and Professional School", "Honors College", "University-wide"]},
+     "website": {"type": "string", "format": "uri"}, "address": {"type": "string"}, "city": {"type": "string"},
+     "zip": {"type": "string"}, "lat": {"type": "number"}, "long": {"type": "number"},
+     "keys": {"$ref": "college-keys.json"}}},
+ "college-keys": {"title": "College keys", "description": "The same college under every name and code the public sources use. NY Open Data alone spells most colleges four or five different ways; this crosswalk is what lets a single API join them.",
+   "type": "object", "properties": {"ipeds": {"type": ["string", "null"], "description": "IPEDS unit id (shared by the Graduate Center and four schools it reports for)"},
+     "tapCollegeCode": {"type": ["string", "null"], "description": "NYS HESC TAP college code"},
+     "academicWorksSet": {"type": ["string", "null"], "description": "OAI-PMH setSpec on academicworks.cuny.edu"},
+     "openDataNames": {"type": "object", "additionalProperties": {"type": ["string", "array", "null"]}, "description": "The literal value used for this college in each NY Open Data dataset"}}},
+ "enrollment-record": {"title": "Enrollment record", "type": "object",
+   "properties": {"college": {"type": "string"}, "ipeds": {"type": "string"}, "fallTerm": {"type": "string"},
+     "enrollmentType": {"type": "string"}, "headCount": {"type": "integer"}, "fte": {"type": "number"}},
+   "x-source": {"dataset": "487n-fp4r", "map": {"college": "college_name", "ipeds": "college_ipeds_id", "fallTerm": "fall_term", "enrollmentType": "enrollment_type_description", "headCount": "head_count", "fte": "full_time_equivalent_fte_enrollment"}}},
+ "retention-record": {"title": "Retention and graduation record", "type": "object",
+   "properties": {"college": {"type": "string"}, "fallTerm": {"type": "string"}, "measure": {"type": "string"},
+     "headCount": {"type": "integer"}, "percentage": {"type": "number"}},
+   "x-source": {"dataset": "ba86-tr5c", "map": {"college": "college", "fallTerm": "fall_term", "measure": "record_type_description", "headCount": "head_count", "percentage": "percentage"}}},
+ "program": {"title": "Academic program", "type": "object",
+   "properties": {"irpCode": {"type": "string", "description": "NYSED inventory of registered programs code"}, "college": {"type": "string"},
+     "name": {"type": "string"}, "award": {"type": "string"}, "cip": {"type": "string"}, "cipTitle": {"type": "string"},
+     "firstRegistered": {"type": "string"}, "closed": {"type": ["string", "null"]},
+     "tapEligible": {"type": "boolean"}, "aptsEligible": {"type": "boolean"}, "period": {"type": "string"},
+     "measure": {"type": "string"}, "count": {"type": "integer"}},
+   "x-source": {"dataset": "28gk-bu58", "map": {"irpCode": "irp_code", "college": "college", "name": "program_name", "award": "award_name", "cip": "cip_2020_code", "cipTitle": "cip_2020_title_short", "firstRegistered": "date_first_registered", "closed": "date_closed", "tapEligible": "tap_eligible", "aptsEligible": "apts_eligible", "period": "period", "measure": "record_type", "count": "count"}}},
+ "employee-headcount": {"title": "Employee headcount", "type": "object",
+   "properties": {"institution": {"type": "string"}, "sector": {"type": "string"}, "year": {"type": "string"},
+     "employees": {"type": "integer"}, "faculty": {"type": "integer"}, "facultyFullTime": {"type": "integer"},
+     "facultyPartTime": {"type": "integer"}, "staff": {"type": "integer"}},
+   "x-source": {"dataset": "95p4-ep6e", "map": {"institution": "cuny_institution", "sector": "sector", "year": "year", "employees": "all_employees_total", "faculty": "faculty_total", "facultyFullTime": "faculty_full_time", "facultyPartTime": "faculty_part_time", "staff": "staff_total"}}},
+ "state-aid-award": {"title": "State aid award", "type": "object",
+   "properties": {"academicYear": {"type": "string"}, "program": {"type": "string"}, "tapCollegeCode": {"type": "string"},
+     "recipients": {"type": "integer"}, "dollars": {"type": "number"}},
+   "x-source": {"dataset": "c7f2-hjqd", "map": {"academicYear": "academic_year", "program": "scholarship_name", "tapCollegeCode": "tap_college_code", "recipients": "scholarship_headcount", "dollars": "scholarship_dollars"}}},
+ "scholarship-record": {"title": "Scholarship record", "description": "A work in CUNY Academic Works (article, thesis, dissertation, report, archival item), from OAI-PMH Dublin Core.",
+   "type": "object", "properties": {"identifier": {"type": "string"}, "title": {"type": "string"}, "creators": {"type": "array", "items": {"type": "string"}},
+     "date": {"type": "string"}, "type": {"type": "string"}, "set": {"type": "string"}, "url": {"type": "string", "format": "uri"}}},
+ "collection": {"title": "Collection", "description": "A named collection in a college's Academic Works community (an OAI-PMH set).",
+   "type": "object", "properties": {"setSpec": {"type": "string"}, "name": {"type": "string"}}},
+ "news-post": {"title": "News post", "type": "object",
+   "properties": {"id": {"type": "integer"}, "date": {"type": "string"}, "title": {"type": "string"}, "link": {"type": "string", "format": "uri"}, "excerpt": {"type": "string"}},
+   "x-source": {"kind": "wordpress", "path": "/wp-json/wp/v2/posts"}},
+ "course": {"title": "Course", "description": "Design only: the catalog lives in CUNYfirst (PeopleSoft) with no public API.", "type": "object",
+   "properties": {"college": {"type": "string"}, "subject": {"type": "string"}, "number": {"type": "string"}, "title": {"type": "string"}, "credits": {"type": "number"}, "term": {"type": "string"}}},
+ "admissions-application": {"title": "Admissions application", "description": "Design only: a net-new write. Applications go through the CUNY Application today.", "type": "object",
+   "properties": {"college": {"type": "string"}, "programIrpCode": {"type": "string"}, "term": {"type": "string"}, "status": {"enum": ["draft", "submitted", "in-review", "decided"]}}},
+ "research-dataset": {"title": "Research dataset", "description": "A research dataset credited to CUNY, as registered with DataCite.", "type": "object",
+   "properties": {"doi": {"type": "string"}, "title": {"type": "string"}, "creators": {"type": "array", "items": {"type": "string"}}, "publisher": {"type": "string"}, "year": {"type": "integer"}, "url": {"type": "string", "format": "uri"}}},
+ "api-surface": {"title": "API surface", "description": "An API CUNY already publishes, from the CUNY API inventory.", "type": "object",
+   "properties": {"name": {"type": "string"}, "unit": {"type": "string"}, "kind": {"type": "string"}, "access": {"type": "string"}, "url": {"type": "string", "format": "uri"}, "verified": {"type": "string", "format": "date"}}},
+ "envelope": {"title": "Response envelope", "type": "object", "properties": {"data": {}, "meta": {"type": "object"}, "links": {"type": "object", "properties": {"next": {"type": ["string", "null"]}, "source": {"type": "string"}}}}},
+ "problem": {"title": "Problem details (RFC 9457)", "type": "object", "properties": {"type": {"type": "string"}, "title": {"type": "string"}, "status": {"type": "integer"}, "detail": {"type": "string"}}},
+}
+os.makedirs("commons", exist_ok=True)
+for k, s in COMMONS.items():
+    doc = {"$schema": "https://json-schema.org/draft/2020-12/schema", "$id": f"{SITE}/commons/{k}.json", **s}
+    json.dump(doc, open(f"commons/{k}.json", "w"), indent=2)
+
+
+# ---------------------------------------------------------------- per-college OpenAPI
+def ops_for(c):
+    pr = P.get(c["slug"], {})
+    od = pr.get("opendata", {})
+    wp = pr.get("wordpress")
+    aw = AW.get(c["slug"])
+    S = c["slug"]
+    ops = []
+
+    def add(op, method, path, summary, schema, status, source, many=True):
+        ops.append({"operationId": op, "method": method, "path": path, "summary": summary, "schema": schema,
+                    "status": status, "source": source, "many": many})
+
+    w = soda_where("campus", c)
+    add("getCollege", "get", f"/colleges/{S}", "The college, its location and every key it goes by", "college",
+        "bound" if w and od.get("campus") else "partial",
+        {"kind": "soda", "dataset": "irqs-74ez", "url": SODA.format(id="irqs-74ez"), "where": w} if w else {"kind": "registry", "note": "From this project's college registry; no campus row in NY Open Data"}, many=False)
+    for key, op, path, summ, schema in [
+        ("enrollment", "listEnrollment", "enrollment", "Fall enrollment by type, since 1990", "enrollment-record"),
+        ("retention", "listRetention", "retention", "Retention and graduation rates by entering cohort", "retention-record"),
+        ("programs", "listPrograms", "programs", "Registered programs, with CIP codes and enrollment/degree counts", "program"),
+        ("headcount", "listEmployees", "employees", "Employee and faculty headcount by year", "employee-headcount"),
+        ("stateaid", "listStateAid", "state-aid", "Excelsior Scholarship recipients and dollars", "state-aid-award")]:
+        w = soda_where(key, c)
+        n = od.get(key) if key != "stateaid" else (1 if c.get("tap") else 0)
+        if w and n:
+            add(op, "get", f"/colleges/{S}/{path}", summ, schema, "bound",
+                {"kind": "soda", "dataset": DATASETS[key]["id"], "url": SODA.format(id=DATASETS[key]["id"]), "where": w, "rows": n if key != "stateaid" else None})
+        else:
+            add(op, "get", f"/colleges/{S}/{path}", summ, schema, "gap",
+                {"kind": "none", "note": f"{DATASETS[key]['title']} has no rows for this college"})
+    if aw:
+        n = len([s for s in SETS if s[0] == f"publication:{aw}" or s[0].startswith(f"publication:{aw}_")])
+        add("listCollections", "get", f"/colleges/{S}/collections", "Academic Works collections (OAI-PMH sets)", "collection", "bound",
+            {"kind": "oai-pmh", "url": "https://academicworks.cuny.edu/do/oai/", "params": {"verb": "ListSets"}, "filter": f"setSpec starts with publication:{aw}", "rows": n})
+        add("listScholarship", "get", f"/colleges/{S}/scholarship", "Works in the college's Academic Works community", "scholarship-record", "bound",
+            {"kind": "oai-pmh", "url": "https://academicworks.cuny.edu/do/oai/", "params": {"verb": "ListRecords", "metadataPrefix": "oai_dc", "set": f"publication:{aw}"}})
+    else:
+        add("listScholarship", "get", f"/colleges/{S}/scholarship", "Works in the college's Academic Works community", "scholarship-record", "gap",
+            {"kind": "none", "note": "No Academic Works community of its own"})
+    if wp and not wp.get("posts"):
+        add("listNews", "get", f"/colleges/{S}/news", "Latest news posts from the college website", "news-post", "partial",
+            {"kind": "wordpress", "url": wp["url"].rstrip("/") + "/wp/v2/posts", "note": f"WordPress REST answers, but the posts collection returned {'HTTP ' + str(wp.get('postsStatus')) if wp.get('postsStatus') != 200 else 'no posts'}; news is likely a custom post type"})
+    elif wp:
+        add("listNews", "get", f"/colleges/{S}/news", "Latest news posts from the college website", "news-post", "bound",
+            {"kind": "wordpress", "url": wp["url"].rstrip("/") + "/wp/v2/posts", "params": {"per_page": 10, "_fields": "id,date,title,link,excerpt"}})
+    else:
+        add("listNews", "get", f"/colleges/{S}/news", "Latest news posts from the college website", "news-post", "gap",
+            {"kind": "none", "note": "No open WordPress REST API answered on the college host when checked"})
+    add("listCourses", "get", f"/colleges/{S}/courses", "Course catalog by term", "course", "design",
+        {"kind": "none", "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"})
+    add("createApplication", "post", f"/colleges/{S}/applications", "Start an admissions application", "admissions-application", "design",
+        {"kind": "none", "note": "Write design. Applications go through the CUNY Application today"})
+    return ops
+
+
+def yaml_dump(o, ind=0):
+    sp = "  " * ind
+    out = []
+    if isinstance(o, dict):
+        for k, v in o.items():
+            key = json.dumps(k) if (not str(k).replace("-", "").replace("_", "").replace("$", "").replace("/", "").replace("{", "").replace("}", "").replace(".", "").isalnum()) or str(k)[0] in "/$" else k
+            if isinstance(v, (dict, list)) and v:
+                out.append(f"{sp}{key}:")
+                out.append(yaml_dump(v, ind + 1))
+            else:
+                out.append(f"{sp}{key}: {json.dumps(v) if not isinstance(v, (dict, list)) else ('{}' if isinstance(v, dict) else '[]')}")
+    elif isinstance(o, list):
+        for v in o:
+            if isinstance(v, (dict, list)) and v:
+                inner = yaml_dump(v, ind + 1).lstrip()
+                out.append(f"{sp}- {inner}")
+            else:
+                out.append(f"{sp}- {json.dumps(v)}")
+    return "\n".join(out)
+
+
+def openapi(c, ops):
+    paths = collections.OrderedDict()
+    for o in ops:
+        item = {"operationId": o["operationId"], "summary": o["summary"], "tags": [c["name"]],
+                "x-status": o["status"], "x-source": o["source"]}
+        ref = {"$ref": f"../commons/{o['schema']}.json"}
+        if o["method"] == "post":
+            item["requestBody"] = {"required": True, "content": {"application/json": {"schema": ref}}}
+            item["responses"] = {"201": {"description": "Created", "content": {"application/json": {"schema": ref}}},
+                                 "400": {"description": "Invalid application", "content": {"application/problem+json": {"schema": {"$ref": "../commons/problem.json"}}}}}
+        else:
+            if o["many"]:
+                item["parameters"] = [{"name": "limit", "in": "query", "schema": {"type": "integer", "maximum": 1000, "default": 100}},
+                                      {"name": "offset", "in": "query", "schema": {"type": "integer", "default": 0}}]
+            data = {"type": "array", "items": ref} if o["many"] else ref
+            item["responses"] = {"200": {"description": "OK", "content": {"application/json": {"schema": {"allOf": [{"$ref": "../commons/envelope.json"}, {"properties": {"data": data}}]}}}},
+                                 "404": {"description": "Not found", "content": {"application/problem+json": {"schema": {"$ref": "../commons/problem.json"}}}}}
+        paths.setdefault(o["path"], {})[o["method"]] = item
+    return {"openapi": "3.1.0",
+            "info": {"title": f"{c['name']} API", "version": "0.1.0",
+                     "description": f"Design-first API for {c['name']} (CUNY). Each operation names the public source it is bound to in x-source; x-status is bound (a public source answers), partial, gap (no public source holds it) or design (a workflow with no API today).",
+                     "license": {"name": "CC BY-NC-SA 4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}},
+            "servers": [{"url": "https://api.cuny.apievangelist.com", "description": "Planned. Not deployed; call the x-source endpoints directly."}],
+            "security": [{"apiKey": []}],
+            "components": {"securitySchemes": {"apiKey": {"type": "apiKey", "in": "header", "name": "x-api-key", "description": "A free key, as on the NYC API. Planned with the gateway."}}},
+            "paths": paths}
+
+
+manifest = {"generated": TODAY, "colleges": []}
+for c in C:
+    ops = ops_for(c)
+    os.makedirs(c["slug"], exist_ok=True)
+    open(f"{c['slug']}/openapi.yaml", "w").write(yaml.safe_dump(json.loads(json.dumps(openapi(c, ops))), sort_keys=False, allow_unicode=True, width=200))
+    json.dump(openapi(c, ops), open(f"{c['slug']}/openapi.json", "w"), indent=1)
+    pr = P.get(c["slug"], {})
+    keys = {"ipeds": c["ipeds"], "tapCollegeCode": c["tap"], "academicWorksSet": f"publication:{AW[c['slug']]}" if AW.get(c["slug"]) else None,
+            "openDataNames": c["names"]}
+    cnt = collections.Counter(o["status"] for o in ops)
+    manifest["colleges"].append({**{k: c[k] for k in ("slug", "name", "type", "host")}, "keys": keys,
+        "wordpress": (pr.get("wordpress") or {}).get("url"), "opendataRows": pr.get("opendata", {}),
+        "checked": pr.get("checked"), "operations": ops, "counts": dict(cnt)})
+json.dump(manifest, open("data/manifest.json", "w"), indent=1)
+
+# ---------------------------------------------------------------- page chrome
+def nav():
+    return f"""<div class="nav"><div class="wrap" style="display:flex;align-items:center;gap:18px;height:58px;flex-wrap:wrap">
+<a class="brand" href="/"><span class="dot"></span>CUNY Exploration</a>
+<a class="link" href="/#colleges">Colleges</a><a class="link" href="/inventory/">API inventory</a>
+<a class="link" href="/research/">Research data</a><a class="link" href="/commons/">Commons</a>
+<a class="link" href="/skills/">Skills</a><a class="link" href="/blog/">Blog</a>
+<span style="flex:1"></span><a class="link ghost" href="{NYC}/">NYC Exploration ↗</a></div></div>"""
+
+
+def footer():
+    return f"""<footer><div class="wrap">A sister site to <a href="{NYC}/">NYC Exploration</a>, where CUNY is one of the
+city's agencies (<a href="{NYC}/cuny/">its NYC page</a>). The method for turning research into APIs is the
+<a href="{PLAYBOOK}/">APIs for Academic Research</a> playbook. By <a href="https://apievangelist.com">API Evangelist</a>.
+Content CC BY-NC-SA 4.0. Not affiliated with or endorsed by CUNY. <a href="https://github.com/api-evangelist/cuny">Repository</a>.</div></footer>"""
+
+
+def page(title, desc, body, path, extra_head=""):
+    canon = f"{SITE}{path}"
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{canon}">
+<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:url" content="{canon}"><meta property="og:site_name" content="CUNY Exploration">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%232f5bb7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">{extra_head}</head><body>{nav()}{body}{footer()}</body></html>"""
+
+
+def md(path):
+    return subprocess.run(["pandoc", "-f", "gfm", "-t", "html", path], capture_output=True, text=True, check=True).stdout
+
+
+BADGE = {"bound": ("ok", "bound"), "partial": ("partial", "partial"), "gap": ("gap", "no source"), "design": ("write", "design")}
+TYPE_ORDER = ["University-wide", "Senior College", "Comprehensive College", "Community College", "Graduate and Professional School", "Honors College"]
+
+# ---------------------------------------------------------------- college pages
+for c in manifest["colleges"]:
+    rows = []
+    for o in c["operations"]:
+        b = BADGE[o["status"]]
+        s = o["source"]
+        if s["kind"] == "soda":
+            src = f'<a href="https://data.ny.gov/d/{s["dataset"]}">NY Open Data {s["dataset"]}</a>' + (f' · {s["rows"]:,} rows' if s.get("rows") else "")
+        elif s["kind"] == "oai-pmh":
+            src = f'<a href="{s["url"]}?verb=ListSets">Academic Works OAI-PMH</a> <code>{s["params"].get("set") or s.get("filter")}</code>'
+        elif s["kind"] == "wordpress":
+            src = f'<a href="{s["url"]}?per_page=3">WordPress REST</a>' + (f' · {html.escape(s["note"])}' if s.get("note") else "")
+        else:
+            src = html.escape(s.get("note", ""))
+        rows.append(f'<tr><td><code>{o["method"].upper()} {o["path"]}</code><div class="small muted">{html.escape(o["summary"])}</div></td>'
+                    f'<td><span class="badge {b[0]}">{b[1]}</span></td><td><a href="/commons/#{o["schema"]}">{o["schema"]}</a></td><td class="small">{src}</td></tr>')
+    k = c["keys"]
+    names = "".join(f"<tr><td>{html.escape(ds)}</td><td>{html.escape(', '.join(v) if isinstance(v, list) else (v or '—'))}</td></tr>" for ds, v in k["openDataNames"].items())
+    cnt = c["counts"]
+    body = f"""<div class="dhead"><div class="wrap"><span class="eyebrow muted small">{c['type']}</span>
+<h1>{html.escape(c['name'])}</h1><div class="dom">{c['host']}</div>
+<div class="stats" style="margin-top:22px"><div class="stat"><b>{len(c['operations'])}</b><span>operations</span></div>
+<div class="stat"><b>{cnt.get('bound',0)}</b><span>bound to a public source</span></div>
+<div class="stat"><b>{cnt.get('partial',0)}</b><span>partial</span></div>
+<div class="stat"><b>{cnt.get('gap',0)}</b><span>no public source</span></div>
+<div class="stat"><b>{cnt.get('design',0)}</b><span>design only</span></div></div></div></div>
+<section><div class="wrap"><div class="section-head"><div class="k">The API</div><h2>{html.escape(c['name'])} API</h2>
+<p class="muted">Each operation is designed in the shared shape and bound to the public endpoint that already holds the data.
+The gateway at <code>api.cuny.apievangelist.com</code> is planned, not deployed, so for now the source links are what you call.
+Contract: <a href="openapi.yaml">openapi.yaml</a> · <a href="openapi.json">openapi.json</a>.</p></div>
+<div class="tablewrap"><table><thead><tr><th>Operation</th><th>Status</th><th>Schema</th><th>Source</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div></div></section>
+<section><div class="wrap"><div class="section-head"><div class="k">Keys</div><h2>One college, many names</h2>
+<p class="muted">How the public sources identify this college. A shared API has to carry all of these. See the <a href="/commons/#college-keys">college keys</a> schema.</p></div>
+<div class="grid cols-2"><div class="tablewrap"><table><tbody><tr><td>IPEDS</td><td>{k['ipeds'] or '—'}</td></tr><tr><td>TAP college code</td><td>{k['tapCollegeCode'] or '—'}</td></tr>
+<tr><td>Academic Works set</td><td>{k['academicWorksSet'] or '—'}</td></tr><tr><td>WordPress REST</td><td>{('<a href="'+c['wordpress']+'">'+c['wordpress']+'</a>') if c['wordpress'] else 'none answered'}</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>NY Open Data dataset</th><th>Value used</th></tr></thead><tbody>{names}</tbody></table></div></div>
+<p class="small muted" style="margin-top:14px">Checked {c['checked']} with read-only requests.</p></div></section>"""
+    open(f"{c['slug']}/index.html", "w").write(page(f"{c['name']} API · CUNY Exploration", f"The design-first API for {c['name']}: what CUNY already publishes about it, bound to the public source, and what is missing.", body, f"/{c['slug']}/"))
+
+# ---------------------------------------------------------------- home
+tot = collections.Counter()
+for c in manifest["colleges"]:
+    tot.update(c["counts"])
+cards = []
+for t in TYPE_ORDER:
+    group = [c for c in manifest["colleges"] if c["type"] == t]
+    if not group:
+        continue
+    cards.append(f'<h3 style="margin-top:26px">{t}{"s" if t not in ("University-wide",) and not t.endswith("s") else ""}</h3><div class="grid cols-3">')
+    for c in group:
+        cn = c["counts"]
+        cards.append(f'<a class="card" href="/{c["slug"]}/"><h3>{html.escape(c["name"])}</h3><div class="dom">{c["host"]}</div>'
+                     f'<div class="metrics"><div class="m"><b>{cn.get("bound",0)}</b>bound</div><div class="m"><b>{cn.get("partial",0)}</b>partial</div><div class="m"><b>{cn.get("gap",0)}</b>no source</div><div class="m"><b>{cn.get("design",0)}</b>design</div></div></a>')
+    cards.append("</div>")
+nops = sum(tot.values())
+body = f"""<div class="hero"><div class="wrap"><div class="eyebrow">API Evangelist · City University of New York</div>
+<h1>CUNY Exploration</h1><p class="lead">An outside-in map of what the City University of New York publishes for software and AI agents,
+college by college, and a design-first API for each of its {len(manifest['colleges'])-1} colleges and schools plus the Central Office. It's built from what CUNY already publishes.</p>
+<div class="cta"><a class="btn" href="#colleges">Explore the colleges</a><a class="btn sec" href="/inventory/">API inventory</a>
+<a class="btn sec" href="/skills/">Agent Skills</a><a class="btn sec" href="{NYC}/">NYC Exploration</a></div>
+<div class="stats" style="margin-top:34px"><div class="stat"><b>{len(manifest['colleges'])}</b><span>APIs designed</span></div>
+<div class="stat"><b>{nops}</b><span>operations</span></div><div class="stat"><b>{tot['bound']}</b><span>bound to a public source</span></div>
+<div class="stat"><b>{len(COMMONS)}</b><span>shared schemas</span></div><div class="stat"><b>{len(SKILLS) if 'SKILLS' in globals() else 7}</b><span>Agent Skills</span></div></div></div></div>
+<section class="plain"><div class="wrap"><div class="callout"><h2>CUNY is a New York agency, and it publishes more than it looks</h2>
+<p class="muted" style="margin-bottom:0">On <a href="{NYC}/cuny/">NYC Exploration</a>, CUNY looked empty: almost nothing under its name on NYC Open Data.
+That's because CUNY publishes to the <em>State</em> portal. Eight datasets on data.ny.gov cover campuses, enrollment, retention, programs, degrees and staff.
+Academic Works exposes every college's scholarship over OAI-PMH. Many college websites answer a WordPress REST API, and the CUNY AI Lab runs a model API and an MCP server.
+What's missing is the layer that joins them: one key per college, one shape per object, and one place that lists it all. The same college goes by up to five names across
+the state datasets alone. This site is that layer, designed first and bound to the sources that already exist.</p></div></div></section>
+<section id="colleges"><div class="wrap"><div class="section-head"><div class="k">{len(manifest['colleges'])} APIs</div><h2>An API for every college</h2>
+<p class="muted">Each one has the same operations, bound wherever a public source answers. "No source" means the data isn't public anywhere we could find; "design" means a workflow, like courses or applications, that today lives only inside CUNYfirst.</p></div>{''.join(cards)}</div></section>
+<section><div class="wrap"><div class="grid cols-3">
+<a class="card" href="/inventory/"><h3>CUNY API inventory</h3><p class="muted small">Everything CUNY already publishes as an API: AI Lab, open data, scholarship, library, and website APIs.</p></a>
+<a class="card" href="/research/"><h3>Research data ready for an API</h3><p class="muted small">CUNY research datasets published for people that are one step from being APIs, ranked.</p></a>
+<a class="card" href="{PLAYBOOK}/"><h3>The playbook</h3><p class="muted small">APIs for Academic Research: the method for turning a research project into an API, step by step.</p></a>
+</div></div></section>"""
+
+# ---------------------------------------------------------------- skills
+SKILLS = [
+ ("cuny-college-keys", "Resolve a CUNY college to every name and code it goes by", "Use when a question names a CUNY college in any form (\"Hunter\", \"BMCC\", \"CUNY City College\", an IPEDS id or TAP code) and you need the exact value each public source uses before querying it.",
+  f"""Fetch the registry, then match the user's words against `name`, `slug`, and every value in `keys.openDataNames`.
+
+```
+curl -s {SITE}/data/manifest.json
+```
+
+Each college carries `keys.ipeds`, `keys.tapCollegeCode`, `keys.academicWorksSet` and `keys.openDataNames` (the literal string per NY Open Data dataset). Use those exact strings in the other CUNY skills. Note that IPEDS 190576 is shared by the Graduate Center and the schools it reports for, so never join on IPEDS alone."""),
+ ("cuny-enrollment", "Fall enrollment for a CUNY college or the whole university", "Use for questions about how many students a CUNY college enrolls, trends since 1990, full-time vs part-time, or FTE.",
+  """By college (use the `enrollment` name from cuny-college-keys):
+
+```
+curl -s "https://data.ny.gov/resource/487n-fp4r.json?college_name=CUNY%20Hunter%20College&$order=fall_term%20DESC&$limit=50"
+```
+
+University-wide: `https://data.ny.gov/resource/366h-mnau.json`. Fields: `fall_term`, `enrollment_type_description`, `head_count`, `full_time_equivalent_fte_enrollment`. Read the enrollment type before summing: the rows include totals and their parts."""),
+ ("cuny-outcomes", "Retention and graduation rates for a CUNY college", "Use for questions about how many students stay or graduate at a CUNY college, by entering cohort.",
+  """```
+curl -s "https://data.ny.gov/resource/ba86-tr5c.json?college=CUNY%20Baruch%20College&$order=fall_term%20DESC&$limit=100"
+```
+
+Group by `record_type_description` (the measure, such as a one-year retention or a six-year graduation rate) and report `percentage` with its `fall_term` cohort. Graduate and professional schools have no rows here; say so rather than estimating."""),
+ ("cuny-find-a-program", "Find which CUNY colleges offer a program", "Use when someone asks which CUNY colleges offer a degree in a field (nursing, computer science, social work), at what level, and whether it is TAP-eligible.",
+  """Search by name or by CIP code across all colleges:
+
+```
+curl -s "https://data.ny.gov/resource/28gk-bu58.json?$where=upper(program_name)%20like%20'%25NURSING%25'%20AND%20date_closed%20IS%20NULL&$select=college,program_name,award_name,cip_2020_code,tap_eligible,irp_code&$group=college,program_name,award_name,cip_2020_code,tap_eligible,irp_code"
+```
+
+Each program repeats across `period` and `record_type` (enrollment and degree counts), so group as shown to list programs once. `irp_code` is the NYSED registered-program code. Applying happens through the CUNY Application; no API accepts an application."""),
+ ("cuny-scholarship", "Search what a CUNY college has published in Academic Works", "Use for theses, dissertations, faculty articles, reports and archival collections from a CUNY college.",
+  """List a college's collections, then harvest one (use `academicWorksSet` from cuny-college-keys):
+
+```
+curl -s "https://academicworks.cuny.edu/do/oai/?verb=ListSets"
+curl -s "https://academicworks.cuny.edu/do/oai/?verb=ListRecords&metadataPrefix=oai_dc&set=publication:gc_etds_all"
+```
+
+Records are Dublin Core XML; follow `resumptionToken` to page. Cite each work by its `dc:identifier` URL."""),
+ ("cuny-research-data", "Find research datasets credited to CUNY", "Use when someone wants data produced by CUNY researchers, not administrative statistics.",
+  f"""DataCite registers them, with the creator's affiliation:
+
+```
+curl -sg "https://api.datacite.org/dois?query=creators.affiliation.name:%22City%20University%20of%20New%20York%22&resource-type-id=dataset&page[size]=25"
+```
+
+That returned 2,118 datasets when checked on 2026-12-21; `meta.total` gives the current count.
+
+For the ranked shortlist of research data that is ready to become an API, read {SITE}/research/. Always give the DOI."""),
+ ("cuny-api-directory", "Find an API CUNY already publishes", "Use when someone asks whether CUNY has an API for something: AI models, the learning management system, the library, open data, publications or a college website.",
+  f"""Read the inventory at {SITE}/inventory/ and answer from it, with its access notes (many need a CUNY sign-in). Open APIs you can call without a key:
+
+- NY Open Data (SODA): `https://data.ny.gov/resource/<id>.json`
+- Academic Works (OAI-PMH): `https://academicworks.cuny.edu/do/oai/?verb=Identify`
+- CUNY Manifold (JSON:API): `https://cuny.manifoldapp.org/api/v1/projects`
+- College websites (WordPress REST): `https://<host>/wp-json/wp/v2/posts`
+
+Never present a CUNY sign-in API as open."""),
+]
+os.makedirs("skills", exist_ok=True)
+sk_cards = []
+for sid, title, when, howto in SKILLS:
+    os.makedirs(f"skills/{sid}", exist_ok=True)
+    text = f"""---
+name: {sid}
+description: {title}. {when}
+---
+
+# {title}
+
+Part of [CUNY Exploration]({SITE}/skills/). Read-only. Calls public CUNY sources directly; no key needed.
+
+## When to use
+
+{when}
+
+## How
+
+{howto}
+
+## Rules
+
+- Answer from what the source returns. If a college has no rows, say the data isn't published; don't estimate.
+- Give the source URL with every number.
+"""
+    open(f"skills/{sid}/SKILL.md", "w").write(text)
+    sk_cards.append(f'<a class="card" href="/skills/{sid}/SKILL.md"><h3>{title}</h3><div class="dom">{sid}</div><p class="muted small">{html.escape(when)}</p></a>')
+body = body.replace(f"<b>7</b><span>Agent Skills", f"<b>{len(SKILLS)}</b><span>Agent Skills")
+open("index.html", "w").write(page("CUNY Exploration · API Evangelist", "A design-first API for every CUNY college and school, bound to what CUNY already publishes, with shared schemas and Agent Skills.", body, "/"))
+
+skbody = f"""<div class="dhead"><div class="wrap"><h1>Agent Skills</h1><p class="lead muted">{len(SKILLS)} skills that let an AI agent answer questions about CUNY by calling the public sources directly.
+Each is a <code>SKILL.md</code> you can drop into Claude or any agent that reads the Agent Skills format.</p></div></div>
+<section class="plain"><div class="wrap"><div class="grid cols-2">{''.join(sk_cards)}</div></div></section>"""
+open("skills/index.html", "w").write(page("Agent Skills · CUNY Exploration", "Agent Skills for answering questions about CUNY from its public data.", skbody, "/skills/"))
+
+# ---------------------------------------------------------------- commons page
+crows = []
+for k, s in COMMONS.items():
+    src = s.get("x-source", {})
+    src_s = f'NY Open Data {src["dataset"]}' if "dataset" in src else (src.get("kind", "") or "—")
+    used = sum(1 for c in manifest["colleges"] for o in c["operations"] if o["schema"] == k)
+    crows.append(f'<tr id="{k}"><td><a href="/commons/{k}.json"><code>{k}</code></a></td><td>{html.escape(s.get("description", s["title"]))}</td><td>{src_s}</td><td>{used}</td></tr>')
+xw = "".join(f'<tr><td><a href="/{c["slug"]}/">{html.escape(c["name"])}</a></td>' + "".join(
+    f'<td class="small">{html.escape(", ".join(v) if isinstance(v, list) else (v or "—"))}</td>' for v in c["keys"]["openDataNames"].values()) +
+    f'<td>{c["keys"]["ipeds"] or "—"}</td><td>{c["keys"]["tapCollegeCode"] or "—"}</td></tr>' for c in manifest["colleges"])
+cbody = f"""<div class="dhead"><div class="wrap"><h1>CUNY commons</h1><p class="lead muted">{len(COMMONS)} shared JSON Schemas. Every college API <code>$ref</code>s these, so a program, an enrollment record or a college means the same thing everywhere.</p></div></div>
+<section class="plain"><div class="wrap"><div class="tablewrap"><table><thead><tr><th>Schema</th><th>What it is</th><th>Bound to</th><th>Operations using it</th></tr></thead><tbody>{''.join(crows)}</tbody></table></div></div></section>
+<section><div class="wrap"><div class="section-head"><div class="k">The key problem</div><h2>The college key crosswalk</h2>
+<p class="muted">Each NY Open Data dataset names CUNY's colleges its own way: "CUNY Hunter College", "Hunter College", "NYC College of Technology", "Bronx CC". Some datasets use two spellings for the same college in different years.
+Before anything can be joined, every source's name has to resolve to one key. This table is that crosswalk, and it's the <a href="/commons/college-keys.json">college-keys</a> schema in practice.</p></div>
+<div class="tablewrap"><table><thead><tr><th>College</th><th>Campus</th><th>Retention</th><th>Programs</th><th>Enrollment</th><th>Headcount</th><th>IPEDS</th><th>TAP</th></tr></thead><tbody>{xw}</tbody></table></div></div></section>"""
+open("commons/index.html", "w").write(page("Commons · CUNY Exploration", "The shared JSON Schemas and the college key crosswalk behind every CUNY college API.", cbody, "/commons/"))
+
+# ---------------------------------------------------------------- doc pages
+for src, path, title, desc in [("docs/cuny-api-inventory.md", "inventory", "CUNY API Inventory", "What CUNY already publishes as APIs, across its colleges, research centers and shared systems."),
+                               ("docs/cuny-research-data-candidates.md", "research", "CUNY Research Data Ready for an API", "CUNY research datasets already published for people, ranked by how little work it would take to make each an API.")]:
+    os.makedirs(path, exist_ok=True)
+    b = f'<div class="dhead"><div class="wrap"><h1>{title}</h1><p class="lead muted">{desc}</p></div></div><section class="plain"><div class="wrap md">{md(src)}</div></section>'
+    b = b.replace('href="/cuny-api-inventory/"', 'href="/inventory/"').replace('href="/cuny-research-data-candidates/"', 'href="/research/"').replace('href="/"', f'href="{PLAYBOOK}/"')
+    open(f"{path}/index.html", "w").write(page(f"{title} · CUNY Exploration", desc, b, f"/{path}/"))
+
+# ---------------------------------------------------------------- blog
+posts = json.load(open("blog/posts.json"))
+items = []
+for p in posts:
+    os.makedirs(f"blog/{p['slug']}", exist_ok=True)
+    b = f'<div class="dhead"><div class="wrap"><div class="small muted">{p["date"]} · {p["author"]}</div><h1>{html.escape(p["title"])}</h1></div></div><section class="plain"><div class="wrap md" style="max-width:760px">{md("blog/" + p["file"])}</div></section>'
+    open(f"blog/{p['slug']}/index.html", "w").write(page(f"{p['title']} · CUNY Exploration", p["summary"], b, f"/blog/{p['slug']}/"))
+    items.append(f'<a class="card" href="/blog/{p["slug"]}/"><div class="small muted">{p["date"]}</div><h3>{html.escape(p["title"])}</h3><p class="muted small">{html.escape(p["summary"])}</p></a>')
+open("blog/index.html", "w").write(page("Blog · CUNY Exploration", "Stories from mapping CUNY's public data and APIs.", f'<div class="dhead"><div class="wrap"><h1>Blog</h1></div></div><section class="plain"><div class="wrap grid cols-2">{"".join(items)}</div></section>', "/blog/"))
+rss = "".join(f"<item><title>{html.escape(p['title'])}</title><link>{SITE}/blog/{p['slug']}/</link><guid>{SITE}/blog/{p['slug']}/</guid><pubDate>{datetime.datetime.fromisoformat(p['date']).strftime('%a, %d %b %Y 00:00:00 +0000')}</pubDate><description>{html.escape(p['summary'])}</description></item>" for p in posts)
+open("blog/feed.xml", "w").write(f'<?xml version="1.0"?><rss version="2.0"><channel><title>CUNY Exploration</title><link>{SITE}/blog/</link><description>API Evangelist on CUNY</description>{rss}</channel></rss>')
+
+# ---------------------------------------------------------------- sitemap, llms.txt
+urls = ["/", "/inventory/", "/research/", "/commons/", "/skills/", "/blog/"] + [f"/{c['slug']}/" for c in manifest["colleges"]] + [f"/blog/{p['slug']}/" for p in posts]
+open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>" for u in urls) + "</urlset>")
+open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+open("llms.txt", "w").write(f"# CUNY Exploration\n\n> A design-first API for each CUNY college and school, bound to the public sources CUNY already publishes (NY Open Data, Academic Works OAI-PMH, WordPress REST), with shared JSON Schemas and Agent Skills. Sister site to {NYC}.\n\n## Data\n- [Manifest]({SITE}/data/manifest.json): every college, its keys and its operations with sources\n- [Commons]({SITE}/commons/): shared schemas\n\n## Skills\n" + "".join(f"- [{t}]({SITE}/skills/{s}/SKILL.md)\n" for s, t, _, _ in SKILLS) + "\n## APIs\n" + "".join(f"- [{c['name']}]({SITE}/{c['slug']}/openapi.yaml)\n" for c in manifest["colleges"]))
+print(f"{len(manifest['colleges'])} colleges, {nops} operations, {dict(tot)}; {len(COMMONS)} schemas; {len(SKILLS)} skills; {len(posts)} posts")

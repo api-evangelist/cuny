@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuny.apievangelist.com/commons/college-keys.json",
+  "title": "College keys",
+  "description": "The same college under every name and code the public sources use. NY Open Data alone spells most colleges four or five different ways; this crosswalk is what lets a single API join them.",
+  "type": "object",
+  "properties": {
+    "ipeds": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "IPEDS unit id (shared by the Graduate Center and four schools it reports for)"
+    },
+    "tapCollegeCode": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "NYS HESC TAP college code"
+    },
+    "academicWorksSet": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "OAI-PMH setSpec on academicworks.cuny.edu"
+    },
+    "openDataNames": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "array",
+          "null"
+        ]
+      },
+      "description": "The literal value used for this college in each NY Open Data dataset"
+    }
+  }
+}

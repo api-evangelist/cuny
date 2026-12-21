@@ -1,0 +1,774 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "CUNY School of Law API",
+  "version": "0.1.0",
+  "description": "Design-first API for CUNY School of Law (CUNY). Each operation names the public source it is bound to in x-source; x-status is bound (a public source answers), partial, gap (no public source holds it) or design (a workflow with no API today).",
+  "license": {
+   "name": "CC BY-NC-SA 4.0",
+   "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  }
+ },
+ "servers": [
+  {
+   "url": "https://api.cuny.apievangelist.com",
+   "description": "Planned. Not deployed; call the x-source endpoints directly."
+  }
+ ],
+ "security": [
+  {
+   "apiKey": []
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "apiKey": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "x-api-key",
+    "description": "A free key, as on the NYC API. Planned with the gateway."
+   }
+  }
+ },
+ "paths": {
+  "/colleges/law": {
+   "get": {
+    "operationId": "getCollege",
+    "summary": "The college, its location and every key it goes by",
+    "tags": [
+     "CUNY School of Law"
+    ],
+    "x-status": "bound",
+    "x-source": {
+     "kind": "soda",
+     "dataset": "irqs-74ez",
+     "url": "https://data.ny.gov/resource/irqs-74ez.json",
+     "where": "campus='School of Law'"
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "../commons/envelope.json"
+          },
+          {
+           "properties": {
+            "data": {
+             "$ref": "../commons/college.json"
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "../commons/problem.json"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/colleges/law/enrollment": {
+   "get": {
+    "operationId": "listEnrollment",
+    "summary": "Fall enrollment by type, since 1990",
+    "tags": [
+     "CUNY School of Law"
+    ],
+    "x-status": "bound",
+    "x-source": {
+     "kind": "soda",
+     "dataset": "487n-fp4r",
+     "url": "https://data.ny.gov/resource/487n-fp4r.json",
+     "where": "college_name='CUNY Law School'",
+     "rows": 74
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "default": 100
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "default": 0
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "../commons/envelope.json"
+          },
+          {
+           "properties": {
+            "data": {
+             "type": "array",
+             "items": {
+              "$ref": "../commons/enrollment-record.json"
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "../commons/problem.json"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/colleges/law/retention": {
+   "get": {
+    "operationId": "listRetention",
+    "summary": "Retention and graduation rates by entering cohort",
+    "tags": [
+     "CUNY School of Law"
+    ],
+    "x-status": "gap",
+    "x-source": {
+     "kind": "none",
+     "note": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college"
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "default": 100
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "default": 0
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "../commons/envelope.json"
+          },
+          {
+           "properties": {
+            "data": {
+             "type": "array",
+             "items": {
+              "$ref": "../commons/retention-record.json"
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "../commons/problem.json"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/colleges/law/programs": {
+   "get": {
+    "operationId": "listPrograms",
+    "summary": "Registered programs, with CIP codes and enrollment/degree counts",
+    "tags": [
+     "CUNY School of Law"
+    ],
+    "x-status": "bound",
+    "x-source": {
+     "kind": "soda",
+     "dataset": "28gk-bu58",
+     "url": "https://data.ny.gov/resource/28gk-bu58.json",
+     "where": "college='CUNY Law School'",
+     "rows": 180
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "default": 100
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "default": 0
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "../commons/envelope.json"
+          },
+          {
+           "properties": {
+            "data": {
+             "type": "array",
+             "items": {
+              "$ref": "../commons/program.json"
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "../commons/problem.json"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/colleges/law/employees": {
+   "get": {
+    "operationId": "listEmployees",
+    "summary": "Employee and faculty headcount by year",
+    "tags": [
+     "CUNY School of Law"
+    ],
+    "x-status": "bound",
+    "x-source": {
+     "kind": "soda",
+     "dataset": "95p4-ep6e",
+     "url": "https://data.ny.gov/resource/95p4-ep6e.json",
+     "where": "cuny_institution='Law School'",
+     "rows": 16
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "default": 100
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "default": 0
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "../commons/envelope.json"
+          },
+          {
+           "properties": {
+            "data": {
+             "type": "array",
+             "items": {
+              "$ref": "../commons/employee-headcount.json"
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "../commons/problem.json"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/colleges/law/state-aid": {
+   "get": {
+    "operationId": "listStateAid",
+    "summary": "Excelsior Scholarship recipients and dollars",
+    "tags": [
+     "CUNY School of Law"
+    ],
+    "x-status": "gap",
+    "x-source": {
+     "kind": "none",
+     "note": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college"
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "default": 100
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "default": 0
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "../commons/envelope.json"
+          },
+          {
+           "properties": {
+            "data": {
+             "type": "array",
+             "items": {
+              "$ref": "../commons/state-aid-award.json"
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "../commons/problem.json"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/colleges/law/collections": {
+   "get": {
+    "operationId": "listCollections",
+    "summary": "Academic Works collections (OAI-PMH sets)",
+    "tags": [
+     "CUNY School of Law"
+    ],
+    "x-status": "bound",
+    "x-source": {
+     "kind": "oai-pmh",
+     "url": "https://academicworks.cuny.edu/do/oai/",
+     "params": {
+      "verb": "ListSets"
+     },
+     "filter": "setSpec starts with publication:cl",
+     "rows": 2
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "default": 100
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "default": 0
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "../commons/envelope.json"
+          },
+          {
+           "properties": {
+            "data": {
+             "type": "array",
+             "items": {
+              "$ref": "../commons/collection.json"
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "../commons/problem.json"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/colleges/law/scholarship": {
+   "get": {
+    "operationId": "listScholarship",
+    "summary": "Works in the college's Academic Works community",
+    "tags": [
+     "CUNY School of Law"
+    ],
+    "x-status": "bound",
+    "x-source": {
+     "kind": "oai-pmh",
+     "url": "https://academicworks.cuny.edu/do/oai/",
+     "params": {
+      "verb": "ListRecords",
+      "metadataPrefix": "oai_dc",
+      "set": "publication:cl"
+     }
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "default": 100
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "default": 0
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "../commons/envelope.json"
+          },
+          {
+           "properties": {
+            "data": {
+             "type": "array",
+             "items": {
+              "$ref": "../commons/scholarship-record.json"
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "../commons/problem.json"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/colleges/law/news": {
+   "get": {
+    "operationId": "listNews",
+    "summary": "Latest news posts from the college website",
+    "tags": [
+     "CUNY School of Law"
+    ],
+    "x-status": "bound",
+    "x-source": {
+     "kind": "wordpress",
+     "url": "https://www.law.cuny.edu/wp-json/wp/v2/posts",
+     "params": {
+      "per_page": 10,
+      "_fields": "id,date,title,link,excerpt"
+     }
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "default": 100
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "default": 0
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "../commons/envelope.json"
+          },
+          {
+           "properties": {
+            "data": {
+             "type": "array",
+             "items": {
+              "$ref": "../commons/news-post.json"
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "../commons/problem.json"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/colleges/law/courses": {
+   "get": {
+    "operationId": "listCourses",
+    "summary": "Course catalog by term",
+    "tags": [
+     "CUNY School of Law"
+    ],
+    "x-status": "design",
+    "x-source": {
+     "kind": "none",
+     "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"
+    },
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "default": 100
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "default": 0
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "../commons/envelope.json"
+          },
+          {
+           "properties": {
+            "data": {
+             "type": "array",
+             "items": {
+              "$ref": "../commons/course.json"
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "../commons/problem.json"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/colleges/law/applications": {
+   "post": {
+    "operationId": "createApplication",
+    "summary": "Start an admissions application",
+    "tags": [
+     "CUNY School of Law"
+    ],
+    "x-status": "design",
+    "x-source": {
+     "kind": "none",
+     "note": "Write design. Applications go through the CUNY Application today"
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "../commons/admissions-application.json"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Created",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "../commons/admissions-application.json"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Invalid application",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "../commons/problem.json"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

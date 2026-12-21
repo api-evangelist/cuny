@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuny.apievangelist.com/commons/api-surface.json",
+  "title": "API surface",
+  "description": "An API CUNY already publishes, from the CUNY API inventory.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "access": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "verified": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}

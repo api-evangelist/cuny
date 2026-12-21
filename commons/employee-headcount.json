@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuny.apievangelist.com/commons/employee-headcount.json",
+  "title": "Employee headcount",
+  "type": "object",
+  "properties": {
+    "institution": {
+      "type": "string"
+    },
+    "sector": {
+      "type": "string"
+    },
+    "year": {
+      "type": "string"
+    },
+    "employees": {
+      "type": "integer"
+    },
+    "faculty": {
+      "type": "integer"
+    },
+    "facultyFullTime": {
+      "type": "integer"
+    },
+    "facultyPartTime": {
+      "type": "integer"
+    },
+    "staff": {
+      "type": "integer"
+    }
+  },
+  "x-source": {
+    "dataset": "95p4-ep6e",
+    "map": {
+      "institution": "cuny_institution",
+      "sector": "sector",
+      "year": "year",
+      "employees": "all_employees_total",
+      "faculty": "faculty_total",
+      "facultyFullTime": "faculty_full_time",
+      "facultyPartTime": "faculty_part_time",
+      "staff": "staff_total"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuny.apievangelist.com/commons/program.json",
+  "title": "Academic program",
+  "type": "object",
+  "properties": {
+    "irpCode": {
+      "type": "string",
+      "description": "NYSED inventory of registered programs code"
+    },
+    "college": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "award": {
+      "type": "string"
+    },
+    "cip": {
+      "type": "string"
+    },
+    "cipTitle": {
+      "type": "string"
+    },
+    "firstRegistered": {
+      "type": "string"
+    },
+    "closed": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tapEligible": {
+      "type": "boolean"
+    },
+    "aptsEligible": {
+      "type": "boolean"
+    },
+    "period": {
+      "type": "string"
+    },
+    "measure": {
+      "type": "string"
+    },
+    "count": {
+      "type": "integer"
+    }
+  },
+  "x-source": {
+    "dataset": "28gk-bu58",
+    "map": {
+      "irpCode": "irp_code",
+      "college": "college",
+      "name": "program_name",
+      "award": "award_name",
+      "cip": "cip_2020_code",
+      "cipTitle": "cip_2020_title_short",
+      "firstRegistered": "date_first_registered",
+      "closed": "date_closed",
+      "tapEligible": "tap_eligible",
+      "aptsEligible": "apts_eligible",
+      "period": "period",
+      "measure": "record_type",
+      "count": "count"
+    }
+  }
+}

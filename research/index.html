@@ -1,0 +1,321 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>CUNY Research Data Ready for an API · CUNY Exploration</title>
+<meta name="description" content="CUNY research datasets already published for people, ranked by how little work it would take to make each an API."><link rel="canonical" href="https://cuny.apievangelist.com/research/">
+<meta property="og:title" content="CUNY Research Data Ready for an API · CUNY Exploration"><meta property="og:description" content="CUNY research datasets already published for people, ranked by how little work it would take to make each an API.">
+<meta property="og:url" content="https://cuny.apievangelist.com/research/"><meta property="og:site_name" content="CUNY Exploration">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%232f5bb7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css"></head><body><div class="nav"><div class="wrap" style="display:flex;align-items:center;gap:18px;height:58px;flex-wrap:wrap">
+<a class="brand" href="/"><span class="dot"></span>CUNY Exploration</a>
+<a class="link" href="/#colleges">Colleges</a><a class="link" href="/inventory/">API inventory</a>
+<a class="link" href="/research/">Research data</a><a class="link" href="/commons/">Commons</a>
+<a class="link" href="/skills/">Skills</a><a class="link" href="/blog/">Blog</a>
+<span style="flex:1"></span><a class="link ghost" href="https://nyc.apievangelist.com/">NYC Exploration ↗</a></div></div><div class="dhead"><div class="wrap"><h1>CUNY Research Data Ready for an API</h1><p class="lead muted">CUNY research datasets already published for people, ranked by how little work it would take to make each an API.</p></div></div><section class="plain"><div class="wrap md"><p>This is the companion to the <a href="/inventory/">CUNY API
+Inventory</a>. That page lists what CUNY already publishes <em>as</em>
+an API. This one lists the research data CUNY publishes <em>without</em>
+one, ranked by how little work it would take to change that. These are
+the natural first assessments for the <a href="https://academic-research.apievangelist.com/">APIs for Academic
+Research</a> playbook.</p>
+<p><strong>How it was compiled:</strong> five searches across the
+following, with every entry checked live using read-only requests on
+November 4, 2026:</p>
+<ul>
+<li>The Graduate Center's centers and institutes</li>
+<li>Health, food and justice research</li>
+<li>Science and environmental data at the senior colleges</li>
+<li>Archives and collections</li>
+<li>Datasets CUNY researchers have deposited in DataCite, Dataverse,
+Zenodo, Dryad and OpenAlex</li>
+</ul>
+<p>Many CUNY sites block automated requests, so some promising units
+appear only in the "still to check" list.</p>
+<p><strong>How each candidate is scored:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Score</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>5</strong></td>
+<td>Already structured, public, kept up to date, with a clear audience.
+An API is mostly packaging.</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>Structured and public, but needs work on documentation, versioning
+or licensing.</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>Valuable, but needs cleanup or extraction first.</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>Small, static, or mostly prose.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="at-a-glance">At a glance</h2>
+<ul>
+<li><strong>More research data than anyone would guess.</strong>
+DataCite lists about <strong>2,100 datasets</strong> crediting the "City
+University of New York". OpenAlex links about 600 more to five CUNY
+institutions.</li>
+<li><strong>Data already published as files.</strong> The best
+candidates are already public as CSVs, sensor feeds or structured tables
+behind a map or dashboard. They're one documented, versioned step from
+being an API.</li>
+<li><strong>Five strong first pilots:</strong>
+<ul>
+<li>CCNY's NYC weather-station network</li>
+<li>The CUNY Institute for Demographic Research's population and climate
+datasets</li>
+<li>John Jay's justice dashboards</li>
+<li>The Journalism School's community media directory</li>
+<li>CCNY's air-quality archive</li>
+</ul></li>
+</ul>
+<h2 id="score-5-ready-to-pilot">Score 5: ready to pilot</h2>
+<h3 id="ny-urban-hydro-meteorological-testbed-ny-uhmt">NY Urban
+Hydro-Meteorological Testbed (NY-uHMT)</h3>
+<p><strong>CCNY, NOAA Center for Earth System Sciences and Remote
+Sensing Technologies (CESSRST)</strong></p>
+<ul>
+<li><strong>The data:</strong> about 21 weather stations across the five
+boroughs, at schools, public housing, the Queens Botanical Garden and a
+library. They record air temperature, humidity, rainfall and soil
+moisture every 15 minutes, going back to 2018.</li>
+<li><strong>Current form:</strong> a <a
+href="https://datadb.noaacrest.org/public/uhmt/Processed_Data/">CSV file
+per station</a>, a <a href="https://crest.cuny.edu/uhmt/data.html">chart
+page</a> and a station map. The server's own notes describe batch
+download by script, and an empty <code>json/</code> folder suggests an
+API was once planned.</li>
+<li><strong>Who'd use it:</strong> emergency management, flood and heat
+researchers, city agencies, schools.</li>
+<li><strong>To confirm:</strong> which stations are still reporting. One
+station's file ends in August 2024.</li>
+</ul>
+<h3 id="population-coastal-and-climate-migration-datasets">Population,
+coastal and climate-migration datasets</h3>
+<p><strong>CUNY Institute for Demographic Research (CIDR), with
+Columbia's CIESIN and the World Bank</strong></p>
+<ul>
+<li><strong>The data:</strong>
+<ul>
+<li>Low Elevation Coastal Zone urban and rural population and land area
+(<a href="https://doi.org/10.7910/DVN/8QYAFZ">DVN/8QYAFZ</a>)</li>
+<li>Groundswell climate-migration projections (<a
+href="https://doi.org/10.7910/DVN/JGJNP5">DVN/JGJNP5</a>)</li>
+<li>Global settlement points and urban extents (<a
+href="https://doi.org/10.7910/DVN/RLOK0B">DVN/RLOK0B</a>)</li>
+</ul></li>
+<li><strong>Current form:</strong> versioned tabular, raster and geodata
+on Harvard Dataverse, republished in October 2026 across about seven
+records.</li>
+<li><strong>Who'd use it:</strong> climate risk, development and
+humanitarian planning, and urban research worldwide.</li>
+<li><strong>Why it's ready:</strong> one CUNY population and climate API
+could serve all of them, queried by country, scenario and year.</li>
+</ul>
+<h2 id="score-4-structured-and-public-needs-packaging">Score 4:
+structured and public, needs packaging</h2>
+<table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Unit</th>
+<th>The data</th>
+<th>Current form</th>
+<th>Who'd use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a
+href="https://datacollaborativeforjustice.org/dashboard-sqf/">Data
+Collaborative for Justice dashboards</a></td>
+<td>John Jay College</td>
+<td>About ten dashboards: stop-and-frisk rates by race and precinct, the
+<a
+href="https://datacollaborativeforjustice.org/analytic-tools/the-new-york-city-jail-population-tracker/">NYC
+jail population tracker</a>, criminal and civil summons, jail admissions
+by zip code, convictions by county, a marijuana policy timeline</td>
+<td>Dashboards that load public CSV and GeoJSON files from the site. Not
+documented or versioned</td>
+<td>Journalists, advocates, policy staff, researchers</td>
+</tr>
+<tr>
+<td>Community &amp; ethnic media directory (<a
+href="https://nysmap.journalism.cuny.edu">NY State</a>, <a
+href="https://amimap.journalism.cuny.edu">AAPI</a>)</td>
+<td>Newmark Graduate School of Journalism, Center for Community
+Media</td>
+<td>Outlets by language, community and location</td>
+<td>Interactive maps backed by structured Airtable tables</td>
+<td>Advertisers and city agencies (NYC buys ads in community media),
+journalists</td>
+</tr>
+<tr>
+<td><a href="https://datadb.noaacrest.org/public/ORSL/">Optical Remote
+Sensing Lab archive</a></td>
+<td>CCNY, CESSRST</td>
+<td>NO2 (still being updated), ozone, CO2, PM2.5, ceilometer and lidar
+boundary layer, microwave radiometer</td>
+<td>Directory of text files</td>
+<td>Satellite validation, air-quality and environmental-justice
+work</td>
+</tr>
+<tr>
+<td><a href="https://www.redistrictingandyou.org/">Redistricting &amp;
+You</a></td>
+<td>Graduate Center, Center for Urban Research</td>
+<td>New York and US district plans compared, with demographics by
+district</td>
+<td>Map app built on structured geodata</td>
+<td>Journalists, civic groups, campaigns</td>
+</tr>
+<tr>
+<td><a href="https://www.censushardtocountmaps2020.us/">Census Hard to
+Count Map</a></td>
+<td>Graduate Center, Center for Urban Research</td>
+<td>Hard-to-count scores and self-response rates by census tract,
+nationwide</td>
+<td>Interactive map. It has a 2030 planning successor</td>
+<td>Census outreach, foundations, local government</td>
+</tr>
+<tr>
+<td>East Coast cyclone, storm-blocking and storm-surge series (<a
+href="https://doi.org/10.7910/DVN/MBPPHW">DVN/MBPPHW</a> and three
+more)</td>
+<td>CCNY (James Booth)</td>
+<td>Extreme-weather and surge time series</td>
+<td>Tabular files on Dataverse</td>
+<td>Climate and coastal-risk research</td>
+</tr>
+<tr>
+<td>Seabird survey series (for example <a
+href="https://doi.org/10.82144/75412923">10.82144/75412923</a>)</td>
+<td>College of Staten Island (Richard Veit)</td>
+<td>About 25 survey datasets from Atlantic cruises, 2006–2012, in one
+consistent format, CC0</td>
+<td>Records on OBIS-SEAMAP</td>
+<td>Ocean biodiversity research</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.5281/zenodo.629242">BDNYC brown dwarf
+database</a></td>
+<td>BDNYC (AMNH and CUNY)</td>
+<td>Brown dwarf observations</td>
+<td>SQLite database on Zenodo</td>
+<td>Astronomy</td>
+</tr>
+</tbody>
+</table>
+<h2 id="score-3-valuable-needs-extraction-or-cleanup">Score 3: valuable,
+needs extraction or cleanup</h2>
+<ul>
+<li><a
+href="https://clacls.gc.cuny.edu/latino-data-project/"><strong>Latino
+Data Project</strong></a> (Graduate Center, CLACLS): dozens of reports
+on NYC and US Latino demographics, poverty, health and education.
+They're published as PDFs and web pages, but built from public census
+microdata, so the tables could be regenerated as data.</li>
+<li><a
+href="https://laguardiawagnerarchive.lagcc.cuny.edu"><strong>LaGuardia
+&amp; Wagner Archives</strong></a> (LaGuardia Community College): NYC
+mayoral papers and photographs behind a search page.</li>
+<li><a href="https://cdha.cuny.edu"><strong>CUNY Digital History
+Archive</strong></a>: documents, photos and oral histories of CUNY. It
+probably runs on Omeka, which has a built-in API, but the site sits
+behind a bot check.</li>
+<li><strong>CCNY research datasets on Zenodo:</strong> <a
+href="https://doi.org/10.5281/zenodo.10223376">ClimKern</a>,
+climate-feedback kernels with a companion Python package; and the <a
+href="https://doi.org/10.5281/zenodo.3998453">WAD2M global wetland area
+dataset</a>, CUNY's most-cited dataset in OpenAlex.</li>
+<li><a href="https://doi.org/10.5281/zenodo.6127734"><strong>CHASING
+COVID cohort study</strong></a> (CUNY School of Public Health): national
+public-health cohort data.</li>
+<li><strong>Smaller record-level collections:</strong> the <a
+href="https://doi.org/10.7910/DVN/QHZQLT">Slave Registry of Mayagüez,
+Puerto Rico, 1872</a>, <a href="https://doi.org/10.7910/DVN/ULBATX">Fox
+and CNN coding data, 2010–2020</a>, and the <a
+href="https://doi.org/10.5281/zenodo.4519656">DROP Drosophila parasitoid
+reference database</a>.</li>
+<li><a
+href="https://datadb.noaacrest.org/public/wrf-pr/archives/"><strong>WRF
+precipitation forecasts for Puerto Rico</strong></a> (CCNY CESSRST):
+current, but published only as images. An API would need the underlying
+model output.</li>
+<li><a
+href="https://www.cessrst.org/research/data-products/"><strong>CESSRST
+data products catalog</strong></a>: an index of the center's products.
+Some links have gone stale.</li>
+</ul>
+<h2 id="score-2-small-or-mostly-static">Score 2: small or mostly
+static</h2>
+<ul>
+<li><a
+href="https://www.bcc.cuny.edu/about-bcc/history-architecture/hall-of-fame-for-great-americans/"><strong>Hall
+of Fame for Great Americans</strong></a> (Bronx CC): 102 honorees, their
+busts and sculptors. It's small, but easy to turn into structured data,
+and has tourism and education value.</li>
+<li><a href="https://nysolarmap.com/"><strong>NY Solar Map</strong></a>
+(Sustainable CUNY): rooftop solar potential. A backend route exists but
+isn't documented. It's worth asking the team.</li>
+<li><a
+href="https://www.baruch.cuny.edu/nycdata/"><strong>NYCdata</strong></a>
+(Baruch, Weissman Center): NYC facts repackaged from other sources, some
+of them out of date.</li>
+<li><strong>John Jay Research &amp; Evaluation Center data
+briefs</strong>, the <strong>Urban Food Policy Institute</strong>
+reports, and <strong>Healthy CUNY</strong>: mostly prose and PDFs.</li>
+</ul>
+<h2 id="still-to-check-in-a-browser">Still to check in a browser</h2>
+<p>These looked promising but blocked automated access or didn't
+respond:</p>
+<ul>
+<li><strong>Hunter:</strong> the NYC Food Policy Center (including its
+food policy indicators), Centro (the Center for Puerto Rican Studies)
+archives and data, the Center for Health Equity, the Brookdale Center
+for Healthy Aging.</li>
+<li><strong>The Graduate Center:</strong> the Advanced Science Research
+Center's core facilities and datasets, the Stone Center on
+Socio-Economic Inequality, the Institute for State and Local Governance,
+the NYC Labor Market Information Service.</li>
+<li><strong>CCNY:</strong> the Levich Institute, the Center for Water
+Resources, the Dominican Studies Institute.</li>
+<li><strong>University-wide:</strong> the CUNY Institutional Research
+Data Book, the campus ArchivesSpace archives, the Building Performance
+Lab.</li>
+<li><strong>Queens College:</strong> the Queens Memory Project.</li>
+</ul>
+<h2 id="suggested-first-pilots">Suggested first pilots</h2>
+<ol type="1">
+<li><strong>NY-uHMT weather stations.</strong> The data, purpose and
+audience are already in place. An API, a station feed and a map embed
+would put hyperlocal NYC weather in front of emergency management,
+schools and app builders.</li>
+<li><strong>CIDR population and climate.</strong> One API over a widely
+used, CUNY-led global data series.</li>
+<li><strong>Data Collaborative for Justice.</strong> Document and
+version the files the dashboards already load, and publish them as an
+API.</li>
+<li><strong>Community media directory.</strong> Turn the Airtable
+directory into an open API that agencies and advertisers can build
+on.</li>
+</ol>
+<p>Each of these would make a strong worked example for the
+playbook.</p>
+<p><em>Compiled by <a
+href="https://apievangelist.com/about/kin-lane/">Kin Lane</a>, API
+Evangelist. This is a first pass. Affiliations and licenses come from
+public records, and corrections and additions are welcome at <a
+href="mailto:kin@apievangelist.com"><span>kin@apievangelist.com</span></a>.</em></p>
+</div></section><footer><div class="wrap">A sister site to <a href="https://nyc.apievangelist.com/">NYC Exploration</a>, where CUNY is one of the
+city's agencies (<a href="https://nyc.apievangelist.com/cuny/">its NYC page</a>). The method for turning research into APIs is the
+<a href="https://academic-research.apievangelist.com/">APIs for Academic Research</a> playbook. By <a href="https://apievangelist.com">API Evangelist</a>.
+Content CC BY-NC-SA 4.0. Not affiliated with or endorsed by CUNY. <a href="https://github.com/api-evangelist/cuny">Repository</a>.</div></footer></body></html>

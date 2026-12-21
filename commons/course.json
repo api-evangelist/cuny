@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuny.apievangelist.com/commons/course.json",
+  "title": "Course",
+  "description": "Design only: the catalog lives in CUNYfirst (PeopleSoft) with no public API.",
+  "type": "object",
+  "properties": {
+    "college": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "number": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "credits": {
+      "type": "number"
+    },
+    "term": {
+      "type": "string"
+    }
+  }
+}
