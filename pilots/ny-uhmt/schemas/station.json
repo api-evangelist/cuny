@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuny.apievangelist.com/pilots/ny-uhmt/schemas/station.json",
+  "title": "Weather station",
+  "type": "object",
+  "required": [
+    "id",
+    "name"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "site": {
+      "type": "integer"
+    },
+    "code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The network's three-letter station code"
+    },
+    "name": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "Garden",
+        "College",
+        "School",
+        "Housing",
+        null
+      ]
+    },
+    "address": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lat": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "long": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "variables": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "firstObservation": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "lastObservation": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completeness": {
+      "type": "number",
+      "description": "Share of expected 15-minute readings present between first and last observation"
+    },
+    "file": {
+      "type": "string",
+      "format": "uri",
+      "description": "The network's own CSV for this station"
+    }
+  }
+}

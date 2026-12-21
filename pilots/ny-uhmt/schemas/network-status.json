@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuny.apievangelist.com/pilots/ny-uhmt/schemas/network-status.json",
+  "title": "Network status",
+  "type": "object",
+  "properties": {
+    "measured": {
+      "type": "string",
+      "format": "date"
+    },
+    "stations": {
+      "type": "integer"
+    },
+    "reportingNow": {
+      "type": "integer"
+    },
+    "lastObservation": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "citation": {
+      "type": "string"
+    },
+    "policy": {
+      "type": "string",
+      "format": "uri"
+    }
+  }
+}

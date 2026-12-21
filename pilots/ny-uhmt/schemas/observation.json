@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuny.apievangelist.com/pilots/ny-uhmt/schemas/observation.json",
+  "title": "Observation",
+  "description": "One 15-minute reading, as the network publishes it.",
+  "type": "object",
+  "properties": {
+    "station": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "TIMESTAMP, local logger time"
+    },
+    "record": {
+      "type": "integer",
+      "description": "RECORD, the logger's sequence number"
+    },
+    "airTemperatureF": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "AirTF"
+    },
+    "relativeHumidity": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "RH, percent"
+    },
+    "rainfallIn": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Rainfall_Tot over the interval"
+    }
+  }
+}

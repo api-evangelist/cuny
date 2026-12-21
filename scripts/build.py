@@ -240,7 +240,7 @@ def nav():
     return f"""<div class="nav"><div class="wrap" style="display:flex;align-items:center;gap:18px;height:58px;flex-wrap:wrap">
 <a class="brand" href="/"><span class="dot"></span>CUNY Exploration</a>
 <a class="link" href="/#colleges">Colleges</a><a class="link" href="/inventory/">API inventory</a>
-<a class="link" href="/research/">Research data</a><a class="link" href="/commons/">Commons</a>
+<a class="link" href="/research/">Research data</a><a class="link" href="/pilots/ny-uhmt/">Pilot</a><a class="link" href="/commons/">Commons</a>
 <a class="link" href="/skills/">Skills</a><a class="link" href="/blog/">Blog</a>
 <span style="flex:1"></span><a class="link ghost" href="{NYC}/">NYC Exploration ↗</a></div></div>"""
 
@@ -436,10 +436,11 @@ Part of [CUNY Exploration]({SITE}/skills/). Read-only. Calls public CUNY sources
 """
     open(f"skills/{sid}/SKILL.md", "w").write(text)
     sk_cards.append(f'<a class="card" href="/skills/{sid}/SKILL.md"><h3>{title}</h3><div class="dom">{sid}</div><p class="muted small">{html.escape(when)}</p></a>')
-body = body.replace(f"<b>7</b><span>Agent Skills", f"<b>{len(SKILLS)}</b><span>Agent Skills")
+body = body.replace(f"<b>7</b><span>Agent Skills", f"<b>{len(SKILLS)+1}</b><span>Agent Skills")
 open("index.html", "w").write(page("CUNY Exploration · API Evangelist", "A design-first API for every CUNY college and school, bound to what CUNY already publishes, with shared schemas and Agent Skills.", body, "/"))
 
-skbody = f"""<div class="dhead"><div class="wrap"><h1>Agent Skills</h1><p class="lead muted">{len(SKILLS)} skills that let an AI agent answer questions about CUNY by calling the public sources directly.
+sk_cards.append('<a class="card" href="/skills/cuny-weather-stations/SKILL.md"><h3>NYC neighborhood weather stations</h3><div class="dom">cuny-weather-stations</div><p class="muted small">Air temperature, humidity and rainfall from City College\'s NY-uHMT stations at NYCHA developments, schools and gardens, 2017 to August 2024.</p></a>')
+skbody = f"""<div class="dhead"><div class="wrap"><h1>Agent Skills</h1><p class="lead muted">{len(SKILLS)+1} skills that let an AI agent answer questions about CUNY by calling the public sources directly.
 Each is a <code>SKILL.md</code> you can drop into Claude or any agent that reads the Agent Skills format.</p></div></div>
 <section class="plain"><div class="wrap"><div class="grid cols-2">{''.join(sk_cards)}</div></div></section>"""
 open("skills/index.html", "w").write(page("Agent Skills · CUNY Exploration", "Agent Skills for answering questions about CUNY from its public data.", skbody, "/skills/"))
@@ -470,6 +471,33 @@ for src, path, title, desc in [("docs/cuny-api-inventory.md", "inventory", "CUNY
     b = b.replace('href="/cuny-api-inventory/"', 'href="/inventory/"').replace('href="/cuny-research-data-candidates/"', 'href="/research/"').replace('href="/"', f'href="{PLAYBOOK}/"')
     open(f"{path}/index.html", "w").write(page(f"{title} · CUNY Exploration", desc, b, f"/{path}/"))
 
+# ---------------------------------------------------------------- pilot: NY-uHMT
+U = json.load(open("pilots/ny-uhmt/stations.json"))
+UA = json.load(open("pilots/ny-uhmt/openapi.json"))
+last = max(x["lastObservation"] for x in U["stations"])
+srows = "".join(f'<tr><td>{x["site"]}</td><td>{x["code"] or "—"}</td><td>{html.escape(x["name"])}<div class="small muted">{html.escape(x["address"] or "location not in the network readme")}</div></td><td>{x["type"] or "—"}</td>'
+    f'<td>{x["firstObservation"][:10]}</td><td>{x["lastObservation"][:10]}</td><td>{round((x["completeness"] or 0)*100)}%</td><td>{x["rowsOutsidePlausibleDates"] or ""}</td><td><a href="{x["file"]}">CSV</a></td></tr>'
+    for x in sorted(U["stations"], key=lambda x: (x["site"], x["firstObservation"])))
+orows = "".join(f'<tr><td><code>{m.upper()} {pth}</code><div class="small muted">{html.escape(o["summary"])}</div></td><td><span class="badge {dict(bound="ok",permission="partial",design="write").get(o["x-status"],"gap")}">{o["x-status"]}</span></td><td class="small">{html.escape(o["x-source"].get("note",""))}</td></tr>'
+    for pth, it in UA["paths"].items() for m, o in it.items())
+ub = f"""<div class="dhead"><div class="wrap"><span class="eyebrow muted small">Research pilot · The City College of New York · NOAA CESSRST</span>
+<h1>NY Urban Hydro-Meteorological Testbed API</h1><p class="lead muted">The first CUNY research dataset taken through the <a href="{PLAYBOOK}/">APIs for Academic Research</a> playbook: street-level weather at public housing, schools and gardens across the five boroughs, every 15 minutes.</p>
+<div class="stats" style="margin-top:22px"><div class="stat"><b>{len(U['stations'])}</b><span>station files</span></div><div class="stat"><b>{sum(x['rows'] for x in U['stations']):,}</b><span>readings</span></div>
+<div class="stat"><b>2017</b><span>first reading</span></div><div class="stat"><b>{last[:10]}</b><span>last reading anywhere</span></div></div></div></div>
+<section class="plain"><div class="wrap"><div class="callout"><h2>What the assessment found</h2>
+<p class="muted">This was ranked the most API-ready research dataset at CUNY. Taking it through the playbook's first stage changed that picture:</p><ul class="muted">
+<li><b>It stopped reporting.</b> No station has a reading after {last[:10]}. The files were last rewritten on 2026-02-05, so the server is alive while the stations are not, or their data isn't flowing.</li>
+<li><b>The data is good but uneven.</b> Most stations captured 60 to 72% of their expected 15-minute readings; a few logger clocks wrote rows dated 1990 and 2031, which an API must filter.</li>
+<li><b>The terms come first.</b> The network's <a href="{U['policy']}">data policy</a> asks users to register, limits use to non-commercial research, education and public service, and requires citation. It doesn't grant redistribution, so this API serves station metadata and quality now, and readings only once the network agrees.</li>
+<li><b>The metadata was hiding in a Word file.</b> Station codes, addresses and coordinates live in <a href="https://datadb.noaacrest.org/public/uhmt/readme.docx">readme.docx</a>. Two station files don't match its table.</li></ul>
+<p class="muted" style="margin-bottom:0">That's the point of assessing first. The next step for this pilot is a conversation with the network about status, terms and whether it wants an API.</p></div></div></section>
+<section><div class="wrap"><div class="section-head"><div class="k">The API</div><h2>Five operations</h2><p class="muted">Contract: <a href="openapi.yaml">openapi.yaml</a> · <a href="openapi.json">openapi.json</a> · data: <a href="stations.json">stations.json</a> · skill: <a href="/skills/cuny-weather-stations/SKILL.md">cuny-weather-stations</a></p></div>
+<div class="tablewrap"><table><thead><tr><th>Operation</th><th>Status</th><th>Source</th></tr></thead><tbody>{orows}</tbody></table></div></div></section>
+<section><div class="wrap"><div class="section-head"><div class="k">Stations</div><h2>Every station file, measured</h2><p class="muted">Locations from the network's readme. Coverage and completeness measured by API Evangelist on {U['measured']}. Completeness is the share of expected 15-minute readings between the first and last one.</p></div>
+<div class="tablewrap"><table><thead><tr><th>Site</th><th>Code</th><th>Station</th><th>Type</th><th>First</th><th>Last</th><th>Complete</th><th>Bad dates</th><th>File</th></tr></thead><tbody>{srows}</tbody></table></div>
+<p class="small muted" style="margin-top:14px">Cite: NY Urban Hydro-Meteorological Testbed (NY-uHMT) weather station network, NOAA CESSRST, The City College of New York. https://datadb.noaacrest.org/public/uhmt/</p></div></section>"""
+open("pilots/ny-uhmt/index.html", "w").write(page("NY-uHMT Weather Station API · CUNY Exploration", "A design-first API for City College's NYC weather station network, and what assessing it found.", ub, "/pilots/ny-uhmt/"))
+
 # ---------------------------------------------------------------- blog
 posts = json.load(open("blog/posts.json"))
 items = []
@@ -483,7 +511,7 @@ rss = "".join(f"<item><title>{html.escape(p['title'])}</title><link>{SITE}/blog/
 open("blog/feed.xml", "w").write(f'<?xml version="1.0"?><rss version="2.0"><channel><title>CUNY Exploration</title><link>{SITE}/blog/</link><description>API Evangelist on CUNY</description>{rss}</channel></rss>')
 
 # ---------------------------------------------------------------- sitemap, llms.txt
-urls = ["/", "/inventory/", "/research/", "/commons/", "/skills/", "/blog/"] + [f"/{c['slug']}/" for c in manifest["colleges"]] + [f"/blog/{p['slug']}/" for p in posts]
+urls = ["/", "/inventory/", "/research/", "/pilots/ny-uhmt/", "/commons/", "/skills/", "/blog/"] + [f"/{c['slug']}/" for c in manifest["colleges"]] + [f"/blog/{p['slug']}/" for p in posts]
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>" for u in urls) + "</urlset>")
 open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 open("llms.txt", "w").write(f"# CUNY Exploration\n\n> A design-first API for each CUNY college and school, bound to the public sources CUNY already publishes (NY Open Data, Academic Works OAI-PMH, WordPress REST), with shared JSON Schemas and Agent Skills. Sister site to {NYC}.\n\n## Data\n- [Manifest]({SITE}/data/manifest.json): every college, its keys and its operations with sources\n- [Commons]({SITE}/commons/): shared schemas\n\n## Skills\n" + "".join(f"- [{t}]({SITE}/skills/{s}/SKILL.md)\n" for s, t, _, _ in SKILLS) + "\n## APIs\n" + "".join(f"- [{c['name']}]({SITE}/{c['slug']}/openapi.yaml)\n" for c in manifest["colleges"]))

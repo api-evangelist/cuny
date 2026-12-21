@@ -1,0 +1,544 @@
+{
+ "source": "https://datadb.noaacrest.org/public/uhmt/",
+ "policy": "https://crest.cuny.edu/uhmt/data.html",
+ "measured": "2026-12-21",
+ "stations": [
+  {
+   "id": "bayview",
+   "site": 10,
+   "code": "BAY",
+   "name": "BayView (NYCHA)",
+   "type": "Housing",
+   "address": "61 Pike St, New York, NY 10002",
+   "lat": 40.63361,
+   "long": -73.88611,
+   "file": "https://datadb.noaacrest.org/public/uhmt/Processed_Data/Site10_BayView_Fifteen.csv",
+   "variables": [
+    "AirTF",
+    "RH",
+    "Rainfall_Tot"
+   ],
+   "rows": 181669,
+   "rowsOutsidePlausibleDates": 0,
+   "firstObservation": "2017-04-03T12:15:00",
+   "lastObservation": "2024-08-29T16:45:00",
+   "completeness": 0.699,
+   "nullReadings": {},
+   "rowsByYear": {
+    "2017": 11935,
+    "2018": 34833,
+    "2019": 33084,
+    "2021": 9356,
+    "2022": 34217,
+    "2023": 35040,
+    "2024": 23204
+   }
+  },
+  {
+   "id": "baisley-park",
+   "site": 11,
+   "code": "BPK",
+   "name": "Baisley Park",
+   "type": "Housing",
+   "address": "116-45 Guy R Brewer Blvd, Jamaica, NY 11434",
+   "lat": 40.68531,
+   "long": -73.78296,
+   "file": "https://datadb.noaacrest.org/public/uhmt/Processed_Data/Site11_Baisley_Park_Fifteen.csv",
+   "variables": [
+    "AirTF",
+    "RH",
+    "Rainfall_Tot"
+   ],
+   "rows": 177757,
+   "rowsOutsidePlausibleDates": 0,
+   "firstObservation": "2017-04-03T11:15:00",
+   "lastObservation": "2024-08-29T17:00:00",
+   "completeness": 0.684,
+   "nullReadings": {
+    "AirTF": 218,
+    "RH": 216
+   },
+   "rowsByYear": {
+    "2017": 13290,
+    "2018": 34362,
+    "2019": 33092,
+    "2021": 9355,
+    "2022": 29413,
+    "2023": 35040,
+    "2024": 23205
+   }
+  },
+  {
+   "id": "east-river",
+   "site": 12,
+   "code": "ERV",
+   "name": "East River (NYCHA)",
+   "type": "Housing",
+   "address": "418 East 105th Street, New York, NY 10029",
+   "lat": 40.78849,
+   "long": -73.94018,
+   "file": "https://datadb.noaacrest.org/public/uhmt/Processed_Data/Site12_East_River_Fifteen.csv",
+   "variables": [
+    "AirTF",
+    "RH",
+    "Rainfall_Tot"
+   ],
+   "rows": 178662,
+   "rowsOutsidePlausibleDates": 0,
+   "firstObservation": "2017-04-14T09:30:00",
+   "lastObservation": "2024-07-25T09:30:00",
+   "completeness": 0.7,
+   "nullReadings": {},
+   "rowsByYear": {
+    "2017": 12779,
+    "2018": 34362,
+    "2019": 33093,
+    "2021": 9355,
+    "2022": 34218,
+    "2023": 35040,
+    "2024": 19815
+   }
+  },
+  {
+   "id": "astoria",
+   "site": 13,
+   "code": "AST",
+   "name": "Astoria Houses (NYCHA)",
+   "type": "Housing",
+   "address": "4-25 Astoria Blvd, Astoria, NY 11102",
+   "lat": 40.77306,
+   "long": -73.93289,
+   "file": "https://datadb.noaacrest.org/public/uhmt/Processed_Data/Site13_Astoria_Fifteen.csv",
+   "variables": [
+    "AirTF",
+    "RH",
+    "Rainfall_Tot"
+   ],
+   "rows": 160430,
+   "rowsOutsidePlausibleDates": 0,
+   "firstObservation": "2018-01-22T15:45:00",
+   "lastObservation": "2024-08-29T14:30:00",
+   "completeness": 0.693,
+   "nullReadings": {},
+   "rowsByYear": {
+    "2018": 30793,
+    "2019": 28297,
+    "2020": 536,
+    "2021": 12130,
+    "2022": 30733,
+    "2023": 34901,
+    "2024": 23040
+   }
+  },
+  {
+   "id": "haber-coney-island",
+   "site": 14,
+   "code": "HBR",
+   "name": "Haber Houses (NYCHA)",
+   "type": "Housing",
+   "address": "2410 Surf Ave, Brooklyn, NY 11224",
+   "lat": 40.57338,
+   "long": -73.99098,
+   "file": "https://datadb.noaacrest.org/public/uhmt/Processed_Data/Site14_Haber_Coney_Island_Fifteen.csv",
+   "variables": [
+    "AirTF",
+    "RH",
+    "Rainfall_Tot"
+   ],
+   "rows": 59313,
+   "rowsOutsidePlausibleDates": 0,
+   "firstObservation": "2018-01-22T15:45:00",
+   "lastObservation": "2019-12-07T17:00:00",
+   "completeness": 0.902,
+   "nullReadings": {},
+   "rowsByYear": {
+    "2018": 31302,
+    "2019": 28011
+   }
+  },
+  {
+   "id": "walt-whitman-ms",
+   "site": 15,
+   "code": "WWM",
+   "name": "Walt Whitman Middle School",
+   "type": "School",
+   "address": "72 Veronica Place, Brooklyn, NY 11226",
+   "lat": 40.64836,
+   "long": -73.95343,
+   "file": "https://datadb.noaacrest.org/public/uhmt/Processed_Data/Site15_Walt_Whitman_MS_Fifteen.csv",
+   "variables": [
+    "AirTF",
+    "RH",
+    "Rainfall_Tot"
+   ],
+   "rows": 109237,
+   "rowsOutsidePlausibleDates": 9,
+   "firstObservation": "2018-04-26T15:00:00",
+   "lastObservation": "2024-04-15T17:15:00",
+   "completeness": 0.521,
+   "nullReadings": {},
+   "rowsByYear": {
+    "2018": 22623,
+    "2019": 28729,
+    "2020": 2920,
+    "2021": 9227,
+    "2022": 17262,
+    "2023": 18347,
+    "2024": 10120
+   }
+  },
+  {
+   "id": "jhs-high-school",
+   "site": 16,
+   "code": "JHS",
+   "name": "JHS 14 Shellbank Intermediate School",
+   "type": "School",
+   "address": "2424 Batchelder St, Brooklyn, NY 11235",
+   "lat": 40.59292,
+   "long": -73.93793,
+   "file": "https://datadb.noaacrest.org/public/uhmt/Processed_Data/Site16_JHS_High_School_Fifteen.csv",
+   "variables": [
+    "AirTF",
+    "RH",
+    "Rainfall_Tot"
+   ],
+   "rows": 107156,
+   "rowsOutsidePlausibleDates": 0,
+   "firstObservation": "2018-07-31T09:15:00",
+   "lastObservation": "2024-06-04T17:00:00",
+   "completeness": 0.523,
+   "nullReadings": {},
+   "rowsByYear": {
+    "2018": 7429,
+    "2019": 22204,
+    "2021": 2241,
+    "2022": 26715,
+    "2023": 33618,
+    "2024": 14949
+   }
+  },
+  {
+   "id": "mdc-school",
+   "site": 18,
+   "code": "MDC",
+   "name": "Mary D. Carter School (PS151Q)",
+   "type": "School",
+   "address": "50-05 31st Ave, Woodside, NY 11377",
+   "lat": 40.75761,
+   "long": -73.90819,
+   "file": "https://datadb.noaacrest.org/public/uhmt/Processed_Data/Site18_MDC_School_Fifteen.csv",
+   "variables": [
+    "AirTF",
+    "RH",
+    "Rainfall_Tot"
+   ],
+   "rows": 69275,
+   "rowsOutsidePlausibleDates": 2684,
+   "firstObservation": "2018-10-23T15:45:00",
+   "lastObservation": "2024-02-24T13:00:00",
+   "completeness": 0.356,
+   "nullReadings": {},
+   "rowsByYear": {
+    "2018": 6287,
+    "2019": 28844,
+    "2020": 5415,
+    "2022": 10268,
+    "2023": 13977,
+    "2024": 1800
+   }
+  },
+  {
+   "id": "queens-botanical-garden",
+   "site": 1,
+   "code": "QBG",
+   "name": "Queens Botanical Garden",
+   "type": "Garden",
+   "address": "43-50 Main St, Flushing, NY 11355",
+   "lat": 40.75062,
+   "long": -73.82873,
+   "file": "https://datadb.noaacrest.org/public/uhmt/Processed_Data/Site1_Queens_Botanical_Garden_Fifteen.csv",
+   "variables": [
+    "AirTF",
+    "RH",
+    "Rainfall_Tot"
+   ],
+   "rows": 87476,
+   "rowsOutsidePlausibleDates": 0,
+   "firstObservation": "2017-09-18T20:15:00",
+   "lastObservation": "2021-04-13T17:15:00",
+   "completeness": 0.699,
+   "nullReadings": {},
+   "rowsByYear": {
+    "2017": 9999,
+    "2018": 35028,
+    "2019": 33093,
+    "2021": 9356
+   }
+  },
+  {
+   "id": "new-york-harbor-school",
+   "site": 22,
+   "code": null,
+   "name": "New York Harbor School",
+   "type": null,
+   "address": null,
+   "lat": null,
+   "long": null,
+   "file": "https://datadb.noaacrest.org/public/uhmt/Processed_Data/Site22_New_York_Harbor_School_Fifteen.csv",
+   "variables": [
+    "AirTF",
+    "RH",
+    "Rainfall_Tot"
+   ],
+   "rows": 61457,
+   "rowsOutsidePlausibleDates": 0,
+   "firstObservation": "2022-11-28T04:30:00",
+   "lastObservation": "2024-08-29T08:30:00",
+   "completeness": 0.999,
+   "nullReadings": {},
+   "rowsByYear": {
+    "2022": 3246,
+    "2023": 35040,
+    "2024": 23171
+   },
+   "note": "Not in the network readme's station table; the file name has a site number the table gives to another station"
+  },
+  {
+   "id": "queensborough-community-college",
+   "site": 2,
+   "code": "QCC",
+   "name": "Queensborough Community College",
+   "type": "College",
+   "address": "222-05 56th Ave, Bayside, NY 11364",
+   "lat": 40.75685,
+   "long": -73.7562,
+   "file": "https://datadb.noaacrest.org/public/uhmt/Processed_Data/Site2_Queensborough_Community_College_Fifteen.csv",
+   "variables": [
+    "AirTF",
+    "RH",
+    "Rainfall_Tot"
+   ],
+   "rows": 166173,
+   "rowsOutsidePlausibleDates": 36,
+   "firstObservation": "2017-10-04T17:15:00",
+   "lastObservation": "2024-08-29T16:45:00",
+   "completeness": 0.686,
+   "nullReadings": {},
+   "rowsByYear": {
+    "2017": 8475,
+    "2018": 35038,
+    "2019": 33090,
+    "2020": 1431,
+    "2021": 7911,
+    "2022": 29415,
+    "2023": 32136,
+    "2024": 18641
+   }
+  },
+  {
+   "id": "ronald-edmonds-learning-center",
+   "site": 3,
+   "code": "REM",
+   "name": "Ronald Edmonds Learning Center MS113",
+   "type": "School",
+   "address": "300 Adelphi St, Brooklyn, NY 11205",
+   "lat": 40.68843,
+   "long": -73.97116,
+   "file": "https://datadb.noaacrest.org/public/uhmt/Processed_Data/Site3_Ronald_Edmonds_Learning_Center_Fifteen.csv",
+   "variables": [
+    "AirTF",
+    "RH",
+    "Rainfall_Tot"
+   ],
+   "rows": 146884,
+   "rowsOutsidePlausibleDates": 102,
+   "firstObservation": "2017-07-18T13:00:00",
+   "lastObservation": "2024-07-14T15:00:00",
+   "completeness": 0.599,
+   "nullReadings": {},
+   "rowsByYear": {
+    "2017": 15980,
+    "2018": 29775,
+    "2019": 33089,
+    "2021": 9309,
+    "2022": 30868,
+    "2023": 21745,
+    "2024": 6016
+   }
+  },
+  {
+   "id": "middletown-houses",
+   "site": 5,
+   "code": "MTP",
+   "name": "Middletown Plaza (NYCHA)",
+   "type": "Housing",
+   "address": "3033 Middletown Rd, Bronx, NY 10461",
+   "lat": 40.84375,
+   "long": -73.83107,
+   "file": "https://datadb.noaacrest.org/public/uhmt/Processed_Data/Site5_Middletown_Houses_Fifteen.csv",
+   "variables": [
+    "AirTF",
+    "RH",
+    "Rainfall_Tot"
+   ],
+   "rows": 140426,
+   "rowsOutsidePlausibleDates": 0,
+   "firstObservation": "2018-11-04T12:00:00",
+   "lastObservation": "2024-08-29T16:45:00",
+   "completeness": 0.688,
+   "nullReadings": {},
+   "rowsByYear": {
+    "2018": 5520,
+    "2019": 33089,
+    "2021": 9356,
+    "2022": 34217,
+    "2023": 35040,
+    "2024": 23204
+   }
+  },
+  {
+   "id": "dyckman-houses",
+   "site": 6,
+   "code": "DKN",
+   "name": "Dyckman Houses (NYCHA)",
+   "type": "Housing",
+   "address": "3754 10th Ave, New York, NY 10034",
+   "lat": 40.86086,
+   "long": -73.92219,
+   "file": "https://datadb.noaacrest.org/public/uhmt/Processed_Data/Site6_Dyckman_Houses_Fifteen.csv",
+   "variables": [
+    "AirTF",
+    "RH",
+    "Rainfall_Tot"
+   ],
+   "rows": 187860,
+   "rowsOutsidePlausibleDates": 0,
+   "firstObservation": "2017-04-03T10:45:00",
+   "lastObservation": "2024-08-29T16:00:00",
+   "completeness": 0.723,
+   "nullReadings": {},
+   "rowsByYear": {
+    "2017": 14945,
+    "2018": 34836,
+    "2019": 33093,
+    "2021": 11705,
+    "2022": 35040,
+    "2023": 35040,
+    "2024": 23201
+   }
+  },
+  {
+   "id": "williamsburg-houses",
+   "site": 7,
+   "code": "WBG",
+   "name": "Williamsburg Houses (NYCHA)",
+   "type": "Housing",
+   "address": "176 Maujer St, Brooklyn, NY 11206",
+   "lat": 40.71064,
+   "long": -73.94253,
+   "file": "https://datadb.noaacrest.org/public/uhmt/Processed_Data/Site7_Williamsburg_Houses_Fifteen.csv",
+   "variables": [
+    "AirTF",
+    "RH",
+    "Rainfall_Tot"
+   ],
+   "rows": 86419,
+   "rowsOutsidePlausibleDates": 0,
+   "firstObservation": "2017-04-03T11:00:00",
+   "lastObservation": "2021-04-13T17:00:00",
+   "completeness": 0.612,
+   "nullReadings": {
+    "AirTF": 5493,
+    "RH": 5493
+   },
+   "rowsByYear": {
+    "2017": 12175,
+    "2018": 33340,
+    "2019": 31581,
+    "2020": 499,
+    "2021": 8824
+   }
+  },
+  {
+   "id": "eagle-academy",
+   "site": 8,
+   "code": "PGD",
+   "name": "Eagle Academy for Young Men of Harlem",
+   "type": "School",
+   "address": "6 Edgecombe Ave, New York, NY 10030",
+   "lat": 40.81738,
+   "long": -73.947514,
+   "file": "https://datadb.noaacrest.org/public/uhmt/Processed_Data/Site8_Eagle_Academy_Fifteen.csv",
+   "variables": [
+    "AirTF",
+    "RH",
+    "Rainfall_Tot"
+   ],
+   "rows": 20050,
+   "rowsOutsidePlausibleDates": 0,
+   "firstObservation": "2023-11-08T14:00:00",
+   "lastObservation": "2024-06-04T10:15:00",
+   "completeness": 0.999,
+   "nullReadings": {},
+   "rowsByYear": {
+    "2023": 5128,
+    "2024": 14922
+   }
+  },
+  {
+   "id": "polo-ground",
+   "site": 8,
+   "code": "PGD",
+   "name": "Eagle Academy for Young Men of Harlem",
+   "type": "School",
+   "address": "6 Edgecombe Ave, New York, NY 10030",
+   "lat": 40.81738,
+   "long": -73.947514,
+   "file": "https://datadb.noaacrest.org/public/uhmt/Processed_Data/Site8_Polo_Ground_Fifteen.csv",
+   "variables": [
+    "AirTF",
+    "RH",
+    "Rainfall_Tot"
+   ],
+   "rows": 73013,
+   "rowsOutsidePlausibleDates": 0,
+   "firstObservation": "2017-04-03T12:30:00",
+   "lastObservation": "2019-12-11T16:30:00",
+   "completeness": 0.774,
+   "nullReadings": {},
+   "rowsByYear": {
+    "2017": 12261,
+    "2018": 34288,
+    "2019": 26464
+   }
+  },
+  {
+   "id": "far-rockaway",
+   "site": 9,
+   "code": "FRW",
+   "name": "Far Rockaway (NYCHA)",
+   "type": "Housing",
+   "address": "38-20 Beach Channel Dr, Far Rockaway, NY 11691",
+   "lat": 40.59684,
+   "long": -73.77221,
+   "file": "https://datadb.noaacrest.org/public/uhmt/Processed_Data/Site9_Far_Rockaway_Fifteen.csv",
+   "variables": [
+    "AirTF",
+    "RH",
+    "Rainfall_Tot"
+   ],
+   "rows": 83946,
+   "rowsOutsidePlausibleDates": 0,
+   "firstObservation": "2017-10-18T12:30:00",
+   "lastObservation": "2021-04-13T17:00:00",
+   "completeness": 0.686,
+   "nullReadings": {},
+   "rowsByYear": {
+    "2017": 7150,
+    "2018": 34360,
+    "2019": 33081,
+    "2021": 9355
+   }
+  }
+ ]
+}

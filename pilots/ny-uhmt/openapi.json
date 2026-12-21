@@ -1,0 +1,398 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "NY Urban Hydro-Meteorological Testbed API",
+  "version": "0.1.0",
+  "description": "Design-first API for the NY-uHMT weather station network run by NOAA CESSRST at The City College of New York: 18 station files across the five boroughs, air temperature, humidity and rainfall every 15 minutes. x-status says how each operation is served today. Station metadata and quality are published by API Evangelist. Readings stay with the network: its data policy asks users to register, limits use to non-commercial purposes and requires citation, so a served observations API waits for the network's agreement. Cite: NY Urban Hydro-Meteorological Testbed (NY-uHMT) weather station network, NOAA CESSRST, The City College of New York. https://datadb.noaacrest.org/public/uhmt/ (accessed <date>).",
+  "license": {
+   "name": "CC BY-NC-SA 4.0 (this contract and the station metadata). Readings: the network's data policy",
+   "url": "https://crest.cuny.edu/uhmt/data.html"
+  }
+ },
+ "servers": [
+  {
+   "url": "https://api.cuny.apievangelist.com/ny-uhmt",
+   "description": "Planned"
+  }
+ ],
+ "security": [
+  {
+   "apiKey": []
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "apiKey": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "x-api-key"
+   }
+  }
+ },
+ "paths": {
+  "/stations": {
+   "get": {
+    "operationId": "listStations",
+    "summary": "Every station, with location, coverage and completeness",
+    "tags": [
+     "Stations"
+    ],
+    "x-status": "bound",
+    "x-source": {
+     "kind": "file",
+     "url": "https://cuny.apievangelist.com/pilots/ny-uhmt/stations.json",
+     "note": "Station table from the network's readme, plus quality measured by API Evangelist"
+    },
+    "parameters": [
+     {
+      "name": "reporting",
+      "in": "query",
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Only stations with a reading in the last 30 days"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "../../commons/envelope.json"
+          },
+          {
+           "properties": {
+            "data": {
+             "type": "array",
+             "items": {
+              "$ref": "schemas/station.json"
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/stations/{stationId}": {
+   "get": {
+    "operationId": "getStation",
+    "summary": "One station",
+    "tags": [
+     "Stations"
+    ],
+    "parameters": [
+     {
+      "name": "stationId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "enum": [
+        "bayview",
+        "baisley-park",
+        "east-river",
+        "astoria",
+        "haber-coney-island",
+        "walt-whitman-ms",
+        "jhs-high-school",
+        "mdc-school",
+        "queens-botanical-garden",
+        "new-york-harbor-school",
+        "queensborough-community-college",
+        "ronald-edmonds-learning-center",
+        "middletown-houses",
+        "dyckman-houses",
+        "williamsburg-houses",
+        "eagle-academy",
+        "polo-ground",
+        "far-rockaway"
+       ]
+      }
+     }
+    ],
+    "x-status": "bound",
+    "x-source": {
+     "kind": "file",
+     "url": "https://cuny.apievangelist.com/pilots/ny-uhmt/stations.json"
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "../../commons/envelope.json"
+          },
+          {
+           "properties": {
+            "data": {
+             "$ref": "schemas/station.json"
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "../../commons/problem.json"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/stations/{stationId}/observations": {
+   "get": {
+    "operationId": "listObservations",
+    "summary": "15-minute readings for a time range",
+    "tags": [
+     "Observations"
+    ],
+    "parameters": [
+     {
+      "name": "stationId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "enum": [
+        "bayview",
+        "baisley-park",
+        "east-river",
+        "astoria",
+        "haber-coney-island",
+        "walt-whitman-ms",
+        "jhs-high-school",
+        "mdc-school",
+        "queens-botanical-garden",
+        "new-york-harbor-school",
+        "queensborough-community-college",
+        "ronald-edmonds-learning-center",
+        "middletown-houses",
+        "dyckman-houses",
+        "williamsburg-houses",
+        "eagle-academy",
+        "polo-ground",
+        "far-rockaway"
+       ]
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "format": "date-time"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "format": "date-time"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "default": 96
+      }
+     }
+    ],
+    "x-status": "permission",
+    "x-source": {
+     "kind": "file",
+     "url": "https://datadb.noaacrest.org/public/uhmt/Processed_Data/<Site>_Fifteen.csv",
+     "note": "The network serves each station's full history as one CSV (up to 8.5 MB). Filtering by time needs a served API, which needs the network's agreement under its data policy."
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "../../commons/envelope.json"
+          },
+          {
+           "properties": {
+            "data": {
+             "type": "array",
+             "items": {
+              "$ref": "schemas/observation.json"
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "../../commons/problem.json"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/stations/{stationId}/daily": {
+   "get": {
+    "operationId": "listDailySummaries",
+    "summary": "Daily min, max and mean temperature, humidity and rainfall",
+    "tags": [
+     "Observations"
+    ],
+    "parameters": [
+     {
+      "name": "stationId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "enum": [
+        "bayview",
+        "baisley-park",
+        "east-river",
+        "astoria",
+        "haber-coney-island",
+        "walt-whitman-ms",
+        "jhs-high-school",
+        "mdc-school",
+        "queens-botanical-garden",
+        "new-york-harbor-school",
+        "queensborough-community-college",
+        "ronald-edmonds-learning-center",
+        "middletown-houses",
+        "dyckman-houses",
+        "williamsburg-houses",
+        "eagle-academy",
+        "polo-ground",
+        "far-rockaway"
+       ]
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     }
+    ],
+    "x-status": "design",
+    "x-source": {
+     "kind": "derived",
+     "note": "Computed from observations; the most-requested shape for heat and flood work"
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "../../commons/envelope.json"
+          },
+          {
+           "properties": {
+            "data": {
+             "type": "array",
+             "items": {
+              "$ref": "schemas/daily-summary.json"
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "../../commons/problem.json"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/status": {
+   "get": {
+    "operationId": "getNetworkStatus",
+    "summary": "Which stations are reporting, and the citation to use",
+    "tags": [
+     "Network"
+    ],
+    "x-status": "bound",
+    "x-source": {
+     "kind": "file",
+     "url": "https://cuny.apievangelist.com/pilots/ny-uhmt/stations.json"
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "../../commons/envelope.json"
+          },
+          {
+           "properties": {
+            "data": {
+             "$ref": "schemas/network-status.json"
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
