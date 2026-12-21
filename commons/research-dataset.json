@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://cuny.apievangelist.com/commons/research-dataset.json",
   "title": "Research dataset",
-  "description": "A research dataset credited to CUNY, as registered with DataCite.",
+  "description": "A research dataset credited to CUNY: one of its creators lists a CUNY affiliation in DataCite. college is the first CUNY unit named; colleges lists every one.",
   "type": "object",
   "properties": {
     "doi": {
@@ -11,21 +11,70 @@
     "title": {
       "type": "string"
     },
-    "creators": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
+    "year": {
+      "type": "string"
     },
     "publisher": {
       "type": "string"
     },
-    "year": {
-      "type": "integer"
+    "repository": {
+      "type": "string",
+      "description": "The DataCite client (repository) that registered the DOI"
+    },
+    "college": {
+      "type": "string"
+    },
+    "colleges": {
+      "type": "string",
+      "description": "Semicolon-separated college slugs"
+    },
+    "cunyCreators": {
+      "type": "string"
+    },
+    "creatorCount": {
+      "type": "string"
+    },
+    "cunyAffiliations": {
+      "type": "string"
+    },
+    "subjects": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string"
     },
     "url": {
       "type": "string",
       "format": "uri"
+    },
+    "doiUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "registered": {
+      "type": "string"
+    }
+  },
+  "x-source": {
+    "kind": "datacite",
+    "url": "https://api.datacite.org/dois",
+    "snapshot": "https://cuny.apievangelist.com/data/research-datasets.csv",
+    "map": {
+      "doi": "doi",
+      "title": "title",
+      "year": "year",
+      "publisher": "publisher",
+      "repository": "repository",
+      "college": "college",
+      "colleges": "colleges",
+      "cunyCreators": "cunycreators",
+      "creatorCount": "creatorcount",
+      "cunyAffiliations": "cunyaffiliations",
+      "subjects": "subjects",
+      "license": "license",
+      "url": "url",
+      "doiUrl": "doiurl",
+      "registered": "registered"
     }
   }
 }

@@ -13,7 +13,16 @@ Use when someone wants data produced by CUNY researchers, not administrative sta
 
 ## How
 
-DataCite registers them, with the creator's affiliation:
+The NYC API serves them by college, from a snapshot of DataCite (key in the `x-api-key` header, 1 call a second):
+
+```
+curl -s -H "x-api-key: $KEY" "https://api.nyc.apievangelist.com/cuny/colleges/hunter/research-datasets?limit=25"
+curl -s -H "x-api-key: $KEY" "https://api.nyc.apievangelist.com/cuny/research-datasets?year=2025&publisher=Zenodo"
+```
+
+The snapshot is also a plain file: https://cuny.apievangelist.com/data/research-datasets.csv. `college` is the first CUNY unit a creator names; `colleges` lists every one, and `cuny` means only "City University of New York" was given.
+
+For the current count, ask DataCite directly, which registers each dataset with its creators' affiliations:
 
 ```
 curl -sg "https://api.datacite.org/dois?query=creators.affiliation.name:%22City%20University%20of%20New%20York%22&resource-type-id=dataset&page[size]=25"

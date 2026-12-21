@@ -102,8 +102,17 @@ COMMONS = {
    "properties": {"college": {"type": "string"}, "subject": {"type": "string"}, "number": {"type": "string"}, "title": {"type": "string"}, "credits": {"type": "number"}, "term": {"type": "string"}}},
  "admissions-application": {"title": "Admissions application", "description": "Design only: a net-new write. Applications go through the CUNY Application today.", "type": "object",
    "properties": {"college": {"type": "string"}, "programIrpCode": {"type": "string"}, "term": {"type": "string"}, "status": {"enum": ["draft", "submitted", "in-review", "decided"]}}},
- "research-dataset": {"title": "Research dataset", "description": "A research dataset credited to CUNY, as registered with DataCite.", "type": "object",
-   "properties": {"doi": {"type": "string"}, "title": {"type": "string"}, "creators": {"type": "array", "items": {"type": "string"}}, "publisher": {"type": "string"}, "year": {"type": "integer"}, "url": {"type": "string", "format": "uri"}}},
+ "research-dataset": {"title": "Research dataset", "description": "A research dataset credited to CUNY: one of its creators lists a CUNY affiliation in DataCite. college is the first CUNY unit named; colleges lists every one.", "type": "object",
+   "properties": {"doi": {"type": "string"}, "title": {"type": "string"}, "year": {"type": "string"}, "publisher": {"type": "string"},
+                  "repository": {"type": "string", "description": "The DataCite client (repository) that registered the DOI"},
+                  "college": {"type": "string"}, "colleges": {"type": "string", "description": "Semicolon-separated college slugs"},
+                  "cunyCreators": {"type": "string"}, "creatorCount": {"type": "string"}, "cunyAffiliations": {"type": "string"},
+                  "subjects": {"type": "string"}, "license": {"type": "string"}, "url": {"type": "string", "format": "uri"},
+                  "doiUrl": {"type": "string", "format": "uri"}, "registered": {"type": "string"}},
+   "x-source": {"kind": "datacite", "url": "https://api.datacite.org/dois", "snapshot": "https://cuny.apievangelist.com/data/research-datasets.csv",
+                "map": {"doi": "doi", "title": "title", "year": "year", "publisher": "publisher", "repository": "repository", "college": "college",
+                        "colleges": "colleges", "cunyCreators": "cunycreators", "creatorCount": "creatorcount", "cunyAffiliations": "cunyaffiliations",
+                        "subjects": "subjects", "license": "license", "url": "url", "doiUrl": "doiurl", "registered": "registered"}}},
  "api-surface": {"title": "API surface", "description": "An API CUNY already publishes, from the CUNY API inventory.", "type": "object",
    "properties": {"name": {"type": "string"}, "unit": {"type": "string"}, "kind": {"type": "string"}, "access": {"type": "string"}, "url": {"type": "string", "format": "uri"}, "verified": {"type": "string", "format": "date"}}},
  "envelope": {"title": "Response envelope", "type": "object", "properties": {"data": {}, "meta": {"type": "object"}, "links": {"type": "object", "properties": {"next": {"type": ["string", "null"]}, "source": {"type": "string"}}}}},
@@ -116,6 +125,11 @@ for k, s in COMMONS.items():
 
 
 # ---------------------------------------------------------------- per-college OpenAPI
+RD = json.load(open("data/research-datasets.json")) if os.path.exists("data/research-datasets.json") else {}
+RD_ID = "fruit.cuny.cuny-research-datasets-datacite"
+RD_CSV = "https://cuny.apievangelist.com/data/research-datasets.csv"
+
+
 def ops_for(c):
     pr = P.get(c["slug"], {})
     od = pr.get("opendata", {})
@@ -164,6 +178,14 @@ def ops_for(c):
     else:
         add("listNews", "get", f"/colleges/{S}/news", "Latest news posts from the college website", "news-post", "gap",
             {"kind": "none", "note": "No open WordPress REST API answered on the college host when checked"})
+    n = RD.get("anyCollege", {}).get(S, 0)
+    if n:
+        add("listResearchDatasets", "get", f"/colleges/{S}/research-datasets", "Research datasets credited to the college's researchers (DataCite)", "research-dataset", "bound",
+            {"kind": "fruit", "dataset": RD_ID, "url": RD_CSV, "where": f"';' || colleges || ';' LIKE '%;{S};%'", "rows": n,
+             "note": "DataCite DOIs whose creators list this college as an affiliation, snapshotted by scripts/datacite.py"})
+    else:
+        add("listResearchDatasets", "get", f"/colleges/{S}/research-datasets", "Research datasets credited to the college's researchers (DataCite)", "research-dataset", "gap",
+            {"kind": "none", "note": "No DataCite dataset names this college in a creator affiliation"})
     add("listCourses", "get", f"/colleges/{S}/courses", "Course catalog by term", "course", "design",
         {"kind": "none", "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"})
     add("createApplication", "post", f"/colleges/{S}/applications", "Start an admissions application", "admissions-application", "design",
@@ -389,7 +411,16 @@ curl -s "https://academicworks.cuny.edu/do/oai/?verb=ListRecords&metadataPrefix=
 
 Records are Dublin Core XML; follow `resumptionToken` to page. Cite each work by its `dc:identifier` URL."""),
  ("cuny-research-data", "Find research datasets credited to CUNY", "Use when someone wants data produced by CUNY researchers, not administrative statistics.",
-  f"""DataCite registers them, with the creator's affiliation:
+  f"""The NYC API serves them by college, from a snapshot of DataCite (key in the `x-api-key` header, 1 call a second):
+
+```
+curl -s -H "x-api-key: $KEY" "https://api.nyc.apievangelist.com/cuny/colleges/hunter/research-datasets?limit=25"
+curl -s -H "x-api-key: $KEY" "https://api.nyc.apievangelist.com/cuny/research-datasets?year=2025&publisher=Zenodo"
+```
+
+The snapshot is also a plain file: {SITE}/data/research-datasets.csv. `college` is the first CUNY unit a creator names; `colleges` lists every one, and `cuny` means only "City University of New York" was given.
+
+For the current count, ask DataCite directly, which registers each dataset with its creators' affiliations:
 
 ```
 curl -sg "https://api.datacite.org/dois?query=creators.affiliation.name:%22City%20University%20of%20New%20York%22&resource-type-id=dataset&page[size]=25"
