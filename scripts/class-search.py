@@ -148,6 +148,12 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="subjects per college (testing)")
     ap.add_argument("--delay", type=int, default=DELAY)
     a = ap.parse_args()
+    import fcntl
+    lock = open(ROOT / "data" / ".class-search.lock", "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        sys.exit("another class-search harvest is running; leaving it be")
     globals()["DELAY"] = a.delay
     _, topts = terms()
     term, tname = next((o for o in topts if o[0] == a.term), None) if a.term else pick_term(topts)
