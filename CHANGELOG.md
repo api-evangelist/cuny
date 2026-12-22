@@ -18,6 +18,7 @@ All notable work on CUNY Exploration, newest first. Dates are absolute. Every en
 - [One College, Five Names](/blog/one-college-five-names/)
 
 ### Changed
+- **Course schedules are public after all.** CUNY Global Class Search lists every college's class sections with no login, so `listCourses` moves from design-only to a weekly harvest (`scripts/class-search.py`, Thursdays, one request every 30 seconds, about 30 hours a term). The `course` schema is now a class section: class number, section, days and times, room, instruction mode, dates and status, without instructor names. The first Spring 2027 harvest started 2026-12-22; the routes go live once it finishes. Applications stay design-only.
 - **News feeds for three more colleges.** The four colleges whose WordPress REST API publishes no news were checked for feeds (one request every 30 seconds, `scripts/news-feeds.py`, results in `data/news-feeds.json`):
   - **Hunter: live**, from its `news-feed` taxonomy's RSS (`/news/feed/?news-feed=all-news`).
   - **BMCC: live**, from the RSS of its `news` post type, which is hidden from the REST API (`/?post_type=news&feed=rss2`).

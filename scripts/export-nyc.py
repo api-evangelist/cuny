@@ -29,7 +29,7 @@ COLLEGE_FIELDS = {"name": "campus", "type": {"$column": "college_or_institution_
                   "address": "address", "city": "city", "zip": "zip", "lat": "lat", "long": "long"}
 SCHEMA_OF = {"listEnrollment": "enrollment-record", "listRetention": "retention-record", "listPrograms": "program",
              "listEmployees": "employee-headcount", "listResearchDatasets": "research-dataset", "listScholarship": "scholarship-record", "listStateAid": "state-aid-award", "getCollege": "college",
-             "listEnrollmentByLevel": "student-data-book-count", "listDegreesGranted": "student-data-book-count"}
+             "listEnrollmentByLevel": "student-data-book-count", "listDegreesGranted": "student-data-book-count", "listCourses": "course"}
 FILTERS = {  # query parameters each list operation accepts (exact match on a source column)
     "listEnrollment": {"fallTerm": "fall_term", "enrollmentType": "enrollment_type_description"},
     "listRetention": {"fallTerm": "fall_term", "measure": "record_type_description"},
@@ -39,6 +39,7 @@ FILTERS = {  # query parameters each list operation accepts (exact match on a so
     "listScholarship": {"year": "year", "type": "type", "collection": "collection"},
     "listEnrollmentByLevel": {"level": "level", "sector": "sector"},
     "listDegreesGranted": {"level": "level", "sector": "sector"},
+    "listCourses": {"subject": "subject", "catalogNumber": "catalognumber", "component": "component", "instructionMode": "instructionmode", "status": "status", "term": "term"},
     "listResearchDatasets": {"year": "year", "publisher": "publisher", "repository": "repository", "doi": "doi"},
 }
 RD_ID = "fruit.cuny.cuny-research-datasets-datacite"
@@ -51,6 +52,7 @@ SDB_ID, RC_ID = "fruit.cuny.cuny-oareda-student-data-book", "fruit.cuny.cuny-oar
 SDB_CSV, RC_CSV = "https://cuny.apievangelist.com/data/student-data-book.csv", "https://cuny.apievangelist.com/data/retention-cohorts.csv"
 DS_NAME[SDB_ID] = "CUNY OAREDA Student Data Book (enrollment and degrees)"
 DS_NAME[RC_ID] = "CUNY OAREDA retention and graduation cohorts"
+DS_NAME["fruit.cuny.cuny-global-class-search-sections"] = "CUNY Global Class Search sections"
 
 
 def inline(schema):

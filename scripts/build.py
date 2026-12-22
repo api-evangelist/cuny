@@ -113,8 +113,10 @@ COMMONS = {
  "news-post": {"title": "News post", "type": "object",
    "properties": {"id": {"type": "integer"}, "date": {"type": "string"}, "title": {"type": "string"}, "link": {"type": "string", "format": "uri"}, "excerpt": {"type": "string"}},
    "x-source": {"kind": "wordpress", "path": "/wp-json/wp/v2/posts"}},
- "course": {"title": "Course", "description": "Design only: the catalog lives in CUNYfirst (PeopleSoft) with no public API.", "type": "object",
-   "properties": {"college": {"type": "string"}, "subject": {"type": "string"}, "number": {"type": "string"}, "title": {"type": "string"}, "credits": {"type": "number"}, "term": {"type": "string"}}},
+ "course": {"title": "Course section", "description": "One class section of the current term, from CUNY Global Class Search (globalsearch.cuny.edu, public, no login), harvested weekly by scripts/class-search.py. A course is subject + catalogNumber; each section has its own classNumber. daysTimes, room and meetingDates hold one value per meeting pattern, separated by ' | '. status is Open, Closed or Wait List as of retrieved. Instructor names are left out on purpose.",
+   "type": "object", "properties": {"term": {"type": "string"}, "termName": {"type": "string"}, "college": {"type": "string"}, "institution": {"type": "string"}, "subject": {"type": "string"}, "subjectName": {"type": "string"}, "catalogNumber": {"type": "string"}, "courseTitle": {"type": "string"}, "classNumber": {"type": "string"}, "section": {"type": "string"}, "component": {"type": "string"}, "session": {"type": "string"}, "daysTimes": {"type": "string"}, "room": {"type": "string"}, "instructionMode": {"type": "string"}, "meetingDates": {"type": "string"}, "startDate": {"type": "string"}, "endDate": {"type": "string"}, "status": {"type": "string"}, "courseTopic": {"type": "string"}, "retrieved": {"type": "string"}},
+   "x-source": {"kind": "html", "url": "https://globalsearch.cuny.edu/CFGlobalSearchTool/search.jsp", "snapshot": "https://cuny.apievangelist.com/data/course-sections.csv",
+                "map": {"term": "term", "termName": "termname", "college": "college", "institution": "institution", "subject": "subject", "subjectName": "subjectname", "catalogNumber": "catalognumber", "courseTitle": "coursetitle", "classNumber": "classnumber", "section": "section", "component": "component", "session": "session", "daysTimes": "daystimes", "room": "room", "instructionMode": "instructionmode", "meetingDates": "meetingdates", "startDate": "startdate", "endDate": "enddate", "status": "status", "courseTopic": "coursetopic", "retrieved": "retrieved"}}},
  "admissions-application": {"title": "Admissions application", "description": "Design only: a net-new write. Applications go through the CUNY Application today.", "type": "object",
    "properties": {"college": {"type": "string"}, "programIrpCode": {"type": "string"}, "term": {"type": "string"}, "status": {"enum": ["draft", "submitted", "in-review", "decided"]}}},
  "research-dataset": {"title": "Research dataset", "description": "A research dataset credited to CUNY: one of its creators lists a CUNY affiliation in DataCite. college is the first CUNY unit named; colleges lists every one.", "type": "object",
@@ -151,6 +153,9 @@ SDB_ID = "fruit.cuny.cuny-oareda-student-data-book"
 SDB_CSV = "https://cuny.apievangelist.com/data/student-data-book.csv"
 RC_ID = "fruit.cuny.cuny-oareda-retention-cohorts"
 RC_CSV = "https://cuny.apievangelist.com/data/retention-cohorts.csv"
+CS = json.load(open("data/course-sections.json")) if os.path.exists("data/course-sections.json") else {}
+CS_ID = "fruit.cuny.cuny-global-class-search-sections"
+CS_CSV = "https://cuny.apievangelist.com/data/course-sections.csv"
 
 
 # Operations that can't apply to a college: not a missing source, so not a gap. Checked against
@@ -272,8 +277,17 @@ def ops_for(c):
             add(op, "get", f"/colleges/{S}/{path}", summ, "student-data-book-count", "not-applicable", {"kind": "none", "note": NA[(S, "enrollment")]})
         else:
             add(op, "get", f"/colleges/{S}/{path}", summ, "student-data-book-count", "gap", {"kind": "none", "note": "Not in OAREDA's Student Data Book"})
-    add("listCourses", "get", f"/colleges/{S}/courses", "Course catalog by term", "course", "design",
-        {"kind": "none", "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"})
+    n = CS.get("byCollege", {}).get(S, 0)
+    if n:
+        add("listCourses", "get", f"/colleges/{S}/courses", f"Class sections, {CS['termName']} (Global Class Search)", "course", "bound",
+            {"kind": "fruit", "dataset": CS_ID, "url": CS_CSV, "where": f"college = '{S}'", "rows": n,
+             "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"})
+    elif CS:
+        add("listCourses", "get", f"/colleges/{S}/courses", "Class sections (Global Class Search)", "course", "gap",
+            {"kind": "none", "note": f"Global Class Search lists no {CS['termName']} sections for this school"})
+    else:
+        add("listCourses", "get", f"/colleges/{S}/courses", "Course catalog by term", "course", "design",
+            {"kind": "none", "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"})
     add("createApplication", "post", f"/colleges/{S}/applications", "Start an admissions application", "admissions-application", "design",
         {"kind": "none", "note": "Write design. Applications go through the CUNY Application today"})
     return ops

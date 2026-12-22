@@ -547,7 +547,7 @@ paths:
       x-status: design
       x-source:
         kind: none
-        note: Locked in CUNYfirst (Oracle PeopleSoft); no public API
+        note: Public in CUNY Global Class Search (HTML only); first harvest in progress
       parameters:
       - name: limit
         in: query

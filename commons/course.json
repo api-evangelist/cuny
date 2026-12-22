@@ -1,27 +1,100 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://cuny.apievangelist.com/commons/course.json",
-  "title": "Course",
-  "description": "Design only: the catalog lives in CUNYfirst (PeopleSoft) with no public API.",
+  "title": "Course section",
+  "description": "One class section of the current term, from CUNY Global Class Search (globalsearch.cuny.edu, public, no login), harvested weekly by scripts/class-search.py. A course is subject + catalogNumber; each section has its own classNumber. daysTimes, room and meetingDates hold one value per meeting pattern, separated by ' | '. status is Open, Closed or Wait List as of retrieved. Instructor names are left out on purpose.",
   "type": "object",
   "properties": {
+    "term": {
+      "type": "string"
+    },
+    "termName": {
+      "type": "string"
+    },
     "college": {
+      "type": "string"
+    },
+    "institution": {
       "type": "string"
     },
     "subject": {
       "type": "string"
     },
-    "number": {
+    "subjectName": {
       "type": "string"
     },
-    "title": {
+    "catalogNumber": {
       "type": "string"
     },
-    "credits": {
-      "type": "number"
-    },
-    "term": {
+    "courseTitle": {
       "type": "string"
+    },
+    "classNumber": {
+      "type": "string"
+    },
+    "section": {
+      "type": "string"
+    },
+    "component": {
+      "type": "string"
+    },
+    "session": {
+      "type": "string"
+    },
+    "daysTimes": {
+      "type": "string"
+    },
+    "room": {
+      "type": "string"
+    },
+    "instructionMode": {
+      "type": "string"
+    },
+    "meetingDates": {
+      "type": "string"
+    },
+    "startDate": {
+      "type": "string"
+    },
+    "endDate": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "courseTopic": {
+      "type": "string"
+    },
+    "retrieved": {
+      "type": "string"
+    }
+  },
+  "x-source": {
+    "kind": "html",
+    "url": "https://globalsearch.cuny.edu/CFGlobalSearchTool/search.jsp",
+    "snapshot": "https://cuny.apievangelist.com/data/course-sections.csv",
+    "map": {
+      "term": "term",
+      "termName": "termname",
+      "college": "college",
+      "institution": "institution",
+      "subject": "subject",
+      "subjectName": "subjectname",
+      "catalogNumber": "catalognumber",
+      "courseTitle": "coursetitle",
+      "classNumber": "classnumber",
+      "section": "section",
+      "component": "component",
+      "session": "session",
+      "daysTimes": "daystimes",
+      "room": "room",
+      "instructionMode": "instructionmode",
+      "meetingDates": "meetingdates",
+      "startDate": "startdate",
+      "endDate": "enddate",
+      "status": "status",
+      "courseTopic": "coursetopic",
+      "retrieved": "retrieved"
     }
   }
 }

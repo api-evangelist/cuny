@@ -1,0 +1,3 @@
+scripts/__pycache__/
+data/course-sections.partial.csv
+data/course-sections.done.json
