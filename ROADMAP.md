@@ -1,6 +1,6 @@
 # Roadmap
 
-Where CUNY Exploration is headed. Status: 🟢 done · 🟡 in progress · ⚪ planned · ⏸ paused. What already shipped is in the [changelog](/changelog/).
+Where CUNY Exploration is headed. Status: 🟢 done · 🟡 in progress · ⚪ planned · ⏸ paused · 📋 backlog (not being worked). What already shipped is in the [changelog](/changelog/).
 
 ## Now
 
@@ -22,8 +22,8 @@ Two stories a weekday from the [story queue](https://github.com/api-evangelist/c
 - ⏸ **More of OAREDA's public dashboards**: the Registered Programs Inventory and the Wage Dashboard export only title panels as CSV; their data sheets aren't publicly named. Revisit if OAREDA documents them. Fast Facts and the HEOA Report export no data rows.
 - ⚪ **Research center APIs**: the centers that already publish data for people, ranked on the [research data](/research/) page by how little work each needs.
 - ⚪ **A CUNY address for the API**: `api.cuny.apievangelist.com` alongside the NYC path.
-- ⏸ **The MCP server on npm and the MCP registry**, as `@apicommons/cuny-mcp` / `com.apievangelist/cuny-mcp`. Built and tested; publishing is paused.
-- ⚪ **NY-uHMT**: the pilot's API binds to the network's data only with the network's agreement.
+- 📋 **The MCP server on npm and the MCP registry**, as `@apicommons/cuny-mcp` / `com.apievangelist/cuny-mcp`. Built and tested; publishing is paused.
+- 📋 **NY-uHMT**: the pilot's API binds to the network's data only with the network's agreement. Outreach is on the backlog.
 
 ## Not planned
 
