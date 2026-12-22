@@ -63,6 +63,22 @@ Names</a></li>
 </ul>
 <h3 id="changed">Changed</h3>
 <ul>
+<li><strong>News feeds for three more colleges.</strong> The four
+colleges whose WordPress REST API publishes no news were checked for
+feeds (one request every 30 seconds, <code>scripts/news-feeds.py</code>,
+results in <code>data/news-feeds.json</code>):
+<ul>
+<li><strong>Hunter: live</strong>, from its <code>news-feed</code>
+taxonomy's RSS (<code>/news/feed/?news-feed=all-news</code>).</li>
+<li><strong>BMCC: live</strong>, from the RSS of its <code>news</code>
+post type, which is hidden from the REST API
+(<code>/?post_type=news&amp;feed=rss2</code>).</li>
+<li><strong>Queens: partial.</strong> Press releases are WordPress pages
+on its communications subsite, and the pages endpoint mixes in other
+pages.</li>
+<li><strong>Baruch: still a gap.</strong> Its news center's posts, feed
+and REST API are all empty.</li>
+</ul></li>
 <li><strong>College news, resolved for the last five.</strong> A
 read-only check of each site's WordPress post types (one request every
 30 seconds) found that the Central Office keeps its news in a custom

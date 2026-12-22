@@ -594,10 +594,11 @@
     "tags": [
      "Hunter College"
     ],
-    "x-status": "gap",
+    "x-status": "bound",
     "x-source": {
-     "kind": "none",
-     "note": "The college's WordPress REST API publishes no news: posts are empty and no news post type exists (checked 2026-12-22). Public types it does publish: Knowledge Base (90), Charts (18), Venues (177), Organizers (121), Events (19). News is likely on another system"
+     "kind": "rss",
+     "url": "https://www.hunter.cuny.edu/news/feed/?news-feed=all-news",
+     "note": "Hunter's news is WordPress posts filtered by its news-feed taxonomy (all-news, hunter-headlines, faculty, ...); the taxonomy's RSS feed answers though the REST posts collection is empty (newest 2026-12-18; checked 2026-12-22)"
     },
     "parameters": [
      {

@@ -597,7 +597,7 @@
     "x-status": "gap",
     "x-source": {
      "kind": "none",
-     "note": "The college's WordPress REST API publishes no news: posts are empty and no news post type exists (checked 2026-12-22). News is likely on another system"
+     "note": "Baruch's news center (newscenter.baruch.cuny.edu) is a separate WordPress site whose posts, RSS feed and REST API are empty; its only public types are faculty profiles and social mobility. Its stories aren't published through any feed or API found (checked 2026-12-22)"
     },
     "parameters": [
      {

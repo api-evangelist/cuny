@@ -174,6 +174,9 @@ GAPNOTE = {**{(s_, "headcount"): SHARED_GC for s_ in ("journalism", "public-heal
            ("medicine", "headcount"): SHARED_GC.replace("IPEDS id 190576 with the Graduate Center", "IPEDS id 190567 with City College").replace("inside the Graduate Center's", "inside City College's")}
 
 
+NF_RAW = json.load(open("data/news-feeds.json")) if os.path.exists("data/news-feeds.json") else {}
+NF = NF_RAW.get("colleges", {})
+NF_DATE = (NF_RAW.get("checked") or "")[:10]
 WPT_RAW = json.load(open("data/wp-types.json")) if os.path.exists("data/wp-types.json") else {}
 WPT, WPT_DATE = WPT_RAW.get("colleges", {}), (WPT_RAW.get("checked") or "")[:10]
 
@@ -228,6 +231,14 @@ def ops_for(c):
         add("listNews", "get", f"/colleges/{S}/news", "Latest news posts from the college website", "news-post", "bound",
             {"kind": "wordpress", "url": wp["url"].rstrip("/") + f"/wp/v2/{t['restBase']}", "params": {"per_page": 10, "_fields": "id,date,title,link,excerpt"},
              "rows": t["total"], "note": f"News is the custom post type '{t['type']}' ({t['total']:,} items; checked {WPT_DATE}), not WordPress posts"})
+    elif S in NF and NF[S]["status"] in ("bound", "partial"):
+        f = NF[S]
+        src = {"kind": f["kind"], "url": f["url"], "note": f"{f['note']} (newest {f['newest']}; checked {NF_DATE})"}
+        if f.get("params"):
+            src["params"] = f["params"]
+        add("listNews", "get", f"/colleges/{S}/news", "Latest news posts from the college website", "news-post", f["status"], src)
+    elif S in NF:
+        add("listNews", "get", f"/colleges/{S}/news", "Latest news posts from the college website", "news-post", "gap", {"kind": "none", "note": NF[S]["note"]})
     elif wp and not wp.get("posts") and S in WPT:
         others = ", ".join(f"{t['name'] or t['type']} ({t['total']})" for t in wt.values() if t.get("total") and not t["type"].startswith(("tribe_rsvp", "tec_", "wpb_", "aam_", "ppwp")))
         add("listNews", "get", f"/colleges/{S}/news", "Latest news posts from the college website", "news-post", "gap",
@@ -380,6 +391,8 @@ for c in manifest["colleges"]:
             src = f'<a href="{s["url"]}">{label}</a>' + (f' · {s["rows"]:,} rows' if s.get("rows") else "") + f' · <b><a href="https://api.nyc.apievangelist.com/cuny{o["path"]}">live</a></b>'
         elif s["kind"] == "oai-pmh":
             src = f'<a href="{s["url"]}?verb=ListSets">Academic Works OAI-PMH</a> <code>{s["params"].get("set") or s.get("filter")}</code>'
+        elif s["kind"] == "rss":
+            src = f'<a href="{s["url"]}">News feed (RSS)</a>' + (f' · {html.escape(s["note"])}' if s.get("note") else "")
         elif s["kind"] == "wordpress":
             src = f'<a href="{s["url"]}?per_page=3">WordPress REST</a>' + (f' · {html.escape(s["note"])}' if s.get("note") else "")
         else:

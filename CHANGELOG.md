@@ -18,6 +18,11 @@ All notable work on CUNY Exploration, newest first. Dates are absolute. Every en
 - [One College, Five Names](/blog/one-college-five-names/)
 
 ### Changed
+- **News feeds for three more colleges.** The four colleges whose WordPress REST API publishes no news were checked for feeds (one request every 30 seconds, `scripts/news-feeds.py`, results in `data/news-feeds.json`):
+  - **Hunter: live**, from its `news-feed` taxonomy's RSS (`/news/feed/?news-feed=all-news`).
+  - **BMCC: live**, from the RSS of its `news` post type, which is hidden from the REST API (`/?post_type=news&feed=rss2`).
+  - **Queens: partial.** Press releases are WordPress pages on its communications subsite, and the pages endpoint mixes in other pages.
+  - **Baruch: still a gap.** Its news center's posts, feed and REST API are all empty.
 - **College news, resolved for the last five.** A read-only check of each site's WordPress post types (one request every 30 seconds) found that the Central Office keeps its news in a custom `news` type: 1,622 items, newest December 16. `/colleges/central-office/news` now calls it. Baruch, BMCC, Hunter and Queens publish no news through WordPress REST at all (BMCC's president's updates and both colleges' event calendars are the closest), so their news operations are now gaps with that reason, not partials. Results: `data/wp-types.json`.
 - **OAREDA's Registered Programs Inventory and Wage Dashboard** export only their title panels (an extract date and a chart heading) as CSV; their data sheets aren't named publicly. Not pursued, to keep requests to CUNY's server few.
 - **The five employee gaps now say why.** OAREDA's six public dashboards (Student Data Book, Registered Programs Inventory, Fast Facts, HEOA Report, Wage Dashboard, Student Experience Survey) don't cover employees. The State headcount dataset has no rows for Journalism, Public Health, Professional Studies, Labor and Urban Studies or Medicine. The first four share IPEDS id 190576 with the Graduate Center and Medicine shares 190567 with City College, so their staff are probably counted there. That's unconfirmed, so they stay gaps, with that reason on each college page.
