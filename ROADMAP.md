@@ -19,7 +19,7 @@ Two stories a weekday from the [story queue](https://github.com/api-evangelist/c
 
 ## Next
 
-- ⚪ **More of OAREDA's public dashboards**: the Registered Programs Inventory and the Wage Dashboard export data and could become routes. Fast Facts and the HEOA Report export no data rows, so they're out.
+- ⚪ **More of OAREDA's public dashboards**: the Registered Programs Inventory and the Wage Dashboard, not yet tested for CSV export, could become routes. Fast Facts and the HEOA Report export no data rows, so they're out.
 - ⚪ **Research center APIs**: the centers that already publish data for people, ranked on the [research data](/research/) page by how little work each needs.
 - ⚪ **A CUNY address for the API**: `api.cuny.apievangelist.com` alongside the NYC path.
 - ⏸ **The MCP server on npm and the MCP registry**, as `@apicommons/cuny-mcp` / `com.apievangelist/cuny-mcp`. Built and tested; publishing is paused.
