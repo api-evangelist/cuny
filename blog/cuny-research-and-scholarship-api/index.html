@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>CUNY&#x27;s Research Datasets and Academic Works, Now One API Call Away · CUNY Exploration</title>
+<meta name="description" content="2,118 research datasets from DataCite and 36,002 Academic Works records are now part of the CUNY API, by college, with a free key. 181 live routes in all, listed on one page."><link rel="canonical" href="https://cuny.apievangelist.com/blog/cuny-research-and-scholarship-api/">
+<meta property="og:title" content="CUNY&#x27;s Research Datasets and Academic Works, Now One API Call Away · CUNY Exploration"><meta property="og:description" content="2,118 research datasets from DataCite and 36,002 Academic Works records are now part of the CUNY API, by college, with a free key. 181 live routes in all, listed on one page.">
+<meta property="og:url" content="https://cuny.apievangelist.com/blog/cuny-research-and-scholarship-api/"><meta property="og:site_name" content="CUNY Exploration">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%232f5bb7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css"></head><body><div class="nav"><div class="wrap" style="display:flex;align-items:center;gap:18px;height:58px;flex-wrap:wrap">
+<a class="brand" href="/"><span class="dot"></span>CUNY Exploration</a>
+<a class="link" href="/#colleges">Colleges</a><a class="link" href="/api/">API</a><a class="link" href="/inventory/">API inventory</a>
+<a class="link" href="/research/">Research data</a><a class="link" href="/pilots/ny-uhmt/">Pilot</a><a class="link" href="/commons/">Commons</a>
+<a class="link" href="/skills/">Skills</a><a class="link" href="/blog/">Blog</a>
+<span style="flex:1"></span><a class="link ghost" href="https://nyc.apievangelist.com/">NYC Exploration ↗</a></div></div><div class="dhead"><div class="wrap"><div class="small muted">2026-12-21 · Kin Lane</div><h1>CUNY&#x27;s Research Datasets and Academic Works, Now One API Call Away</h1></div></div><section class="plain"><div class="wrap md" style="max-width:760px"><p>When I launched <a href="https://cuny.apievangelist.com/">CUNY
+Exploration</a> earlier today, the administrative side of CUNY was
+already live: enrollment, retention, programs, staffing and Excelsior
+awards for every college, served from NY Open Data. The research side
+wasn't. DataCite listed 2,118 datasets credited to CUNY researchers, and
+Academic Works held tens of thousands of theses, articles and archives,
+but you had to go to each source to get them.</p>
+<p>Both are now part of the API.</p>
+<h2 id="research-datasets">Research datasets</h2>
+<p>I took a snapshot of every dataset in DataCite with at least one
+creator who lists a CUNY affiliation, <strong>2,118 of them</strong>,
+and matched each one to a college using the affiliation text. 1,813 name
+a specific college or school. The other 305 just say "City University of
+New York", and they're filed under the university as a whole.</p>
+<p>They're served at <code>/cuny/research-datasets</code>, and per
+college at
+<code>/cuny/colleges/&lt;college&gt;/research-datasets</code>, for the
+17 colleges with at least one. You can filter by year, publisher,
+repository or DOI:</p>
+<pre><code>curl -H &quot;x-api-key: $KEY&quot; &quot;https://api.nyc.apievangelist.com/cuny/research-datasets?college=ccny&amp;year=2025&quot;</code></pre>
+<p>The repositories behind them are a mix. EMSL, the national lab
+facility at Pacific Northwest National Laboratory, holds 932, then
+Zenodo with 691, Harvard Dataverse 95, figshare 89 and Dryad 81. That
+EMSL number is almost all one project, which makes Brooklyn College look
+like CUNY's biggest producer of research data. It's a good reminder that
+counting DOIs measures how repositories register data, not how much
+research a college does. I'll come back to that one.</p>
+<h2 id="academic-works">Academic Works</h2>
+<p><a href="https://academicworks.cuny.edu/">CUNY Academic Works</a> is
+the university's repository, and it has quietly had an API for years: an
+OAI-PMH feed, which is how libraries harvest each other's collections. I
+harvested all of it: <strong>36,002 records</strong> across 26 colleges
+and schools plus the Central Office.</p>
+<p>It's more varied than I expected. There are 11,133 articles, 5,307
+doctoral dissertations and 3,431 theses, but also 2,973 issues of
+student newspapers (1,966 of them Baruch's <em>The Ticker</em>), 2,114
+sets of meeting minutes (1,759 from Bronx Community College) and 850
+course syllabi.</p>
+<p>It's served at <code>/cuny/scholarship</code>, and per college at
+<code>/cuny/colleges/&lt;college&gt;/scholarship</code>, filterable by
+year, type and collection. For example, here are 2025's doctoral
+dissertations; all 280 are from the Graduate Center:</p>
+<pre><code>curl -H &quot;x-api-key: $KEY&quot; &quot;https://api.nyc.apievangelist.com/cuny/scholarship?type=doctoral_dissertation&amp;year=2025&amp;limit=1000&quot;</code></pre>
+<h2 id="how-it-works">How it works</h2>
+<p>Neither source is something the <a
+href="https://nyc.apievangelist.com/api/">NYC API</a> could mirror
+directly. It copies Socrata datasets, and DataCite and Academic Works
+aren't Socrata. So the CUNY site now publishes each snapshot as a plain
+CSV, <a
+href="https://cuny.apievangelist.com/data/research-datasets.csv">research-datasets.csv</a>
+and <a
+href="https://cuny.apievangelist.com/data/academic-works.csv">academic-works.csv</a>,
+and the NYC API mirrors those files the same way it handles agency
+spreadsheets. Both snapshots refresh every Saturday, ahead of the Sunday
+sync. If a harvest comes back more than 10% smaller than the last one,
+it's treated as a failure and not published.</p>
+<p>Every response says where it came from: <code>meta.sources</code>
+names the snapshot, when it was taken and when it was last synced.</p>
+<h2 id="where-it-stands">Where it stands</h2>
+<p>The CUNY API now has <strong>181 live routes</strong>, and the
+college APIs have <strong>211 bound operations</strong> out of 323.
+Everything that answers live is listed on one page, <strong><a
+href="https://cuny.apievangelist.com/api/">cuny.apievangelist.com/api</a></strong>,
+grouped by resource, with how to get a free key.</p>
+<p>What's still missing is mostly college news. Only 7 of the 27 college
+websites serve their news through an open API; most of the rest keep it
+somewhere the standard WordPress API doesn't reach. That's what I'm
+working on next.</p>
+<p>This is also the first step of the <a
+href="https://academic-research.apievangelist.com/">APIs for Academic
+Research</a> playbook in practice: before you build anything new, find
+what a university already publishes and make it callable.</p>
+</div></section><footer><div class="wrap">A sister site to <a href="https://nyc.apievangelist.com/">NYC Exploration</a>, where CUNY is one of the
+city's agencies (<a href="https://nyc.apievangelist.com/cuny/">its NYC page</a>). The method for turning research into APIs is the
+<a href="https://academic-research.apievangelist.com/">APIs for Academic Research</a> playbook. By <a href="https://apievangelist.com">API Evangelist</a>.
+Content CC BY-NC-SA 4.0. Not affiliated with or endorsed by CUNY. <a href="https://github.com/api-evangelist/cuny">Repository</a>.</div></footer></body></html>
