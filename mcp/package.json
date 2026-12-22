@@ -1,7 +1,7 @@
 {
   "name": "@api-common/cuny-mcp",
   "version": "0.1.0",
-  "mcpName": "io.github.api-evangelist/cuny-mcp",
+  "mcpName": "com.apievangelist/cuny-mcp",
   "description": "An MCP server over the live CUNY API: colleges, enrollment, retention, programs, staffing, Excelsior awards, research datasets and Academic Works for every CUNY college, with a free key.",
   "type": "module",
   "bin": {

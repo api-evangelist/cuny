@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.api-evangelist/cuny-mcp",
+  "name": "com.apievangelist/cuny-mcp",
   "description": "Live CUNY data: enrollment, programs, outcomes, research datasets and Academic Works by college.",
   "repository": { "url": "https://github.com/api-evangelist/cuny", "source": "github", "id": "1506159708", "subfolder": "mcp" },
   "websiteUrl": "https://cuny.apievangelist.com/api/#mcp",
