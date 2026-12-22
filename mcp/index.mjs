@@ -71,6 +71,10 @@ const PER_COLLEGE = {
     props: { year: { type: "string" } } },
   get_excelsior_awards: { res: "state-aid", desc: "Excelsior Scholarship recipients and dollars for a college by academic year (HESC, on NY Open Data).",
     props: { academicYear: { type: "string" } } },
+  get_courses: { res: "courses", desc: "Class sections a college offers this term: course (subject + catalogNumber), title, section, component (LEC, LAB, REC...), days and times, room, instruction mode, dates and Open/Closed status. From CUNY Global Class Search, harvested weekly; no instructor names.",
+    props: { subject: { type: "string", description: "Subject code as the college uses it, e.g. CSCI, ACC, ENGL" }, catalogNumber: { type: "string", description: "e.g. 12700" },
+      component: { type: "string", description: "e.g. LEC, LAB, REC, SEM" }, instructionMode: { type: "string", description: "e.g. In Person, Online Synchronous, Hybrid Synchronous" },
+      status: { type: "string", description: "Open, Closed or Wait List" } } },
 };
 
 const TOOLS = [

@@ -63,6 +63,15 @@ Names</a></li>
 </ul>
 <h3 id="changed">Changed</h3>
 <ul>
+<li><strong>Course schedules are public after all.</strong> CUNY Global
+Class Search lists every college's class sections with no login, so
+<code>listCourses</code> moves from design-only to a weekly harvest
+(<code>scripts/class-search.py</code>, Thursdays, one request every 30
+seconds, about 30 hours a term). The <code>course</code> schema is now a
+class section: class number, section, days and times, room, instruction
+mode, dates and status, without instructor names. The first Spring 2027
+harvest started 2026-12-22; the routes go live once it finishes.
+Applications stay design-only.</li>
 <li><strong>News feeds for three more colleges.</strong> The four
 colleges whose WordPress REST API publishes no news were checked for
 feeds (one request every 30 seconds, <code>scripts/news-feeds.py</code>,

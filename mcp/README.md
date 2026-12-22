@@ -31,6 +31,7 @@ Then add it to your MCP client (Claude Desktop, Claude Code, Cursor, VS Code):
 | `find_scholarship` | Academic Works: articles, dissertations, theses, student newspapers, minutes, syllabi. |
 | `get_enrollment_by_level` | Students enrolled by degree level, one college or all of CUNY, graduate schools included (OAREDA Student Data Book). |
 | `get_degrees` | Degrees granted by award level, one college or all of CUNY (OAREDA). |
+| `get_courses` | This term's class sections for a college: subject, course, section, days and times, room, mode and open/closed status (CUNY Global Class Search, weekly). |
 | `get_retention_cohorts` | CUNY-wide retention, persistence and graduation of first-time freshmen by fall cohort since 2010 (OAREDA). |
 
 Colleges can be named any way an agent is likely to say them: `hunter`, `Hunter College`, `CCNY`, `CUNY City College`, `BMCC`, `John Jay`. When a college has no data for a tool, the answer says why (the graduate schools, for example, aren't in the State's retention dataset).
