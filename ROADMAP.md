@@ -9,7 +9,7 @@ Where CUNY Exploration is headed. Status: 🟢 done · 🟡 in progress · ⚪ p
 - ⚪ **Employee counts** for Journalism, Public Health, Professional Studies, Labor and Urban Studies and Medicine. OAREDA's public dashboards don't cover employees (checked 2026-12-22), and the State headcount dataset has no rows for them; they're probably counted with the Graduate Center or City College. Closing this needs CUNY to confirm it, or to publish the split.
 - ⚪ **Retention** for Professional Studies, and **Excelsior awards** for Professional Studies and Labor and Urban Studies.
 - ⚪ **Medicine's scholarship**: the School of Medicine has no Academic Works community of its own.
-- ⚪ **The year behind degrees granted**, confirmed against a published total the way Fall 2025 enrollment was.
+- 🟢 **The year behind degrees granted**: 2024–25, confirmed 2026-12-22 against NY Open Data `ybg5-afvs`.
 
 ### 🟢 College news
 News answers live from the college's own WordPress REST API for 7 colleges and the Central Office, which keeps its news in a custom `news` type. Baruch, BMCC, Hunter and Queens publish no news through WordPress REST (checked 2026-12-22); their news is likely on another system. Next: find it, or an RSS feed, for those four.
@@ -19,7 +19,7 @@ Two stories a weekday from the [story queue](https://github.com/api-evangelist/c
 
 ## Next
 
-- ⚪ **More of OAREDA's public dashboards**: the Registered Programs Inventory and the Wage Dashboard, not yet tested for CSV export, could become routes. Fast Facts and the HEOA Report export no data rows, so they're out.
+- ⏸ **More of OAREDA's public dashboards**: the Registered Programs Inventory and the Wage Dashboard export only title panels as CSV; their data sheets aren't publicly named. Revisit if OAREDA documents them. Fast Facts and the HEOA Report export no data rows.
 - ⚪ **Research center APIs**: the centers that already publish data for people, ranked on the [research data](/research/) page by how little work each needs.
 - ⚪ **A CUNY address for the API**: `api.cuny.apievangelist.com` alongside the NYC path.
 - ⏸ **The MCP server on npm and the MCP registry**, as `@apicommons/cuny-mcp` / `com.apievangelist/cuny-mcp`. Built and tested; publishing is paused.

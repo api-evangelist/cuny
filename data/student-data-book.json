@@ -2,6 +2,8 @@
  "retrieved": "2026-12-22",
  "enrollmentTerm": "Fall 2025",
  "enrollmentTermEvidence": "2026-12-22: CUNY total 246,503 equals the Mayor's Management Report FY2026 CUNY headcount; its FY2025 figure, 237,671, equals NY Open Data's Fall 2024 total (366h-mnau).",
+ "degreesYear": "2024-25",
+ "degreesYearEvidence": "2026-12-22: CUNY total 44,701 and doctoral 438 equal NY Open Data ybg5-afvs academic_year 2024-2025 (Sum and DOCTORAL).",
  "rows": 504,
  "retentionRows": 465,
  "cohorts": [
@@ -70,5 +72,5 @@
    "law": 2
   }
  },
- "note": "The Tableau export doesn't state the term. enrollmentTerm is set only when the CUNY total matches a term confirmed by hand; degreesGranted's year is not confirmed."
+ "note": "The Tableau export doesn't state the term. enrollmentTerm is set only when the CUNY total matches a term confirmed by hand; degreesYear is set the same way."
 }
