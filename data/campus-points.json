@@ -1,0 +1,137 @@
+{
+"bmcc": [
+40.717367,
+-74.012178,
+"Community College"
+],
+"bronx-cc": [
+40.856673,
+-73.910127,
+"Community College"
+],
+"hostos": [
+40.817828,
+-73.926862,
+"Community College"
+],
+"kingsborough": [
+40.578349,
+-73.934465,
+"Community College"
+],
+"laguardia": [
+40.743951,
+-73.935154,
+"Community College"
+],
+"queensborough": [
+40.75615,
+-73.75755,
+"Community College"
+],
+"guttman": [
+40.752846,
+-73.984133,
+"Community College"
+],
+"medgar-evers": [
+40.66624,
+-73.957349,
+"Comprehensive College"
+],
+"city-tech": [
+40.695507,
+-73.987882,
+"Comprehensive College"
+],
+"csi": [
+40.608648,
+-74.153563,
+"Comprehensive College"
+],
+"labor-urban": [
+40.75541,
+-73.98184,
+"Graduate and Professional School"
+],
+"law": [
+40.747639,
+-73.943676,
+"Graduate and Professional School"
+],
+"graduate-center": [
+40.748724,
+-73.984205,
+"Graduate and Professional School"
+],
+"sps": [
+40.748151,
+-73.989723,
+"Graduate and Professional School"
+],
+"public-health": [
+40.80771,
+-73.9442,
+"Graduate and Professional School"
+],
+"journalism": [
+40.755343,
+-73.988846,
+"Graduate and Professional School"
+],
+"macaulay": [
+40.77384,
+-73.9802,
+"Honors College"
+],
+"baruch": [
+40.740977,
+-73.984252,
+"Senior College"
+],
+"brooklyn": [
+40.630276,
+-73.955545,
+"Senior College"
+],
+"ccny": [
+40.819548,
+-73.949518,
+"Senior College"
+],
+"medicine": [
+40.819548,
+-73.949518,
+"Graduate and Professional School"
+],
+"hunter": [
+40.768731,
+-73.964915,
+"Senior College"
+],
+"john-jay": [
+40.769939,
+-73.986469,
+"Senior College"
+],
+"lehman": [
+40.873442,
+-73.889361,
+"Senior College"
+],
+"queens": [
+40.736316,
+-73.820035,
+"Senior College"
+],
+"york": [
+40.702821,
+-73.795776,
+"Senior College"
+],
+"central-office": [
+40.7505,
+-73.9734,
+"University-wide"
+]
+}

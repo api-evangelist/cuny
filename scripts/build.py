@@ -592,9 +592,12 @@ posts = json.load(open("blog/posts.json"))
 items = []
 for p in posts:
     os.makedirs(f"blog/{p['slug']}", exist_ok=True)
-    b = f'<div class="dhead"><div class="wrap"><div class="small muted">{p["date"]} · {p["author"]}</div><h1>{html.escape(p["title"])}</h1></div></div><section class="plain"><div class="wrap md" style="max-width:760px">{md("blog/" + p["file"])}</div></section>'
-    open(f"blog/{p['slug']}/index.html", "w").write(page(f"{p['title']} · CUNY Exploration", p["summary"], b, f"/blog/{p['slug']}/"))
-    items.append(f'<a class="card" href="/blog/{p["slug"]}/"><div class="small muted">{p["date"]}</div><h3>{html.escape(p["title"])}</h3><p class="muted small">{html.escape(p["summary"])}</p></a>')
+    ban = f'<img src="/blog/{p["image"]}" alt="Every CUNY college plotted at its real location and linked into a network; the colleges this post names are lit in gold" style="width:100%;border-radius:12px;margin:0 0 1.4em;display:block">' if p.get("image") else ""
+    og = (f'<meta property="og:image" content="{SITE}/blog/{p["card"]}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+          f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/blog/{p["card"]}">') if p.get("card") else ""
+    b = f'<div class="dhead"><div class="wrap" style="max-width:760px"><div class="small muted">{p["date"]} · {p["author"]}</div><h1>{html.escape(p["title"])}</h1></div></div><section class="plain"><div class="wrap md" style="max-width:760px">{ban}{md("blog/" + p["file"])}</div></section>'
+    open(f"blog/{p['slug']}/index.html", "w").write(page(f"{p['title']} · CUNY Exploration", p["summary"], b, f"/blog/{p['slug']}/", og))
+    items.append(f'<a class="card" href="/blog/{p["slug"]}/">' + (f'<img src="/blog/{p["image"]}" alt="" style="width:100%;border-radius:8px;margin-bottom:10px;display:block">' if p.get("image") else "") + f'<div class="small muted">{p["date"]}</div><h3>{html.escape(p["title"])}</h3><p class="muted small">{html.escape(p["summary"])}</p></a>')
 open("blog/index.html", "w").write(page("Blog · CUNY Exploration", "Stories from mapping CUNY's public data and APIs.", f'<div class="dhead"><div class="wrap"><h1>Blog</h1></div></div><section class="plain"><div class="wrap grid cols-2">{"".join(items)}</div></section>', "/blog/"))
 rss = "".join(f"<item><title>{html.escape(p['title'])}</title><link>{SITE}/blog/{p['slug']}/</link><guid>{SITE}/blog/{p['slug']}/</guid><pubDate>{datetime.datetime.fromisoformat(p['date']).strftime('%a, %d %b %Y 00:00:00 +0000')}</pubDate><description>{html.escape(p['summary'])}</description></item>" for p in posts)
 open("blog/feed.xml", "w").write(f'<?xml version="1.0"?><rss version="2.0"><channel><title>CUNY Exploration</title><link>{SITE}/blog/</link><description>API Evangelist on CUNY</description>{rss}</channel></rss>')
