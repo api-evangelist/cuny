@@ -3,7 +3,7 @@ info:
   title: Macaulay Honors College API
   version: 0.1.0
   description: Design-first API for Macaulay Honors College (CUNY). Each operation names the public source it is bound to in x-source; x-status is bound (a public source answers), partial, gap (no public
-    source holds it) or design (a workflow with no API today).
+    source holds it), design (a workflow with no API today) or not-applicable (the operation can't apply to this college; x-source says why).
   license:
     name: CC BY-NC-SA 4.0
     url: https://creativecommons.org/licenses/by-nc-sa/4.0/
@@ -56,10 +56,10 @@ paths:
       summary: Fall enrollment by type, since 1990
       tags:
       - Macaulay Honors College
-      x-status: gap
+      x-status: not-applicable
       x-source:
         kind: none
-        note: 'CUNY Enrollment Trends by College: Beginning Fall 1990 has no rows for this college'
+        note: Macaulay students enroll through a home senior college, so they're counted there
       parameters:
       - name: limit
         in: query
@@ -97,10 +97,10 @@ paths:
       summary: Retention and graduation rates by entering cohort
       tags:
       - Macaulay Honors College
-      x-status: gap
+      x-status: not-applicable
       x-source:
         kind: none
-        note: 'CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college'
+        note: Macaulay students enroll through a home senior college, so they're counted there
       parameters:
       - name: limit
         in: query
@@ -138,10 +138,10 @@ paths:
       summary: Registered programs, with CIP codes and enrollment/degree counts
       tags:
       - Macaulay Honors College
-      x-status: gap
+      x-status: not-applicable
       x-source:
         kind: none
-        note: 'CUNY Programs: Beginning Fall 2008 has no rows for this college'
+        note: Macaulay students enroll through a home senior college, so they're counted there
       parameters:
       - name: limit
         in: query
@@ -179,10 +179,10 @@ paths:
       summary: Employee and faculty headcount by year
       tags:
       - Macaulay Honors College
-      x-status: gap
+      x-status: not-applicable
       x-source:
         kind: none
-        note: 'CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college'
+        note: Macaulay's staff aren't reported separately in the State headcount dataset; they're counted with the senior colleges and the Central Office
       parameters:
       - name: limit
         in: query
@@ -220,10 +220,10 @@ paths:
       summary: Excelsior Scholarship recipients and dollars
       tags:
       - Macaulay Honors College
-      x-status: gap
+      x-status: not-applicable
       x-source:
         kind: none
-        note: 'Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college'
+        note: Macaulay students enroll through a home senior college, so they're counted there
       parameters:
       - name: limit
         in: query

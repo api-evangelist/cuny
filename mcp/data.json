@@ -476,7 +476,7 @@
     "scholarship"
    ],
    "missing": {
-    "retention": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college"
+    "retention": "No first-time freshmen, so no retention cohort: CUNY's retention and graduation rates (State dataset and OAREDA Student Data Book) track entering freshmen only"
    }
   },
   {
@@ -501,8 +501,8 @@
     "scholarship"
    ],
    "missing": {
-    "retention": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college",
-    "state-aid": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college",
+    "retention": "No first-time freshmen, so no retention cohort: CUNY's retention and graduation rates (State dataset and OAREDA Student Data Book) track entering freshmen only",
+    "state-aid": "Graduate and professional students only: the Excelsior Scholarship is for undergraduates",
     "research-datasets": "No DataCite dataset names this college in a creator affiliation"
    }
   },
@@ -526,9 +526,9 @@
     "scholarship"
    ],
    "missing": {
-    "retention": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college",
+    "retention": "No first-time freshmen, so no retention cohort: CUNY's retention and graduation rates (State dataset and OAREDA Student Data Book) track entering freshmen only",
     "employees": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college",
-    "state-aid": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college",
+    "state-aid": "Graduate and professional students only: the Excelsior Scholarship is for undergraduates",
     "research-datasets": "No DataCite dataset names this college in a creator affiliation"
    }
   },
@@ -553,9 +553,9 @@
     "scholarship"
    ],
    "missing": {
-    "retention": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college",
+    "retention": "No first-time freshmen, so no retention cohort: CUNY's retention and graduation rates (State dataset and OAREDA Student Data Book) track entering freshmen only",
     "employees": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college",
-    "state-aid": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college"
+    "state-aid": "Graduate and professional students only: the Excelsior Scholarship is for undergraduates"
    }
   },
   {
@@ -630,9 +630,9 @@
     "research-datasets"
    ],
    "missing": {
-    "retention": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college",
+    "retention": "No first-time freshmen, so no retention cohort: CUNY's retention and graduation rates (State dataset and OAREDA Student Data Book) track entering freshmen only",
     "employees": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college",
-    "state-aid": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college",
+    "state-aid": "The BS/MD program's undergraduate years are reported through City College, which is where its Excelsior awards appear",
     "scholarship": "No Academic Works community of its own"
    }
   },
@@ -653,11 +653,11 @@
     "scholarship"
    ],
    "missing": {
-    "enrollment": "CUNY Enrollment Trends by College: Beginning Fall 1990 has no rows for this college",
-    "retention": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college",
-    "programs": "CUNY Programs: Beginning Fall 2008 has no rows for this college",
-    "employees": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college",
-    "state-aid": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college"
+    "enrollment": "Macaulay students enroll through a home senior college, so they're counted there",
+    "retention": "Macaulay students enroll through a home senior college, so they're counted there",
+    "programs": "Macaulay students enroll through a home senior college, so they're counted there",
+    "employees": "Macaulay's staff aren't reported separately in the State headcount dataset; they're counted with the senior colleges and the Central Office",
+    "state-aid": "Macaulay students enroll through a home senior college, so they're counted there"
    }
   },
   {
@@ -678,10 +678,10 @@
     "scholarship"
    ],
    "missing": {
-    "enrollment": "CUNY Enrollment Trends by College: Beginning Fall 1990 has no rows for this college",
-    "retention": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college",
-    "programs": "CUNY Programs: Beginning Fall 2008 has no rows for this college",
-    "state-aid": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college",
+    "enrollment": "The Central Office enrolls no students",
+    "retention": "The Central Office enrolls no students",
+    "programs": "The Central Office enrolls no students",
+    "state-aid": "The Central Office enrolls no students",
     "research-datasets": "No DataCite dataset names this college in a creator affiliation"
    }
   }

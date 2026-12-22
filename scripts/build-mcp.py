@@ -14,7 +14,7 @@ for c in M["colleges"]:
     names = {c["name"], c["slug"], c["host"]}
     for v in (c["keys"].get("openDataNames") or {}).values():
         names.update(v if isinstance(v, list) else [v])
-    why = {o["path"].split("/")[-1]: o["source"].get("note") for o in c["operations"] if o["status"] in ("gap", "partial")}
+    why = {o["path"].split("/")[-1]: o["source"].get("note") for o in c["operations"] if o["status"] in ("gap", "partial", "not-applicable")}
     cols.append({"slug": c["slug"], "name": c["name"], "type": c["type"], "host": c["host"],
                  "ipeds": c["keys"].get("ipeds"), "names": sorted(n for n in names if n),
                  "profile": f"/colleges/{c['slug']}" in live,

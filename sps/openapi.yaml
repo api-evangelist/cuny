@@ -3,7 +3,7 @@ info:
   title: CUNY School of Professional Studies API
   version: 0.1.0
   description: Design-first API for CUNY School of Professional Studies (CUNY). Each operation names the public source it is bound to in x-source; x-status is bound (a public source answers), partial, gap
-    (no public source holds it) or design (a workflow with no API today).
+    (no public source holds it), design (a workflow with no API today) or not-applicable (the operation can't apply to this college; x-source says why).
   license:
     name: CC BY-NC-SA 4.0
     url: https://creativecommons.org/licenses/by-nc-sa/4.0/

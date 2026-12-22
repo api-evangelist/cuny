@@ -137,6 +137,21 @@ AW_CSV = "https://cuny.apievangelist.com/data/academic-works.csv"
 RD_CSV = "https://cuny.apievangelist.com/data/research-datasets.csv"
 
 
+# Operations that can't apply to a college: not a missing source, so not a gap. Checked against
+# OAREDA's Student Data Book (insights.cuny.edu, CUNYGuest), whose retention cohorts are
+# first-time freshmen only, and against HESC's Excelsior rules (undergraduates only).
+NO_FRESHMEN = "No first-time freshmen, so no retention cohort: CUNY's retention and graduation rates (State dataset and OAREDA Student Data Book) track entering freshmen only"
+GRAD_ONLY = "Graduate and professional students only: the Excelsior Scholarship is for undergraduates"
+NA = {
+    **{("central-office", k): "The Central Office enrolls no students" for k in ("enrollment", "programs", "retention", "stateaid")},
+    **{("macaulay", k): "Macaulay students enroll through a home senior college, so they're counted there" for k in ("enrollment", "programs", "retention", "stateaid")},
+    ("macaulay", "headcount"): "Macaulay's staff aren't reported separately in the State headcount dataset; they're counted with the senior colleges and the Central Office",
+    **{(s, "retention"): NO_FRESHMEN for s in ("graduate-center", "law", "journalism", "public-health", "medicine")},
+    **{(s, "stateaid"): GRAD_ONLY for s in ("law", "journalism", "public-health")},
+    ("medicine", "stateaid"): "The BS/MD program's undergraduate years are reported through City College, which is where its Excelsior awards appear",
+}
+
+
 def ops_for(c):
     pr = P.get(c["slug"], {})
     od = pr.get("opendata", {})
@@ -164,6 +179,8 @@ def ops_for(c):
         if w and n:
             add(op, "get", f"/colleges/{S}/{path}", summ, schema, "bound",
                 {"kind": "soda", "dataset": DATASETS[key]["id"], "url": SODA.format(id=DATASETS[key]["id"]), "where": w, "rows": n if key != "stateaid" else None})
+        elif (S, key) in NA:
+            add(op, "get", f"/colleges/{S}/{path}", summ, schema, "not-applicable", {"kind": "none", "note": NA[(S, key)]})
         else:
             add(op, "get", f"/colleges/{S}/{path}", summ, schema, "gap",
                 {"kind": "none", "note": f"{DATASETS[key]['title']} has no rows for this college"})
@@ -244,7 +261,7 @@ def openapi(c, ops):
         paths.setdefault(o["path"], {})[o["method"]] = item
     return {"openapi": "3.1.0",
             "info": {"title": f"{c['name']} API", "version": "0.1.0",
-                     "description": f"Design-first API for {c['name']} (CUNY). Each operation names the public source it is bound to in x-source; x-status is bound (a public source answers), partial, gap (no public source holds it) or design (a workflow with no API today).",
+                     "description": f"Design-first API for {c['name']} (CUNY). Each operation names the public source it is bound to in x-source; x-status is bound (a public source answers), partial, gap (no public source holds it), design (a workflow with no API today) or not-applicable (the operation can't apply to this college; x-source says why).",
                      "license": {"name": "CC BY-NC-SA 4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}},
             "servers": [{"url": "https://api.nyc.apievangelist.com/cuny", "description": "Live for every operation bound to NY Open Data (x-source kind soda) or to a snapshot this site publishes (kind fruit: DataCite, Academic Works), from a weekly mirror. Others: call x-source directly."}],
             "security": [{"apiKey": []}],
@@ -299,7 +316,7 @@ def md(path):
     return subprocess.run(["pandoc", "-f", "gfm", "-t", "html", path], capture_output=True, text=True, check=True).stdout
 
 
-BADGE = {"bound": ("ok", "bound"), "partial": ("partial", "partial"), "gap": ("gap", "no source"), "design": ("write", "design")}
+BADGE = {"bound": ("ok", "bound"), "partial": ("partial", "partial"), "gap": ("gap", "no source"), "design": ("write", "design"), "not-applicable": ("neutral", "doesn't apply")}
 TYPE_ORDER = ["University-wide", "Senior College", "Comprehensive College", "Community College", "Graduate and Professional School", "Honors College"]
 
 # ---------------------------------------------------------------- college pages
@@ -330,7 +347,8 @@ for c in manifest["colleges"]:
 <div class="stat"><b>{cnt.get('bound',0)}</b><span>bound to a public source</span></div>
 <div class="stat"><b>{cnt.get('partial',0)}</b><span>partial</span></div>
 <div class="stat"><b>{cnt.get('gap',0)}</b><span>no public source</span></div>
-<div class="stat"><b>{cnt.get('design',0)}</b><span>design only</span></div></div></div></div>
+<div class="stat"><b>{cnt.get('design',0)}</b><span>design only</span></div>
+<div class="stat"><b>{cnt.get('not-applicable',0)}</b><span>doesn't apply</span></div></div></div></div>
 <section><div class="wrap"><div class="section-head"><div class="k">The API</div><h2>{html.escape(c['name'])} API</h2>
 <p class="muted">Each operation is designed in the shared shape and bound to the public endpoint that already holds the data.
 Every operation bound to NY Open Data, DataCite or Academic Works answers live on the <a href="https://nyc.apievangelist.com/api/">NYC API</a> at <code>https://api.nyc.apievangelist.com/cuny/colleges/…</code>, from a weekly mirror, with a free key. The others link to their source.
@@ -357,7 +375,7 @@ for t in TYPE_ORDER:
     for c in group:
         cn = c["counts"]
         cards.append(f'<a class="card" href="/{c["slug"]}/"><h3>{html.escape(c["name"])}</h3><div class="dom">{c["host"]}</div>'
-                     f'<div class="metrics"><div class="m"><b>{cn.get("bound",0)}</b>bound</div><div class="m"><b>{cn.get("partial",0)}</b>partial</div><div class="m"><b>{cn.get("gap",0)}</b>no source</div><div class="m"><b>{cn.get("design",0)}</b>design</div></div></a>')
+                     f'<div class="metrics"><div class="m"><b>{cn.get("bound",0)}</b>bound</div><div class="m"><b>{cn.get("partial",0)}</b>partial</div><div class="m"><b>{cn.get("gap",0)}</b>no source</div><div class="m"><b>{cn.get("design",0)}</b>design</div>' + (f'<div class="m"><b>{cn["not-applicable"]}</b>n/a</div>' if cn.get("not-applicable") else "") + '</div></a>')
     cards.append("</div>")
 nops = sum(tot.values())
 body = f"""<div class="hero"><div class="wrap"><div class="eyebrow">API Evangelist · City University of New York</div>

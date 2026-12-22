@@ -4068,10 +4068,10 @@
      "path": "/colleges/graduate-center/retention",
      "summary": "Retention and graduation rates by entering cohort",
      "schema": "retention-record",
-     "status": "gap",
+     "status": "not-applicable",
      "source": {
       "kind": "none",
-      "note": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college"
+      "note": "No first-time freshmen, so no retention cohort: CUNY's retention and graduation rates (State dataset and OAREDA Student Data Book) track entering freshmen only"
      },
      "many": true
     },
@@ -4217,7 +4217,8 @@
    ],
    "counts": {
     "bound": 8,
-    "gap": 2,
+    "not-applicable": 1,
+    "gap": 1,
     "design": 2
    }
   },
@@ -4287,10 +4288,10 @@
      "path": "/colleges/law/retention",
      "summary": "Retention and graduation rates by entering cohort",
      "schema": "retention-record",
-     "status": "gap",
+     "status": "not-applicable",
      "source": {
       "kind": "none",
-      "note": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college"
+      "note": "No first-time freshmen, so no retention cohort: CUNY's retention and graduation rates (State dataset and OAREDA Student Data Book) track entering freshmen only"
      },
      "many": true
     },
@@ -4332,10 +4333,10 @@
      "path": "/colleges/law/state-aid",
      "summary": "Excelsior Scholarship recipients and dollars",
      "schema": "state-aid-award",
-     "status": "gap",
+     "status": "not-applicable",
      "source": {
       "kind": "none",
-      "note": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college"
+      "note": "Graduate and professional students only: the Excelsior Scholarship is for undergraduates"
      },
      "many": true
     },
@@ -4433,7 +4434,8 @@
    ],
    "counts": {
     "bound": 7,
-    "gap": 3,
+    "not-applicable": 2,
+    "gap": 1,
     "design": 2
    }
   },
@@ -4501,10 +4503,10 @@
      "path": "/colleges/journalism/retention",
      "summary": "Retention and graduation rates by entering cohort",
      "schema": "retention-record",
-     "status": "gap",
+     "status": "not-applicable",
      "source": {
       "kind": "none",
-      "note": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college"
+      "note": "No first-time freshmen, so no retention cohort: CUNY's retention and graduation rates (State dataset and OAREDA Student Data Book) track entering freshmen only"
      },
      "many": true
     },
@@ -4543,10 +4545,10 @@
      "path": "/colleges/journalism/state-aid",
      "summary": "Excelsior Scholarship recipients and dollars",
      "schema": "state-aid-award",
-     "status": "gap",
+     "status": "not-applicable",
      "source": {
       "kind": "none",
-      "note": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college"
+      "note": "Graduate and professional students only: the Excelsior Scholarship is for undergraduates"
      },
      "many": true
     },
@@ -4640,7 +4642,8 @@
    ],
    "counts": {
     "bound": 5,
-    "gap": 5,
+    "not-applicable": 2,
+    "gap": 3,
     "design": 2
    }
   },
@@ -4708,10 +4711,10 @@
      "path": "/colleges/public-health/retention",
      "summary": "Retention and graduation rates by entering cohort",
      "schema": "retention-record",
-     "status": "gap",
+     "status": "not-applicable",
      "source": {
       "kind": "none",
-      "note": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college"
+      "note": "No first-time freshmen, so no retention cohort: CUNY's retention and graduation rates (State dataset and OAREDA Student Data Book) track entering freshmen only"
      },
      "many": true
     },
@@ -4750,10 +4753,10 @@
      "path": "/colleges/public-health/state-aid",
      "summary": "Excelsior Scholarship recipients and dollars",
      "schema": "state-aid-award",
-     "status": "gap",
+     "status": "not-applicable",
      "source": {
       "kind": "none",
-      "note": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college"
+      "note": "Graduate and professional students only: the Excelsior Scholarship is for undergraduates"
      },
      "many": true
     },
@@ -4855,7 +4858,8 @@
    ],
    "counts": {
     "bound": 7,
-    "gap": 3,
+    "not-applicable": 2,
+    "gap": 1,
     "design": 2
    }
   },
@@ -5344,10 +5348,10 @@
      "path": "/colleges/medicine/retention",
      "summary": "Retention and graduation rates by entering cohort",
      "schema": "retention-record",
-     "status": "gap",
+     "status": "not-applicable",
      "source": {
       "kind": "none",
-      "note": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college"
+      "note": "No first-time freshmen, so no retention cohort: CUNY's retention and graduation rates (State dataset and OAREDA Student Data Book) track entering freshmen only"
      },
      "many": true
     },
@@ -5386,10 +5390,10 @@
      "path": "/colleges/medicine/state-aid",
      "summary": "Excelsior Scholarship recipients and dollars",
      "schema": "state-aid-award",
-     "status": "gap",
+     "status": "not-applicable",
      "source": {
       "kind": "none",
-      "note": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college"
+      "note": "The BS/MD program's undergraduate years are reported through City College, which is where its Excelsior awards appear"
      },
      "many": true
     },
@@ -5465,7 +5469,8 @@
    ],
    "counts": {
     "bound": 4,
-    "gap": 5,
+    "not-applicable": 2,
+    "gap": 3,
     "design": 2
    }
   },
@@ -5517,10 +5522,10 @@
      "path": "/colleges/macaulay/enrollment",
      "summary": "Fall enrollment by type, since 1990",
      "schema": "enrollment-record",
-     "status": "gap",
+     "status": "not-applicable",
      "source": {
       "kind": "none",
-      "note": "CUNY Enrollment Trends by College: Beginning Fall 1990 has no rows for this college"
+      "note": "Macaulay students enroll through a home senior college, so they're counted there"
      },
      "many": true
     },
@@ -5530,10 +5535,10 @@
      "path": "/colleges/macaulay/retention",
      "summary": "Retention and graduation rates by entering cohort",
      "schema": "retention-record",
-     "status": "gap",
+     "status": "not-applicable",
      "source": {
       "kind": "none",
-      "note": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college"
+      "note": "Macaulay students enroll through a home senior college, so they're counted there"
      },
      "many": true
     },
@@ -5543,10 +5548,10 @@
      "path": "/colleges/macaulay/programs",
      "summary": "Registered programs, with CIP codes and enrollment/degree counts",
      "schema": "program",
-     "status": "gap",
+     "status": "not-applicable",
      "source": {
       "kind": "none",
-      "note": "CUNY Programs: Beginning Fall 2008 has no rows for this college"
+      "note": "Macaulay students enroll through a home senior college, so they're counted there"
      },
      "many": true
     },
@@ -5556,10 +5561,10 @@
      "path": "/colleges/macaulay/employees",
      "summary": "Employee and faculty headcount by year",
      "schema": "employee-headcount",
-     "status": "gap",
+     "status": "not-applicable",
      "source": {
       "kind": "none",
-      "note": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college"
+      "note": "Macaulay's staff aren't reported separately in the State headcount dataset; they're counted with the senior colleges and the Central Office"
      },
      "many": true
     },
@@ -5569,10 +5574,10 @@
      "path": "/colleges/macaulay/state-aid",
      "summary": "Excelsior Scholarship recipients and dollars",
      "schema": "state-aid-award",
-     "status": "gap",
+     "status": "not-applicable",
      "source": {
       "kind": "none",
-      "note": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college"
+      "note": "Macaulay students enroll through a home senior college, so they're counted there"
      },
      "many": true
     },
@@ -5674,7 +5679,7 @@
    ],
    "counts": {
     "bound": 5,
-    "gap": 5,
+    "not-applicable": 5,
     "design": 2
    }
   },
@@ -5726,10 +5731,10 @@
      "path": "/colleges/central-office/enrollment",
      "summary": "Fall enrollment by type, since 1990",
      "schema": "enrollment-record",
-     "status": "gap",
+     "status": "not-applicable",
      "source": {
       "kind": "none",
-      "note": "CUNY Enrollment Trends by College: Beginning Fall 1990 has no rows for this college"
+      "note": "The Central Office enrolls no students"
      },
      "many": true
     },
@@ -5739,10 +5744,10 @@
      "path": "/colleges/central-office/retention",
      "summary": "Retention and graduation rates by entering cohort",
      "schema": "retention-record",
-     "status": "gap",
+     "status": "not-applicable",
      "source": {
       "kind": "none",
-      "note": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college"
+      "note": "The Central Office enrolls no students"
      },
      "many": true
     },
@@ -5752,10 +5757,10 @@
      "path": "/colleges/central-office/programs",
      "summary": "Registered programs, with CIP codes and enrollment/degree counts",
      "schema": "program",
-     "status": "gap",
+     "status": "not-applicable",
      "source": {
       "kind": "none",
-      "note": "CUNY Programs: Beginning Fall 2008 has no rows for this college"
+      "note": "The Central Office enrolls no students"
      },
      "many": true
     },
@@ -5781,10 +5786,10 @@
      "path": "/colleges/central-office/state-aid",
      "summary": "Excelsior Scholarship recipients and dollars",
      "schema": "state-aid-award",
-     "status": "gap",
+     "status": "not-applicable",
      "source": {
       "kind": "none",
-      "note": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college"
+      "note": "The Central Office enrolls no students"
      },
      "many": true
     },
@@ -5879,8 +5884,9 @@
    ],
    "counts": {
     "partial": 2,
-    "gap": 5,
+    "not-applicable": 4,
     "bound": 3,
+    "gap": 1,
     "design": 2
    }
   }
