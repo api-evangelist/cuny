@@ -11,8 +11,8 @@ Where CUNY Exploration is headed. Status: 🟢 done · 🟡 in progress · ⚪ p
 - ⚪ **Medicine's scholarship**: the School of Medicine has no Academic Works community of its own.
 - ⚪ **The year behind degrees granted**, confirmed against a published total the way Fall 2025 enrollment was.
 
-### 🟡 College news
-Most college sites run WordPress, and the news route is live where posts are public. Five colleges publish news as a custom post type; a read-only check of their post types (30 seconds between requests) runs on 2026-12-22, and its results become news routes.
+### 🟢 College news
+News answers live from the college's own WordPress REST API for 8 colleges and the Central Office, which keeps its news in a custom `news` type. Baruch, BMCC, Hunter and Queens publish no news through WordPress REST (checked 2026-12-22); their news is likely on another system. Next: find it, or an RSS feed, for those four.
 
 ### 🟡 Stories
 Two stories a weekday from the [story queue](https://github.com/api-evangelist/cuny/blob/main/STORIES.md), each re-measured from the live data the morning it's drafted. Next: CUNY enrollment since 1990 by college (Dec 23), and a first look at all 25 units side by side from the Student Data Book.

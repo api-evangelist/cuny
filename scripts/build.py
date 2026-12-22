@@ -174,6 +174,10 @@ GAPNOTE = {**{(s_, "headcount"): SHARED_GC for s_ in ("journalism", "public-heal
            ("medicine", "headcount"): SHARED_GC.replace("IPEDS id 190576 with the Graduate Center", "IPEDS id 190567 with City College").replace("inside the Graduate Center's", "inside City College's")}
 
 
+WPT_RAW = json.load(open("data/wp-types.json")) if os.path.exists("data/wp-types.json") else {}
+WPT, WPT_DATE = WPT_RAW.get("colleges", {}), (WPT_RAW.get("checked") or "")[:10]
+
+
 def ops_for(c):
     pr = P.get(c["slug"], {})
     od = pr.get("opendata", {})
@@ -218,7 +222,18 @@ def ops_for(c):
     else:
         add("listScholarship", "get", f"/colleges/{S}/scholarship", "Works in the college's Academic Works community", "scholarship-record", "gap",
             {"kind": "none", "note": "No Academic Works community of its own"})
-    if wp and not wp.get("posts"):
+    wt = {t["type"]: t for t in WPT.get(S, {}).get("types", [])}
+    if wp and not wp.get("posts") and (wt.get("news") or {}).get("total"):
+        t = wt["news"]
+        add("listNews", "get", f"/colleges/{S}/news", "Latest news posts from the college website", "news-post", "bound",
+            {"kind": "wordpress", "url": wp["url"].rstrip("/") + f"/wp/v2/{t['restBase']}", "params": {"per_page": 10, "_fields": "id,date,title,link,excerpt"},
+             "rows": t["total"], "note": f"News is the custom post type '{t['type']}' ({t['total']:,} items; checked {WPT_DATE}), not WordPress posts"})
+    elif wp and not wp.get("posts") and S in WPT:
+        others = ", ".join(f"{t['name'] or t['type']} ({t['total']})" for t in wt.values() if t.get("total") and not t["type"].startswith(("tribe_rsvp", "tec_", "wpb_", "aam_", "ppwp")))
+        add("listNews", "get", f"/colleges/{S}/news", "Latest news posts from the college website", "news-post", "gap",
+            {"kind": "none", "note": f"The college's WordPress REST API publishes no news: posts are empty and no news post type exists (checked {WPT_DATE})."
+                                      + (f" Public types it does publish: {others}." if others else "") + " News is likely on another system"})
+    elif wp and not wp.get("posts"):
         add("listNews", "get", f"/colleges/{S}/news", "Latest news posts from the college website", "news-post", "partial",
             {"kind": "wordpress", "url": wp["url"].rstrip("/") + "/wp/v2/posts", "note": f"WordPress REST answers, but the posts collection returned {'HTTP ' + str(wp.get('postsStatus')) if wp.get('postsStatus') != 200 else 'no posts'}; news is likely a custom post type"})
     elif wp:

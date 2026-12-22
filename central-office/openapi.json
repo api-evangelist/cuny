@@ -580,11 +580,16 @@
     "tags": [
      "CUNY Central Office"
     ],
-    "x-status": "partial",
+    "x-status": "bound",
     "x-source": {
      "kind": "wordpress",
-     "url": "https://cuny.edu/wp-json/wp/v2/posts",
-     "note": "WordPress REST answers, but the posts collection returned no posts; news is likely a custom post type"
+     "url": "https://cuny.edu/wp-json/wp/v2/news",
+     "params": {
+      "per_page": 10,
+      "_fields": "id,date,title,link,excerpt"
+     },
+     "rows": 1622,
+     "note": "News is the custom post type 'news' (1,622 items; checked 2026-12-22), not WordPress posts"
     },
     "parameters": [
      {

@@ -1,0 +1,371 @@
+{
+ "checked": "2026-12-22T08:20",
+ "colleges": {
+  "baruch": {
+   "root": "https://baruch.cuny.edu/wp-json/",
+   "types": [
+    {
+     "type": "ppwp-section",
+     "name": "Section Protection",
+     "restBase": "ppwp-section",
+     "status": 200,
+     "total": 0,
+     "newest": null
+    }
+   ],
+   "typesStatus": 200
+  },
+  "bmcc": {
+   "root": "https://www.bmcc.cuny.edu/wp-json/",
+   "types": [
+    {
+     "type": "presidents_updates",
+     "name": "Updates",
+     "restBase": "presidents_updates",
+     "status": 200,
+     "total": 166,
+     "newest": {
+      "date": "2026-12-21T18:15:21",
+      "title": "Happy Holidays",
+      "link": "https://www.bmcc.cuny.edu/presidents_updates/happy-holidays-4/"
+     }
+    },
+    {
+     "type": "wpb_gutenberg_param",
+     "name": "Gutenberg attrs",
+     "restBase": "wpb_gutenberg_param",
+     "status": 200,
+     "total": 0,
+     "newest": null
+    },
+    {
+     "type": "aam_policy",
+     "name": "Access Policies",
+     "restBase": "aam_policy",
+     "status": 200,
+     "total": 0,
+     "newest": null
+    },
+    {
+     "type": "tribe_rsvp_tickets",
+     "name": "RSVP Tickets",
+     "restBase": "tribe_rsvp_tickets",
+     "status": 200,
+     "total": 2,
+     "newest": {
+      "date": "2019-05-09T13:35:57",
+      "title": "Save your seat",
+      "link": "https://www.bmcc.cuny.edu/?post_type=tribe_rsvp_tickets&p=100004"
+     }
+    },
+    {
+     "type": "tribe_venue",
+     "name": "Locations",
+     "restBase": "tribe_venue",
+     "status": 200,
+     "total": 329,
+     "newest": {
+      "date": "2026-11-03T16:17:30",
+      "title": "Room S-730, 199 Chambers St.",
+      "link": "https://www.bmcc.cuny.edu/location/room-s-730-199-chambers-st/"
+     }
+    },
+    {
+     "type": "tribe_organizer",
+     "name": "Organizers",
+     "restBase": "tribe_organizer",
+     "status": 200,
+     "total": 79,
+     "newest": {
+      "date": "2026-09-02T17:49:17",
+      "title": "LGBTQIA+ Center",
+      "link": "https://www.bmcc.cuny.edu/organizer/lgbtqia-center/"
+     }
+    },
+    {
+     "type": "tribe_events",
+     "name": "Events",
+     "restBase": "tribe_events",
+     "status": 200,
+     "total": 4,
+     "newest": {
+      "date": "2026-12-09T15:42:02",
+      "title": "CPR/AED &#038; First Aid Training for the BMCC Community",
+      "link": "https://www.bmcc.cuny.edu/event/cpr-aed-first-aid-training-for-the-bmcc-community/2027-01-05/"
+     }
+    },
+    {
+     "type": "tec_calendar_embed",
+     "name": "Calendar Embeds",
+     "restBase": "tec_calendar_embed",
+     "status": 200,
+     "total": 0,
+     "newest": null
+    }
+   ],
+   "typesStatus": 200
+  },
+  "hunter": {
+   "root": "https://hunter.cuny.edu/wp-json/",
+   "types": [
+    {
+     "type": "aam_policy",
+     "name": "Access Policies",
+     "restBase": "aam_policy",
+     "status": 200,
+     "total": 1,
+     "newest": {
+      "date": "2025-05-21T06:26:22",
+      "title": "Section Restricted Policy",
+      "link": "https://www.hunter.cuny.edu/aam_policy/section-restricted-policy/"
+     }
+    },
+    {
+     "type": "epkb_post_type_1",
+     "name": "Knowledge Base",
+     "restBase": "epkb_post_type_1",
+     "status": 200,
+     "total": 90,
+     "newest": {
+      "date": "2021-12-07T16:20:10",
+      "title": "Site Templates",
+      "link": "https://www.hunter.cuny.edu/kb/site-templates/"
+     }
+    },
+    {
+     "type": "echo_kb_faq",
+     "name": "Knowledge Base FAQs",
+     "restBase": "echo_kb_faq",
+     "status": 200,
+     "total": 0,
+     "newest": null
+    },
+    {
+     "type": "m-chart",
+     "name": "Charts",
+     "restBase": "m-chart",
+     "status": 200,
+     "total": 18,
+     "newest": {
+      "date": "2025-11-07T12:33:58",
+      "title": "",
+      "link": "https://www.hunter.cuny.edu/?m-chart=theatre-major-credit-chart"
+     }
+    },
+    {
+     "type": "tribe_venue",
+     "name": "Venues",
+     "restBase": "tribe_venue",
+     "status": 200,
+     "total": 177,
+     "newest": {
+      "date": "2026-12-09T14:44:59",
+      "title": "Gruber Lounge",
+      "link": "https://www.hunter.cuny.edu/venue/gruber-lounge/"
+     }
+    },
+    {
+     "type": "tribe_organizer",
+     "name": "Organizers",
+     "restBase": "tribe_organizer",
+     "status": 200,
+     "total": 121,
+     "newest": {
+      "date": "2026-11-10T12:34:41",
+      "title": "Mina Rees Library, CUNY Graduate Center",
+      "link": "https://www.hunter.cuny.edu/organizer/mina-rees-library-cuny-graduate-center/"
+     }
+    },
+    {
+     "type": "tribe_events",
+     "name": "Events",
+     "restBase": "tribe_events",
+     "status": 200,
+     "total": 19,
+     "newest": {
+      "date": "2026-12-10T14:21:30",
+      "title": "2027 Palm Beach Luncheon",
+      "link": "https://www.hunter.cuny.edu/event/2027-palm-beach-luncheon/"
+     }
+    },
+    {
+     "type": "tec_calendar_embed",
+     "name": "Calendar Embeds",
+     "restBase": "tec_calendar_embed",
+     "status": 200,
+     "total": 0,
+     "newest": null
+    }
+   ],
+   "typesStatus": 200
+  },
+  "queens": {
+   "root": "https://qc.cuny.edu/wp-json/",
+   "types": [
+    {
+     "type": "project",
+     "name": "Projects",
+     "restBase": "project",
+     "status": 200,
+     "total": 0,
+     "newest": null
+    }
+   ],
+   "typesStatus": 200
+  },
+  "central-office": {
+   "root": "https://cuny.edu/wp-json/",
+   "types": [
+    {
+     "type": "global_program",
+     "name": "Global Programs",
+     "restBase": "global-programs",
+     "status": 200,
+     "total": 218,
+     "newest": {
+      "date": "2026-12-15T16:23:54",
+      "title": "University College of Dublin",
+      "link": "https://www.cuny.edu/global-programs/621027/"
+     }
+    },
+    {
+     "type": "schools",
+     "name": "Schools",
+     "restBase": "schools",
+     "status": 200,
+     "total": 26,
+     "newest": {
+      "date": "2025-07-08T12:49:21",
+      "title": "CUNY School of Medicine",
+      "link": "https://www.cuny.edu/schools/cuny-school-of-medicine/"
+     }
+    },
+    {
+     "type": "fellowships",
+     "name": "Fellowships",
+     "restBase": "fellowships",
+     "status": 200,
+     "total": 136,
+     "newest": {
+      "date": "2020-08-19T12:29:08",
+      "title": "Women&#8217;s Forum of New York Educational Fund",
+      "link": "https://www.cuny.edu/fellowships/womens-forum-of-new-york-educational-fund/"
+     }
+    },
+    {
+     "type": "404",
+     "name": "404 Content",
+     "restBase": "404",
+     "status": 200,
+     "total": 9,
+     "newest": {
+      "date": "2021-11-01T10:43:18",
+      "title": "Tech Resources &#038; Help Desks",
+      "link": "https://www.cuny.edu/404/tech-resources-help-desks/"
+     }
+    },
+    {
+     "type": "iconic_faculty",
+     "name": "Iconic Faculty",
+     "restBase": "iconic_faculty",
+     "status": 200,
+     "total": 144,
+     "newest": {
+      "date": "2026-12-04T10:20:28",
+      "title": "Cindi Katz",
+      "link": "https://www.cuny.edu/iconic_faculty/cindi-katz/"
+     }
+    },
+    {
+     "type": "letters",
+     "name": "Letters",
+     "restBase": "letters",
+     "status": 200,
+     "total": 58,
+     "newest": {
+      "date": "2025-10-28T12:30:16",
+      "title": "10/28/25 &#8211; Join me tomorrow &#8211; 2025 State of the University",
+      "link": "https://www.cuny.edu/letters/join-me-tomorrow-2025-state-of-the-university/"
+     }
+    },
+    {
+     "type": "nominee",
+     "name": "Nominees",
+     "restBase": "nominee",
+     "status": 200,
+     "total": 100,
+     "newest": {
+      "date": "2025-11-17T18:07:29",
+      "title": "Monique A. Francis",
+      "link": "https://www.cuny.edu/about/administration/offices/communications-marketing/alumni-network/50under50/monique-francis/"
+     }
+    },
+    {
+     "type": "student-stories",
+     "name": "Student Stories",
+     "restBase": "student-stories",
+     "status": 200,
+     "total": 48,
+     "newest": {
+      "date": "2026-06-23T11:32:22",
+      "title": "Ayesha Akter \u201926 Pursues Sports Law After a Journey Defined by Advocacy and Resilience",
+      "link": "https://www.cuny.edu/student-stories/ayesha-akter/"
+     }
+    },
+    {
+     "type": "bres_fellows",
+     "name": "BRES Fellows",
+     "restBase": "bres_fellows",
+     "status": 200,
+     "total": 73,
+     "newest": {
+      "date": "2025-07-14T13:35:03",
+      "title": "Justin Williams",
+      "link": "https://www.cuny.edu/bres_fellows/justin-williams/"
+     }
+    },
+    {
+     "type": "blogs",
+     "name": "Blogs",
+     "restBase": "blogs",
+     "status": 200,
+     "total": 35,
+     "newest": {
+      "date": "2026-11-03T11:24:45",
+      "title": "How Great Online Courses Are Built: An Instructional Designer Explains",
+      "link": "https://www.cuny.edu/blog/what-is-instructional-design/"
+     }
+    },
+    {
+     "type": "podcast",
+     "name": "Podcasts",
+     "restBase": "podcast",
+     "status": 200,
+     "total": 0,
+     "newest": null
+    },
+    {
+     "type": "wpb_gutenberg_param",
+     "name": "Gutenberg attrs",
+     "restBase": "wpb_gutenberg_param",
+     "status": 200,
+     "total": 0,
+     "newest": null
+    },
+    {
+     "type": "news",
+     "name": "News",
+     "restBase": "news",
+     "status": 200,
+     "total": 1622,
+     "newest": {
+      "date": "2026-12-16T16:08:04",
+      "title": "CUNY Celebrates 20th Annual White Coat Ceremony for Physician Assistants at York College",
+      "link": "https://www.cuny.edu/news/cuny-celebrates-20th-annual-white-coat-ceremony-for-physician-assistants-at-york-college/"
+     }
+    }
+   ],
+   "typesStatus": 200
+  }
+ }
+}

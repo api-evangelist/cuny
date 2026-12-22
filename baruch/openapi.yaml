@@ -366,11 +366,10 @@ paths:
       summary: Latest news posts from the college website
       tags:
       - Baruch College
-      x-status: partial
+      x-status: gap
       x-source:
-        kind: wordpress
-        url: https://baruch.cuny.edu/wp-json/wp/v2/posts
-        note: WordPress REST answers, but the posts collection returned no posts; news is likely a custom post type
+        kind: none
+        note: 'The college''s WordPress REST API publishes no news: posts are empty and no news post type exists (checked 2026-12-22). News is likely on another system'
       parameters:
       - name: limit
         in: query

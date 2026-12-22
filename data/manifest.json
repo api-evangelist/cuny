@@ -166,11 +166,10 @@
      "path": "/colleges/baruch/news",
      "summary": "Latest news posts from the college website",
      "schema": "news-post",
-     "status": "partial",
+     "status": "gap",
      "source": {
-      "kind": "wordpress",
-      "url": "https://baruch.cuny.edu/wp-json/wp/v2/posts",
-      "note": "WordPress REST answers, but the posts collection returned no posts; news is likely a custom post type"
+      "kind": "none",
+      "note": "The college's WordPress REST API publishes no news: posts are empty and no news post type exists (checked 2026-12-22). News is likely on another system"
      },
      "many": true
     },
@@ -254,7 +253,7 @@
    ],
    "counts": {
     "bound": 11,
-    "partial": 1,
+    "gap": 1,
     "design": 2
    }
   },
@@ -935,11 +934,10 @@
      "path": "/colleges/hunter/news",
      "summary": "Latest news posts from the college website",
      "schema": "news-post",
-     "status": "partial",
+     "status": "gap",
      "source": {
-      "kind": "wordpress",
-      "url": "https://hunter.cuny.edu/wp-json/wp/v2/posts",
-      "note": "WordPress REST answers, but the posts collection returned no posts; news is likely a custom post type"
+      "kind": "none",
+      "note": "The college's WordPress REST API publishes no news: posts are empty and no news post type exists (checked 2026-12-22). Public types it does publish: Knowledge Base (90), Charts (18), Venues (177), Organizers (121), Events (19). News is likely on another system"
      },
      "many": true
     },
@@ -1023,7 +1021,7 @@
    ],
    "counts": {
     "bound": 11,
-    "partial": 1,
+    "gap": 1,
     "design": 2
    }
   },
@@ -1705,11 +1703,10 @@
      "path": "/colleges/queens/news",
      "summary": "Latest news posts from the college website",
      "schema": "news-post",
-     "status": "partial",
+     "status": "gap",
      "source": {
-      "kind": "wordpress",
-      "url": "https://qc.cuny.edu/wp-json/wp/v2/posts",
-      "note": "WordPress REST answers, but the posts collection returned no posts; news is likely a custom post type"
+      "kind": "none",
+      "note": "The college's WordPress REST API publishes no news: posts are empty and no news post type exists (checked 2026-12-22). News is likely on another system"
      },
      "many": true
     },
@@ -1793,7 +1790,7 @@
    ],
    "counts": {
     "bound": 11,
-    "partial": 1,
+    "gap": 1,
     "design": 2
    }
   },
@@ -2988,11 +2985,10 @@
      "path": "/colleges/bmcc/news",
      "summary": "Latest news posts from the college website",
      "schema": "news-post",
-     "status": "partial",
+     "status": "gap",
      "source": {
-      "kind": "wordpress",
-      "url": "https://www.bmcc.cuny.edu/wp-json/wp/v2/posts",
-      "note": "WordPress REST answers, but the posts collection returned no posts; news is likely a custom post type"
+      "kind": "none",
+      "note": "The college's WordPress REST API publishes no news: posts are empty and no news post type exists (checked 2026-12-22). Public types it does publish: Updates (166), Locations (329), Organizers (79), Events (4). News is likely on another system"
      },
      "many": true
     },
@@ -3076,7 +3072,7 @@
    ],
    "counts": {
     "bound": 11,
-    "partial": 1,
+    "gap": 1,
     "design": 2
    }
   },
@@ -6710,11 +6706,16 @@
      "path": "/colleges/central-office/news",
      "summary": "Latest news posts from the college website",
      "schema": "news-post",
-     "status": "partial",
+     "status": "bound",
      "source": {
       "kind": "wordpress",
-      "url": "https://cuny.edu/wp-json/wp/v2/posts",
-      "note": "WordPress REST answers, but the posts collection returned no posts; news is likely a custom post type"
+      "url": "https://cuny.edu/wp-json/wp/v2/news",
+      "params": {
+       "per_page": 10,
+       "_fields": "id,date,title,link,excerpt"
+      },
+      "rows": 1622,
+      "note": "News is the custom post type 'news' (1,622 items; checked 2026-12-22), not WordPress posts"
      },
      "many": true
     },
@@ -6785,9 +6786,9 @@
     }
    ],
    "counts": {
-    "partial": 2,
+    "partial": 1,
     "not-applicable": 6,
-    "bound": 3,
+    "bound": 4,
     "gap": 1,
     "design": 2
    }

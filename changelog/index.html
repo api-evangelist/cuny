@@ -61,6 +61,15 @@ Names</a></li>
 </ul>
 <h3 id="changed">Changed</h3>
 <ul>
+<li><strong>College news, resolved for the last five.</strong> A
+read-only check of each site's WordPress post types (one request every
+30 seconds) found that the Central Office keeps its news in a custom
+<code>news</code> type: 1,622 items, newest December 16.
+<code>/colleges/central-office/news</code> now calls it. Baruch, BMCC,
+Hunter and Queens publish no news through WordPress REST at all (BMCC's
+president's updates and both colleges' event calendars are the closest),
+so their news operations are now gaps with that reason, not partials.
+Results: <code>data/wp-types.json</code>.</li>
 <li><strong>The five employee gaps now say why.</strong> OAREDA's six
 public dashboards (Student Data Book, Registered Programs Inventory,
 Fast Facts, HEOA Report, Wage Dashboard, Student Experience Survey)
