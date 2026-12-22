@@ -29,6 +29,9 @@ Then add it to your MCP client (Claude Desktop, Claude Code, Cursor, VS Code):
 | `get_excelsior_awards` | Excelsior Scholarship recipients and dollars. |
 | `find_research_datasets` | DataCite datasets with a CUNY-affiliated creator, for one college or all of CUNY. |
 | `find_scholarship` | Academic Works: articles, dissertations, theses, student newspapers, minutes, syllabi. |
+| `get_enrollment_by_level` | Students enrolled by degree level, one college or all of CUNY, graduate schools included (OAREDA Student Data Book). |
+| `get_degrees` | Degrees granted by award level, one college or all of CUNY (OAREDA). |
+| `get_retention_cohorts` | CUNY-wide retention, persistence and graduation of first-time freshmen by fall cohort since 2010 (OAREDA). |
 
 Colleges can be named any way an agent is likely to say them: `hunter`, `Hunter College`, `CCNY`, `CUNY City College`, `BMCC`, `John Jay`. When a college has no data for a tool, the answer says why (the graduate schools, for example, aren't in the State's retention dataset).
 

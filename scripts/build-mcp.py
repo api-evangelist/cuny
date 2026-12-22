@@ -8,7 +8,7 @@ NYC = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ROOT.parent / "nyc")
 M = json.load(open(ROOT / "data/manifest.json"))
 B = json.load(open(NYC / "data/bindings-cuny.json"))["operations"]
 live = {b["path"] for b in B}
-RES = ["enrollment", "retention", "programs", "employees", "state-aid", "research-datasets", "scholarship"]
+RES = ["enrollment", "retention", "programs", "employees", "state-aid", "research-datasets", "scholarship", "enrollment-by-level", "degrees-granted"]
 cols = []
 for c in M["colleges"]:
     names = {c["name"], c["slug"], c["host"]}

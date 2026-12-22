@@ -89,6 +89,15 @@ const TOOLS = [
     inputSchema: { type: "object", properties: { college: { ...COLLEGE, description: COLLEGE.description + " Omit for all of CUNY." },
       year: { type: "string" }, type: { type: "string", description: "e.g. article, doctoral_dissertation, thesis, newspaper, minutes, syllabus" },
       collection: { type: "string", description: "Academic Works collection code" }, ...PAGE } } },
+  { name: "get_enrollment_by_level", description: "Students enrolled by degree level (certificate through doctoral and first-professional), for one college or all of CUNY. Covers the graduate and professional schools. From OAREDA's Student Data Book, weekly snapshot; the export doesn't state the term, so check 'retrieved'. Rows with level or sector 'All' are totals.",
+    inputSchema: { type: "object", properties: { college: { ...COLLEGE, description: COLLEGE.description + " Omit, or use 'cuny', for every college plus the CUNY total." },
+      level: { type: "string", description: "e.g. Baccalaureate, Associate, Master's, Doctoral, First-professional, All" }, sector: { type: "string", description: "Senior, Community or All" }, ...PAGE } } },
+  { name: "get_degrees", description: "Degrees granted by award level, for one college or all of CUNY. From OAREDA's Student Data Book, weekly snapshot; the export doesn't state the year, so check 'retrieved'. Rows with level or sector 'All' are totals.",
+    inputSchema: { type: "object", properties: { college: { ...COLLEGE, description: COLLEGE.description + " Omit, or use 'cuny', for every college plus the CUNY total." },
+      level: { type: "string", description: "e.g. Baccalaureate, Associate, Master's, Doctoral, First-professional, All" }, sector: { type: "string", description: "Senior, Community or All" }, ...PAGE } } },
+  { name: "get_retention_cohorts", description: "University-wide retention, persistence and graduation rates (percent) of first-time freshmen by fall cohort since 2010, from OAREDA's Student Data Book. CUNY-wide only; for one college use get_retention.",
+    inputSchema: { type: "object", properties: { cohort: { type: "string", description: "Fall cohort year, e.g. 2018" }, outcome: { type: "string", description: "Retention, Persistence or Graduation" },
+      yearsFromEntry: { type: "string", description: "e.g. '1 Semester', '4 Year', '6 Year'" }, ...PAGE } } },
 ];
 
 function needCollege(q, res) {
@@ -129,6 +138,16 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
     }
     return out(await call(`/${res}`, { ...filters, ...page }));
   }
+  if (name === "get_enrollment_by_level" || name === "get_degrees") {
+    const res = name === "get_degrees" ? "degrees-granted" : "enrollment-by-level";
+    const filters = { level: a.level, sector: a.sector };
+    if (a.college && String(a.college).toLowerCase() !== "cuny") {
+      const r = needCollege(a.college, res); if (r.error) return out(r);
+      return out(await call(`/colleges/${r.college.slug}/${res}`, { ...filters, ...page }));
+    }
+    return out(await call(`/${res}`, { ...filters, college: a.college ? "cuny" : undefined, ...page }));
+  }
+  if (name === "get_retention_cohorts") return out(await call("/retention-cohorts", { cohort: a.cohort, outcome: a.outcome, yearsFromEntry: a.yearsFromEntry, ...page }));
   return out({ error: `Unknown tool ${name}` });
 });
 
