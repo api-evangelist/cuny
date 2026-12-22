@@ -12,7 +12,7 @@
  "servers": [
   {
    "url": "https://api.nyc.apievangelist.com/cuny",
-   "description": "Live for every operation bound to NY Open Data (x-source kind soda), from a weekly mirror. Others: call x-source directly."
+   "description": "Live for every operation bound to NY Open Data (x-source kind soda) or to a snapshot this site publishes (kind fruit: DataCite, Academic Works), from a weekly mirror. Others: call x-source directly."
   }
  ],
  "security": [
@@ -523,13 +523,12 @@
     ],
     "x-status": "bound",
     "x-source": {
-     "kind": "oai-pmh",
-     "url": "https://academicworks.cuny.edu/do/oai/",
-     "params": {
-      "verb": "ListRecords",
-      "metadataPrefix": "oai_dc",
-      "set": "publication:ho"
-     }
+     "kind": "fruit",
+     "dataset": "fruit.cuny.cuny-academic-works-records",
+     "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+     "where": "college = 'hostos'",
+     "rows": 320,
+     "note": "Academic Works OAI-PMH (set publication:ho), snapshotted by scripts/academicworks.py"
     },
     "parameters": [
      {

@@ -9,7 +9,8 @@ info:
     url: https://creativecommons.org/licenses/by-nc-sa/4.0/
 servers:
 - url: https://api.nyc.apievangelist.com/cuny
-  description: 'Live for every operation bound to NY Open Data (x-source kind soda), from a weekly mirror. Others: call x-source directly.'
+  description: 'Live for every operation bound to NY Open Data (x-source kind soda) or to a snapshot this site publishes (kind fruit: DataCite, Academic Works), from a weekly mirror. Others: call x-source
+    directly.'
 security:
 - apiKey: []
 components:
@@ -313,12 +314,12 @@ paths:
       - Craig Newmark Graduate School of Journalism
       x-status: bound
       x-source:
-        kind: oai-pmh
-        url: https://academicworks.cuny.edu/do/oai/
-        params:
-          verb: ListRecords
-          metadataPrefix: oai_dc
-          set: publication:gj
+        kind: fruit
+        dataset: fruit.cuny.cuny-academic-works-records
+        url: https://cuny.apievangelist.com/data/academic-works.csv
+        where: college = 'journalism'
+        rows: 865
+        note: Academic Works OAI-PMH (set publication:gj), snapshotted by scripts/academicworks.py
       parameters:
       - name: limit
         in: query

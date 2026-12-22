@@ -151,13 +151,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:bb"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'baruch'",
+      "rows": 4063,
+      "note": "Academic Works OAI-PMH (set publication:bb), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },
@@ -375,13 +374,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:bc"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'brooklyn'",
+      "rows": 2437,
+      "note": "Academic Works OAI-PMH (set publication:bc), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },
@@ -598,13 +596,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:cc"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'ccny'",
+      "rows": 3731,
+      "note": "Academic Works OAI-PMH (set publication:cc), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },
@@ -821,13 +818,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:hc"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'hunter'",
+      "rows": 2700,
+      "note": "Academic Works OAI-PMH (set publication:hc), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },
@@ -1046,13 +1042,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:jj"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'john-jay'",
+      "rows": 1208,
+      "note": "Academic Works OAI-PMH (set publication:jj), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },
@@ -1269,13 +1264,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:le"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'lehman'",
+      "rows": 536,
+      "note": "Academic Works OAI-PMH (set publication:le), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },
@@ -1492,13 +1486,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:qc"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'queens'",
+      "rows": 972,
+      "note": "Academic Works OAI-PMH (set publication:qc), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },
@@ -1716,13 +1709,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:yc"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'york'",
+      "rows": 277,
+      "note": "Academic Works OAI-PMH (set publication:yc), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },
@@ -1939,13 +1931,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:me"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'medgar-evers'",
+      "rows": 65,
+      "note": "Academic Works OAI-PMH (set publication:me), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },
@@ -2163,13 +2154,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:ny"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'city-tech'",
+      "rows": 1533,
+      "note": "Academic Works OAI-PMH (set publication:ny), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },
@@ -2386,13 +2376,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:si"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'csi'",
+      "rows": 456,
+      "note": "Academic Works OAI-PMH (set publication:si), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },
@@ -2610,13 +2599,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:bm"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'bmcc'",
+      "rows": 345,
+      "note": "Academic Works OAI-PMH (set publication:bm), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },
@@ -2835,13 +2823,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:bx"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'bronx-cc'",
+      "rows": 2403,
+      "note": "Academic Works OAI-PMH (set publication:bx), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },
@@ -3058,13 +3045,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:nc"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'guttman'",
+      "rows": 204,
+      "note": "Academic Works OAI-PMH (set publication:nc), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },
@@ -3278,13 +3264,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:ho"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'hostos'",
+      "rows": 320,
+      "note": "Academic Works OAI-PMH (set publication:ho), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },
@@ -3498,13 +3483,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:kb"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'kingsborough'",
+      "rows": 463,
+      "note": "Academic Works OAI-PMH (set publication:kb), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },
@@ -3722,13 +3706,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:lg"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'laguardia'",
+      "rows": 643,
+      "note": "Academic Works OAI-PMH (set publication:lg), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },
@@ -3946,13 +3929,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:qb"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'queensborough'",
+      "rows": 320,
+      "note": "Academic Works OAI-PMH (set publication:qb), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },
@@ -4167,13 +4149,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:gc"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'graduate-center'",
+      "rows": 9329,
+      "note": "Academic Works OAI-PMH (set publication:gc), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },
@@ -4384,13 +4365,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:cl"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'law'",
+      "rows": 327,
+      "note": "Academic Works OAI-PMH (set publication:cl), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },
@@ -4596,13 +4576,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:gj"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'journalism'",
+      "rows": 865,
+      "note": "Academic Works OAI-PMH (set publication:gj), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },
@@ -4804,13 +4783,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:sph"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'public-health'",
+      "rows": 304,
+      "note": "Academic Works OAI-PMH (set publication:sph), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },
@@ -5020,13 +4998,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:sps"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'sps'",
+      "rows": 45,
+      "note": "Academic Works OAI-PMH (set publication:sps), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },
@@ -5231,13 +5208,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:slu"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'labor-urban'",
+      "rows": 25,
+      "note": "Academic Works OAI-PMH (set publication:slu), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },
@@ -5626,13 +5602,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:mhc"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'macaulay'",
+      "rows": 5,
+      "note": "Academic Works OAI-PMH (set publication:mhc), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },
@@ -5839,13 +5814,12 @@
      "schema": "scholarship-record",
      "status": "bound",
      "source": {
-      "kind": "oai-pmh",
-      "url": "https://academicworks.cuny.edu/do/oai/",
-      "params": {
-       "verb": "ListRecords",
-       "metadataPrefix": "oai_dc",
-       "set": "publication:al"
-      }
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-academic-works-records",
+      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
+      "where": "college = 'central-office'",
+      "rows": 861,
+      "note": "Academic Works OAI-PMH (set publication:al), snapshotted by scripts/academicworks.py"
      },
      "many": true
     },

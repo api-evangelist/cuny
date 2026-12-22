@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://cuny.apievangelist.com/commons/scholarship-record.json",
   "title": "Scholarship record",
-  "description": "A work in CUNY Academic Works (article, thesis, dissertation, report, archival item), from OAI-PMH Dublin Core.",
+  "description": "A work in CUNY Academic Works (article, thesis, dissertation, report, archival item), from OAI-PMH Dublin Core. college is the college community it sits in; cuny means a university-wide collection.",
   "type": "object",
   "properties": {
     "identifier": {
@@ -12,23 +12,59 @@
       "type": "string"
     },
     "creators": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
+      "type": "string",
+      "description": "Semicolon-separated"
     },
     "date": {
+      "type": "string"
+    },
+    "year": {
       "type": "string"
     },
     "type": {
       "type": "string"
     },
-    "set": {
+    "college": {
+      "type": "string"
+    },
+    "collection": {
+      "type": "string"
+    },
+    "collectionName": {
+      "type": "string"
+    },
+    "subjects": {
       "type": "string"
     },
     "url": {
       "type": "string",
       "format": "uri"
+    },
+    "pdf": {
+      "type": "string"
+    },
+    "datestamp": {
+      "type": "string"
+    }
+  },
+  "x-source": {
+    "kind": "oai-pmh",
+    "url": "https://academicworks.cuny.edu/do/oai/",
+    "snapshot": "https://cuny.apievangelist.com/data/academic-works.csv",
+    "map": {
+      "identifier": "identifier",
+      "title": "title",
+      "creators": "creators",
+      "date": "date",
+      "year": "year",
+      "type": "type",
+      "college": "college",
+      "collection": "collection",
+      "collectionName": "collectionname",
+      "subjects": "subjects",
+      "url": "url",
+      "pdf": "pdf",
+      "datestamp": "datestamp"
     }
   }
 }

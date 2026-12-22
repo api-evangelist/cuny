@@ -9,7 +9,8 @@ info:
     url: https://creativecommons.org/licenses/by-nc-sa/4.0/
 servers:
 - url: https://api.nyc.apievangelist.com/cuny
-  description: 'Live for every operation bound to NY Open Data (x-source kind soda), from a weekly mirror. Others: call x-source directly.'
+  description: 'Live for every operation bound to NY Open Data (x-source kind soda) or to a snapshot this site publishes (kind fruit: DataCite, Academic Works), from a weekly mirror. Others: call x-source
+    directly.'
 security:
 - apiKey: []
 components:
@@ -322,12 +323,12 @@ paths:
       - New York City College of Technology
       x-status: bound
       x-source:
-        kind: oai-pmh
-        url: https://academicworks.cuny.edu/do/oai/
-        params:
-          verb: ListRecords
-          metadataPrefix: oai_dc
-          set: publication:ny
+        kind: fruit
+        dataset: fruit.cuny.cuny-academic-works-records
+        url: https://cuny.apievangelist.com/data/academic-works.csv
+        where: college = 'city-tech'
+        rows: 1533
+        note: Academic Works OAI-PMH (set publication:ny), snapshotted by scripts/academicworks.py
       parameters:
       - name: limit
         in: query
