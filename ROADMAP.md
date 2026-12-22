@@ -1,0 +1,31 @@
+# Roadmap
+
+Where CUNY Exploration is headed. Status: 🟢 done · 🟡 in progress · ⚪ planned · ⏸ paused. What already shipped is in the [changelog](/changelog/).
+
+## Now
+
+### 🟡 Close the remaining gaps
+34 operations have no public source yet. Nine are real administrative gaps; the rest are system-wide (course catalogs, applications) and wait on CUNYfirst.
+- 🟡 **Employee counts** for Journalism, Public Health, Professional Studies, Labor and Urban Studies and Medicine: checking OAREDA's other public workbooks.
+- ⚪ **Retention** for Professional Studies, and **Excelsior awards** for Professional Studies and Labor and Urban Studies.
+- ⚪ **Medicine's scholarship**: the School of Medicine has no Academic Works community of its own.
+- ⚪ **The year behind degrees granted**, confirmed against a published total the way Fall 2025 enrollment was.
+
+### 🟡 College news
+Most college sites run WordPress, and the news route is live where posts are public. Five colleges publish news as a custom post type; a read-only check of their post types (30 seconds between requests) runs on 2026-12-22, and its results become news routes.
+
+### 🟡 Stories
+Two stories a weekday from the [story queue](https://github.com/api-evangelist/cuny/blob/main/STORIES.md), each re-measured from the live data the morning it's drafted. Next: CUNY enrollment since 1990 by college (Dec 23), and a first look at all 25 units side by side from the Student Data Book.
+
+## Next
+
+- ⚪ **More of OAREDA's public dashboards**: the Registered Program Inventory, Fast Facts, the HEOA disclosure report and the wage dashboard, assessed for routes the way the Student Data Book was.
+- ⚪ **Research center APIs**: the centers that already publish data for people, ranked on the [research data](/research/) page by how little work each needs.
+- ⚪ **A CUNY address for the API**: `api.cuny.apievangelist.com` alongside the NYC path.
+- ⏸ **The MCP server on npm and the MCP registry**, as `@apicommons/cuny-mcp` / `com.apievangelist/cuny-mcp`. Built and tested; publishing is paused.
+- ⚪ **NY-uHMT**: the pilot's API binds to the network's data only with the network's agreement.
+
+## Not planned
+
+- **Anything that needs a sign-in.** Every source here is public, read-only, and fetched at the pace its host asks for.
+- **Opinions on CUNY policy or budgets.** The stories describe the data and how it's published.

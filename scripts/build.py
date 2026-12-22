@@ -10,7 +10,7 @@ and university-wide:
   data/manifest.json    — everything the pages read
 Run after scripts/probe.py.  python3 scripts/build.py
 """
-import json, os, html, datetime, subprocess, collections, pathlib, yaml
+import re, json, os, html, datetime, subprocess, collections, pathlib, yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 os.chdir(ROOT)
@@ -313,11 +313,11 @@ json.dump(manifest, open("data/manifest.json", "w"), indent=1)
 
 # ---------------------------------------------------------------- page chrome
 def nav():
-    return f"""<div class="nav"><div class="wrap" style="display:flex;align-items:center;gap:18px;height:58px;flex-wrap:wrap">
+    return f"""<div class="nav"><div class="wrap" style="display:flex;align-items:center;gap:14px;height:58px;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto">
 <a class="brand" href="/"><span class="dot"></span>CUNY Exploration</a>
 <a class="link" href="/#colleges">Colleges</a><a class="link" href="/api/">API</a><a class="link" href="/inventory/">API inventory</a>
 <a class="link" href="/research/">Research data</a><a class="link" href="/pilots/ny-uhmt/">Pilot</a><a class="link" href="/commons/">Commons</a>
-<a class="link" href="/skills/">Skills</a><a class="link" href="/blog/">Blog</a>
+<a class="link" href="/skills/">Skills</a><a class="link" href="/blog/">Blog</a><a class="link" href="/roadmap/">Roadmap</a><a class="link" href="/changelog/">Changelog</a>
 <span style="flex:1"></span><a class="link ghost" href="{NYC}/">NYC Exploration ↗</a></div></div>"""
 
 
@@ -325,7 +325,7 @@ def footer():
     return f"""<footer><div class="wrap">A sister site to <a href="{NYC}/">NYC Exploration</a>, where CUNY is one of the
 city's agencies (<a href="{NYC}/cuny/">its NYC page</a>). The method for turning research into APIs is the
 <a href="{PLAYBOOK}/">APIs for Academic Research</a> playbook. By <a href="https://apievangelist.com">API Evangelist</a>.
-Content CC BY-NC-SA 4.0. Not affiliated with or endorsed by CUNY. <a href="https://github.com/api-evangelist/cuny">Repository</a>.</div></footer>"""
+Content CC BY-NC-SA 4.0. Not affiliated with or endorsed by CUNY. <a href="/roadmap/">Roadmap</a> · <a href="/changelog/">Changelog</a> · <a href="https://github.com/api-evangelist/cuny">Repository</a>.</div></footer>"""
 
 
 def page(title, desc, body, path, extra_head=""):
@@ -554,9 +554,11 @@ open("commons/index.html", "w").write(page("Commons · CUNY Exploration", "The s
 
 # ---------------------------------------------------------------- doc pages
 for src, path, title, desc in [("docs/cuny-api-inventory.md", "inventory", "CUNY API Inventory", "What CUNY already publishes as APIs, across its colleges, research centers and shared systems."),
+                               ("CHANGELOG.md", "changelog", "Changelog", "Everything that has shipped on CUNY Exploration, newest first."),
+                               ("ROADMAP.md", "roadmap", "Roadmap", "Where CUNY Exploration is headed: what's in progress, what's next, and what isn't planned."),
                                ("docs/cuny-research-data-candidates.md", "research", "CUNY Research Data Ready for an API", "CUNY research datasets already published for people, ranked by how little work it would take to make each an API.")]:
     os.makedirs(path, exist_ok=True)
-    b = f'<div class="dhead"><div class="wrap"><h1>{title}</h1><p class="lead muted">{desc}</p></div></div><section class="plain"><div class="wrap md">{md(src)}</div></section>'
+    b = f'<div class="dhead"><div class="wrap" style="max-width:860px"><h1>{title}</h1><p class="lead muted">{desc}</p></div></div><section class="plain"><div class="wrap md" style="max-width:860px">{re.sub(r"^<h1[^>]*>.*?</h1>\s*", "", md(src), count=1, flags=re.S)}</div></section>'
     b = b.replace('href="/cuny-api-inventory/"', 'href="/inventory/"').replace('href="/cuny-research-data-candidates/"', 'href="/research/"').replace('href="/"', f'href="{PLAYBOOK}/"')
     open(f"{path}/index.html", "w").write(page(f"{title} · CUNY Exploration", desc, b, f"/{path}/"))
 
@@ -657,7 +659,7 @@ curl -H "x-api-key: $KEY" "{API}/enrollment-by-level?college=cuny&amp;level=All"
 os.makedirs("api", exist_ok=True)
 open("api/index.html", "w").write(page("The CUNY API · CUNY Exploration", "Read-only CUNY data, live: enrollment, retention, programs, employees, Excelsior awards, research datasets and Academic Works for every college, with a free key.", abody, "/api/"))
 
-urls = ["/", "/api/", "/inventory/", "/research/", "/pilots/ny-uhmt/", "/commons/", "/skills/", "/blog/"] + [f"/{c['slug']}/" for c in manifest["colleges"]] + [f"/blog/{p['slug']}/" for p in posts]
+urls = ["/", "/api/", "/inventory/", "/research/", "/pilots/ny-uhmt/", "/commons/", "/skills/", "/blog/", "/roadmap/", "/changelog/"] + [f"/{c['slug']}/" for c in manifest["colleges"]] + [f"/blog/{p['slug']}/" for p in posts]
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>" for u in urls) + "</urlset>")
 open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 open("llms.txt", "w").write(f"# CUNY Exploration\n\n> A design-first API for each CUNY college and school, bound to the public sources CUNY already publishes (NY Open Data, Academic Works OAI-PMH, WordPress REST), with shared JSON Schemas and Agent Skills. Sister site to {NYC}.\n\n## Data\n- [Manifest]({SITE}/data/manifest.json): every college, its keys and its operations with sources\n- [Commons]({SITE}/commons/): shared schemas\n\n## Skills\n" + "".join(f"- [{t}]({SITE}/skills/{s}/SKILL.md)\n" for s, t, _, _ in SKILLS) + "\n## APIs\n" + "".join(f"- [{c['name']}]({SITE}/{c['slug']}/openapi.yaml)\n" for c in manifest["colleges"]))

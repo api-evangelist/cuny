@@ -1,0 +1,36 @@
+# Changelog
+
+All notable work on CUNY Exploration, newest first. Dates are absolute. Every entry links to what shipped; the full history is the [commit log](https://github.com/api-evangelist/cuny/commits/main). Where this is headed is on the [roadmap](/roadmap/).
+
+## 2026-12-22: The OAREDA Student Data Book, blog images, and a tighter API page
+
+### Added
+- **OAREDA's Student Data Book, live.** CUNY's Office of Applied Research, Evaluation and Data Analytics publishes its Student Data Book on its own Tableau Server (insights.cuny.edu, guest access), and each view downloads as CSV. Three views are now snapshotted weekly by `scripts/oareda.py`, one request every 30 seconds, and served as 53 new routes:
+  - `/colleges/{college}/enrollment-by-level` and `/colleges/{college}/degrees-granted` for 25 colleges, including Law, Journalism, Public Health, Medicine and the Graduate Center, which the State datasets leave out.
+  - `/enrollment-by-level`, `/degrees-granted` and `/retention-cohorts` university-wide. Retention covers first-time freshmen by fall cohort, 2010 to 2024.
+- **The enrollment term is confirmed, not assumed.** The export doesn't label its term. Its CUNY total, 246,503, equals the Mayor's Management Report FY2026 CUNY headcount, whose FY2025 figure equals NY Open Data's Fall 2024 total, so it is Fall 2025. The weekly harvest keeps that label only while the total holds. The year behind degrees granted is not yet confirmed.
+- **Three MCP tools** over the new routes: `get_enrollment_by_level`, `get_degrees`, `get_retention_cohorts` (13 tools in all).
+- **Blog images: the campus constellation.** Every post gets a banner and a 1200×630 share card: each CUNY college plotted at its real location (NY Open Data `irqs-74ez`), linked into a network, with the colleges the post names lit gold. It's deliberately distinct from NYC Exploration's black-and-white line drawings. `scripts/blog-images.py`.
+- **This changelog and the [roadmap](/roadmap/)**, linked from every page.
+
+### Published
+- [CUNY Publishes to the State, Not the City](/blog/cuny-publishes-to-the-state-not-the-city/)
+- [One College, Five Names](/blog/one-college-five-names/)
+
+### Changed
+- **The [API page](/api/)** uses the site layout and reads in one screen per section: one row per resource with its route template, filters, source and college count, plus a coverage grid of colleges against resources. It replaces a list of 234 routes.
+- **18 operations marked "doesn't apply"** instead of "gap", each with its reason: the Central Office enrolls no students; Macaulay students are counted at their home colleges; graduate schools have no freshman retention cohort; the Excelsior Scholarship is for undergraduates; the School of Medicine's BS/MD years report through City College. Gaps fell from 52 to 34. Four more were added with the Student Data Book (Central Office and Macaulay).
+
+## 2026-12-21: Launch
+
+### Added
+- **[An API for every CUNY college](/blog/an-api-for-every-cuny-college/)**: 26 colleges and schools plus the Central Office, each with an OpenAPI design built from what CUNY already publishes, shared JSON Schemas in the [commons](/commons/), Agent Skills, the [API inventory](/inventory/) and the [research data candidates](/research/).
+- **The college key crosswalk**: every name each college goes by across the State's datasets, mapped to one key, with IPEDS ids, TAP codes and web hosts.
+- **Live on the NYC API** at `api.nyc.apievangelist.com/cuny`: operations bound to NY Open Data (campuses, enrollment, retention, programs, employees, Excelsior awards), with the same free key as the rest of the [NYC API](https://nyc.apievangelist.com/api/).
+- **[Research datasets](/blog/cuny-research-and-scholarship-api/)**: 2,118 DataCite DOIs with a CUNY-affiliated creator, matched to 17 colleges (`scripts/datacite.py`).
+- **Academic Works**: 36,002 records from CUNY's institutional repository over OAI-PMH, by college (`scripts/academicworks.py`).
+- **[The API page](/api/)** and an API link in the top navigation.
+- **A weekly refresh** (Saturdays) of the snapshots ahead of the NYC API's Sunday sync. It refuses to publish any snapshot that shrank by more than 10%.
+- **The [NY-uHMT pilot](/pilots/ny-uhmt/)**: a design-first API for City College's weather-station network, with a station-by-station quality measure. Readings stay with the network.
+- **The CUNY MCP server** (`mcp/`): college names resolved offline, and when a college has no data for a tool, it says why. Not yet published to npm or the MCP registry.
+- **The story queue**: two stories a weekday, re-measured from the live data each morning before they're drafted.

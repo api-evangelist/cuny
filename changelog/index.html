@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Changelog · CUNY Exploration</title>
+<meta name="description" content="Everything that has shipped on CUNY Exploration, newest first."><link rel="canonical" href="https://cuny.apievangelist.com/changelog/">
+<meta property="og:title" content="Changelog · CUNY Exploration"><meta property="og:description" content="Everything that has shipped on CUNY Exploration, newest first.">
+<meta property="og:url" content="https://cuny.apievangelist.com/changelog/"><meta property="og:site_name" content="CUNY Exploration">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%232f5bb7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css"></head><body><div class="nav"><div class="wrap" style="display:flex;align-items:center;gap:14px;height:58px;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto">
+<a class="brand" href="/"><span class="dot"></span>CUNY Exploration</a>
+<a class="link" href="/#colleges">Colleges</a><a class="link" href="/api/">API</a><a class="link" href="/inventory/">API inventory</a>
+<a class="link" href="/research/">Research data</a><a class="link" href="/pilots/ny-uhmt/">Pilot</a><a class="link" href="/commons/">Commons</a>
+<a class="link" href="/skills/">Skills</a><a class="link" href="/blog/">Blog</a><a class="link" href="/roadmap/">Roadmap</a><a class="link" href="/changelog/">Changelog</a>
+<span style="flex:1"></span><a class="link ghost" href="https://nyc.apievangelist.com/">NYC Exploration ↗</a></div></div><div class="dhead"><div class="wrap" style="max-width:860px"><h1>Changelog</h1><p class="lead muted">Everything that has shipped on CUNY Exploration, newest first.</p></div></div><section class="plain"><div class="wrap md" style="max-width:860px"><p>All notable work on CUNY Exploration, newest first. Dates are
+absolute. Every entry links to what shipped; the full history is the <a
+href="https://github.com/api-evangelist/cuny/commits/main">commit
+log</a>. Where this is headed is on the <a
+href="/roadmap/">roadmap</a>.</p>
+<h2
+id="2026-12-22-the-oareda-student-data-book-blog-images-and-a-tighter-api-page">2026-12-22:
+The OAREDA Student Data Book, blog images, and a tighter API page</h2>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong>OAREDA's Student Data Book, live.</strong> CUNY's Office of
+Applied Research, Evaluation and Data Analytics publishes its Student
+Data Book on its own Tableau Server (insights.cuny.edu, guest access),
+and each view downloads as CSV. Three views are now snapshotted weekly
+by <code>scripts/oareda.py</code>, one request every 30 seconds, and
+served as 53 new routes:
+<ul>
+<li><code>/colleges/{college}/enrollment-by-level</code> and
+<code>/colleges/{college}/degrees-granted</code> for 25 colleges,
+including Law, Journalism, Public Health, Medicine and the Graduate
+Center, which the State datasets leave out.</li>
+<li><code>/enrollment-by-level</code>, <code>/degrees-granted</code> and
+<code>/retention-cohorts</code> university-wide. Retention covers
+first-time freshmen by fall cohort, 2010 to 2024.</li>
+</ul></li>
+<li><strong>The enrollment term is confirmed, not assumed.</strong> The
+export doesn't label its term. Its CUNY total, 246,503, equals the
+Mayor's Management Report FY2026 CUNY headcount, whose FY2025 figure
+equals NY Open Data's Fall 2024 total, so it is Fall 2025. The weekly
+harvest keeps that label only while the total holds. The year behind
+degrees granted is not yet confirmed.</li>
+<li><strong>Three MCP tools</strong> over the new routes:
+<code>get_enrollment_by_level</code>, <code>get_degrees</code>,
+<code>get_retention_cohorts</code> (13 tools in all).</li>
+<li><strong>Blog images: the campus constellation.</strong> Every post
+gets a banner and a 1200×630 share card: each CUNY college plotted at
+its real location (NY Open Data <code>irqs-74ez</code>), linked into a
+network, with the colleges the post names lit gold. It's deliberately
+distinct from NYC Exploration's black-and-white line drawings.
+<code>scripts/blog-images.py</code>.</li>
+<li><strong>This changelog and the <a
+href="/roadmap/">roadmap</a></strong>, linked from every page.</li>
+</ul>
+<h3 id="published">Published</h3>
+<ul>
+<li><a href="/blog/cuny-publishes-to-the-state-not-the-city/">CUNY
+Publishes to the State, Not the City</a></li>
+<li><a href="/blog/one-college-five-names/">One College, Five
+Names</a></li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>The <a href="/api/">API page</a></strong> uses the site
+layout and reads in one screen per section: one row per resource with
+its route template, filters, source and college count, plus a coverage
+grid of colleges against resources. It replaces a list of 234
+routes.</li>
+<li><strong>18 operations marked "doesn't apply"</strong> instead of
+"gap", each with its reason: the Central Office enrolls no students;
+Macaulay students are counted at their home colleges; graduate schools
+have no freshman retention cohort; the Excelsior Scholarship is for
+undergraduates; the School of Medicine's BS/MD years report through City
+College. Gaps fell from 52 to 34. Four more were added with the Student
+Data Book (Central Office and Macaulay).</li>
+</ul>
+<h2 id="2026-12-21-launch">2026-12-21: Launch</h2>
+<h3 id="added-1">Added</h3>
+<ul>
+<li><strong><a href="/blog/an-api-for-every-cuny-college/">An API for
+every CUNY college</a></strong>: 26 colleges and schools plus the
+Central Office, each with an OpenAPI design built from what CUNY already
+publishes, shared JSON Schemas in the <a href="/commons/">commons</a>,
+Agent Skills, the <a href="/inventory/">API inventory</a> and the <a
+href="/research/">research data candidates</a>.</li>
+<li><strong>The college key crosswalk</strong>: every name each college
+goes by across the State's datasets, mapped to one key, with IPEDS ids,
+TAP codes and web hosts.</li>
+<li><strong>Live on the NYC API</strong> at
+<code>api.nyc.apievangelist.com/cuny</code>: operations bound to NY Open
+Data (campuses, enrollment, retention, programs, employees, Excelsior
+awards), with the same free key as the rest of the <a
+href="https://nyc.apievangelist.com/api/">NYC API</a>.</li>
+<li><strong><a href="/blog/cuny-research-and-scholarship-api/">Research
+datasets</a></strong>: 2,118 DataCite DOIs with a CUNY-affiliated
+creator, matched to 17 colleges (<code>scripts/datacite.py</code>).</li>
+<li><strong>Academic Works</strong>: 36,002 records from CUNY's
+institutional repository over OAI-PMH, by college
+(<code>scripts/academicworks.py</code>).</li>
+<li><strong><a href="/api/">The API page</a></strong> and an API link in
+the top navigation.</li>
+<li><strong>A weekly refresh</strong> (Saturdays) of the snapshots ahead
+of the NYC API's Sunday sync. It refuses to publish any snapshot that
+shrank by more than 10%.</li>
+<li><strong>The <a href="/pilots/ny-uhmt/">NY-uHMT pilot</a></strong>: a
+design-first API for City College's weather-station network, with a
+station-by-station quality measure. Readings stay with the network.</li>
+<li><strong>The CUNY MCP server</strong> (<code>mcp/</code>): college
+names resolved offline, and when a college has no data for a tool, it
+says why. Not yet published to npm or the MCP registry.</li>
+<li><strong>The story queue</strong>: two stories a weekday, re-measured
+from the live data each morning before they're drafted.</li>
+</ul>
+</div></section><footer><div class="wrap">A sister site to <a href="https://nyc.apievangelist.com/">NYC Exploration</a>, where CUNY is one of the
+city's agencies (<a href="https://nyc.apievangelist.com/cuny/">its NYC page</a>). The method for turning research into APIs is the
+<a href="https://academic-research.apievangelist.com/">APIs for Academic Research</a> playbook. By <a href="https://apievangelist.com">API Evangelist</a>.
+Content CC BY-NC-SA 4.0. Not affiliated with or endorsed by CUNY. <a href="/roadmap/">Roadmap</a> · <a href="/changelog/">Changelog</a> · <a href="https://github.com/api-evangelist/cuny">Repository</a>.</div></footer></body></html>
