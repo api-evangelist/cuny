@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://cuny.apievangelist.com/commons/student-data-book-count.json",
   "title": "Student Data Book count",
-  "description": "One college x level cell of OAREDA's Student Data Book (insights.cuny.edu): measure is enrollment (students enrolled) or degrees (degrees granted). college cuny is CUNY as a whole; level and sector All are totals, so read them before summing. The export doesn't state the term; retrieved says when it was read.",
+  "description": "One college x level cell of OAREDA's Student Data Book (insights.cuny.edu): measure is enrollment (students enrolled) or degrees (degrees granted). college cuny is CUNY as a whole; level and sector All are totals, so read them before summing. The export doesn't state the term: enrollment was confirmed as Fall 2025 on 2026-12-22 (see data/student-data-book.json enrollmentTerm); the degrees year isn't confirmed. retrieved says when it was read.",
   "type": "object",
   "properties": {
     "measure": {

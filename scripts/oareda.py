@@ -77,9 +77,15 @@ for r in out:
         by[r["measure"]][r["college"]] += 1
 tot = {m: next((int(r["value"]) for r in out if r["measure"] == m and r["college"] == "cuny" and r["level"] == "All" and r["sector"] == "All" and r["value"]), None)
        for m in ("enrollment", "degrees")}
-json.dump({"retrieved": today, "rows": len(out), "retentionRows": len(ret),
+# Terms confirmed by hand, keyed by the CUNY total they were confirmed against. If the total moves,
+# the dashboard has rolled to a new term: the label is dropped until someone confirms the new one.
+CONFIRMED = {246503: ("Fall 2025", "2026-12-22: CUNY total 246,503 equals the Mayor's Management Report FY2026 CUNY headcount; its FY2025 figure, 237,671, equals NY Open Data's Fall 2024 total (366h-mnau).")}
+term = CONFIRMED.get(tot["enrollment"])
+if not term:
+    print(f"WARNING: CUNY enrollment total {tot['enrollment']} matches no confirmed term; the dashboard may have rolled over", file=sys.stderr)
+json.dump({"retrieved": today, "enrollmentTerm": term[0] if term else None, "enrollmentTermEvidence": term[1] if term else None, "rows": len(out), "retentionRows": len(ret),
            "cohorts": [min(r["cohort"] for r in ret), max(r["cohort"] for r in ret)],
            "totals": tot, "byCollege": by,
-           "note": "The Tableau export doesn't state the term or academic year; it is the dashboard's default (latest) view on the retrieval date."},
+           "note": "The Tableau export doesn't state the term. enrollmentTerm is set only when the CUNY total matches a term confirmed by hand; degreesGranted's year is not confirmed."},
           open("data/student-data-book.json", "w"), indent=1)
 print(f"{len(out)} college x level rows, {len(ret)} retention rows, totals {tot}")
