@@ -1,13 +1,19 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.api-evangelist/cuny-mcp",
-  "description": "An MCP server over the live CUNY API: colleges, enrollment, retention, programs, staffing, Excelsior awards, research datasets and Academic Works for every CUNY college.",
-  "version": "0.1.0",
-  "repository": { "url": "https://github.com/api-evangelist/cuny", "source": "github", "subfolder": "mcp" },
+  "description": "Live CUNY data: enrollment, programs, outcomes, research datasets and Academic Works by college.",
+  "repository": { "url": "https://github.com/api-evangelist/cuny", "source": "github", "id": "1506159708", "subfolder": "mcp" },
   "websiteUrl": "https://cuny.apievangelist.com/api/#mcp",
+  "version": "0.1.0",
   "packages": [
-    { "registry_type": "npm", "registry_base_url": "https://registry.npmjs.org", "identifier": "@api-common/cuny-mcp", "version": "0.1.0",
+    {
+      "registryType": "npm",
+      "identifier": "@api-common/cuny-mcp",
+      "version": "0.1.0",
       "transport": { "type": "stdio" },
-      "environment_variables": [ { "name": "CUNY_API_KEY", "description": "A free key from https://api.nyc.apievangelist.com/keys", "is_required": true, "is_secret": true } ] }
+      "environmentVariables": [
+        { "name": "CUNY_API_KEY", "description": "A free key from https://api.nyc.apievangelist.com/keys", "isRequired": true, "format": "string", "isSecret": true }
+      ]
+    }
   ]
 }
