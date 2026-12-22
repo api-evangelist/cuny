@@ -610,10 +610,18 @@ LABEL = {"college": "College", "enrollment": "Enrollment", "retention": "Retenti
          "employees": "Employees", "state-aid": "Excelsior Scholarship", "research-datasets": "Research datasets", "scholarship": "Academic Works",
          "enrollment-by-level": "Enrollment by degree level", "degrees-granted": "Degrees granted"}
 SRC = lambda o: ("NY Open Data " + o["source"]["dataset"]) if o["source"]["kind"] == "soda" else ("Academic Works snapshot" if "academic-works" in o["source"]["url"] else "OAREDA Student Data Book" if "student-data-book" in o["source"]["url"] else "DataCite snapshot")
-sec = ""
-for g, items in groups.items():
-    lis = "".join(f'<tr><td><code>GET /cuny{o["path"]}</code></td><td class="small">{html.escape(c["name"])}</td><td class="small muted">{SRC(o)}</td></tr>' for c, o in items)
-    sec += f'<h3 style="margin-top:1.4em">{LABEL.get(g, g)} <span class="muted small">· {len(items)} routes</span></h3><div class="tablewrap"><table><thead><tr><th>Route</th><th>College</th><th>Source</th></tr></thead><tbody>{lis}</tbody></table></div>'
+FILT = {"enrollment": "fallTerm, enrollmentType", "retention": "fallTerm, measure", "programs": "cip, award, measure, period",
+        "employees": "year", "state-aid": "academicYear", "research-datasets": "year, publisher, repository, doi",
+        "scholarship": "year, type, collection", "enrollment-by-level": "level, sector", "degrees-granted": "level, sector", "college": ""}
+rrows = "".join(f'<tr><td><code>/colleges/{{college}}{"" if g == "college" else "/" + g}</code></td><td>{LABEL.get(g, g)}</td>'
+                f'<td class="small muted">{FILT.get(g, "")}</td><td class="small muted">{SRC(items[0][1])}</td><td class="num">{len(items)}</td></tr>' for g, items in groups.items())
+have = {(c["slug"], g) for g, items in groups.items() for c, _ in items}
+SHORT = {"college": "Profile", "enrollment": "Enroll.", "retention": "Retention", "programs": "Programs", "employees": "Staff", "state-aid": "Excelsior",
+         "research-datasets": "Datasets", "scholarship": "Works", "enrollment-by-level": "By level", "degrees-granted": "Degrees"}
+cov_head = "".join(f'<th class="c">{SHORT.get(g, g)}</th>' for g in groups)
+cov = "".join(f'<tr><td><a href="/{c["slug"]}/" title="{c["slug"]}">{html.escape(c["name"])}</a></td>'
+              + "".join(f'<td class="c">{"●" if (c["slug"], g) in have else "<span class=muted>·</span>"}</td>' for g in groups) + "</tr>"
+              for c in manifest["colleges"])
 wide = [("/colleges", "Every college and school, with the slug each per-college route uses", "type, city"),
         ("/research-datasets", "Every DataCite dataset with a CUNY-affiliated creator", "college, year, publisher, repository, doi")]
 if SDB:
@@ -623,18 +631,26 @@ if SDB:
 if AWS:
     wide.append(("/scholarship", "Every work in Academic Works", "college, year, type, collection"))
 wrows = "".join(f'<tr><td><code>GET /cuny{pth}</code></td><td class="small">{d}</td><td class="small muted">{f}</td></tr>' for pth, d, f in wide)
-abody = f"""<h1>The CUNY API</h1><p class="lead muted">{len(live) + len(wide)} read-only routes, live at <code>{API}</code>. They're served by the <a href="{NYC}/api/">NYC API</a> from a weekly mirror of NY Open Data, DataCite, Academic Works and OAREDA's Student Data Book, in the shapes designed on each <a href="/#colleges">college page</a>.</p>
-<h2>Get started</h2><ol class="muted"><li>Get a free key at <a href="https://api.nyc.apievangelist.com/keys">api.nyc.apievangelist.com/keys</a> (GitHub sign-in; 1 call a second, 1,000 a day).</li><li>Send it in the <code>x-api-key</code> header.</li><li>List results come back as <code>{{data, meta, links}}</code>; page with <code>limit</code> (up to 1,000) and <code>links.next</code>. <code>meta.sources</code> names the dataset, snapshot and last sync behind every answer.</li></ol>
+abody = f"""<style>.apiw{{max-width:980px}} .apiw pre{{overflow-x:auto;font-size:13px}} .apiw td.c,.apiw th.c{{text-align:center;padding-left:6px;padding-right:6px}} .apiw td.num{{text-align:right}} .apiw .cov td,.apiw .cov th{{font-size:13px;padding-top:4px;padding-bottom:4px}} .apiw .cov th.c{{font-weight:500}} .apiw td code{{white-space:nowrap}} .apiw .cov td:first-child{{white-space:nowrap}}</style>
+<div class="dhead"><div class="wrap apiw"><span class="eyebrow muted small">Live · read-only · free key</span><h1>The CUNY API</h1>
+<p class="lead muted">{len(live) + len(wide)} routes at <code>{API}</code>, served by the <a href="{NYC}/api/">NYC API</a> from a weekly mirror of NY Open Data, DataCite, Academic Works and OAREDA's Student Data Book.</p></div></div>
+<section class="plain"><div class="wrap apiw"><div class="section-head"><div class="k">Start</div><h2>Three steps</h2></div>
+<ol class="muted"><li>Get a free key at <a href="https://api.nyc.apievangelist.com/keys">api.nyc.apievangelist.com/keys</a> (GitHub sign-in; 1 call a second, 1,000 a day).</li><li>Send it in the <code>x-api-key</code> header.</li><li>Lists return <code>{{data, meta, links}}</code>. Page with <code>limit</code> (up to 1,000) and <code>links.next</code>; <code>meta.sources</code> names the source and last sync.</li></ol>
 <pre>curl -H "x-api-key: $KEY" "{API}/colleges?limit=3"
 curl -H "x-api-key: $KEY" "{API}/colleges/hunter/enrollment?fallTerm=Fall%202024"
-curl -H "x-api-key: $KEY" "{API}/research-datasets?college=ccny&amp;year=2025"</pre>
-<p class="muted small">Contract: <a href="{NYC}/cuny/openapi/cuny-colleges.yaml">cuny-colleges.yaml</a> (OpenAPI 3.1). Each college's full design, including operations with no public source yet, is its <code>openapi.yaml</code> on its college page.</p>
-<h2 id="mcp">For agents: MCP server</h2><p class="muted">The same data as thirteen tools for any MCP client (Claude, Cursor, VS Code), calling these routes with your key. It resolves any name a college goes by (CCNY, "CUNY City College", "The City College of New York"), and when a college has no data for a tool, it says why. <a href="https://github.com/api-evangelist/cuny/tree/main/mcp">Source and setup →</a></p>
+curl -H "x-api-key: $KEY" "{API}/enrollment-by-level?college=cuny&amp;level=All"</pre>
+<p class="muted small">Contract: <a href="{NYC}/cuny/openapi/cuny-colleges.yaml">cuny-colleges.yaml</a> (OpenAPI 3.1). Each college page has its full design, including operations with no public source yet.</p></div></section>
+<section><div class="wrap apiw"><div class="section-head"><div class="k">University-wide</div><h2>All of CUNY at once</h2></div>
+<div class="tablewrap"><table><thead><tr><th>Route</th><th>What</th><th>Filters</th></tr></thead><tbody>{wrows}</tbody></table></div></div></section>
+<section><div class="wrap apiw"><div class="section-head"><div class="k">Per college</div><h2>One route per resource</h2><p class="muted">Swap <code>{{college}}</code> for a slug from <code>/colleges</code> or the table below.</p></div>
+<div class="tablewrap"><table><thead><tr><th>Route</th><th>Resource</th><th>Filters</th><th>Source</th><th class="num">Colleges</th></tr></thead><tbody>{rrows}</tbody></table></div>
+<h3 style="margin-top:1.6em">Coverage</h3><p class="muted small">● answers live. A gap means no public source has the data, or it doesn't apply; each college page says which.</p>
+<div class="tablewrap"><table class="cov"><thead><tr><th>College</th>{cov_head}</tr></thead><tbody>{cov}</tbody></table></div></div></section>
+<section id="mcp"><div class="wrap apiw"><div class="section-head"><div class="k">For agents</div><h2>MCP server</h2><p class="muted">The same data as thirteen tools for any MCP client (Claude, Cursor, VS Code), calling these routes with your key. It resolves any name a college goes by, and when a college has no data for a tool, it says why. <a href="https://github.com/api-evangelist/cuny/tree/main/mcp">Source and setup →</a></p></div>
 <pre>git clone https://github.com/api-evangelist/cuny &amp;&amp; cd cuny/mcp &amp;&amp; npm install
-{{ "mcpServers": {{ "cuny": {{ "command": "node", "args": ["/path/to/cuny/mcp/index.mjs"], "env": {{ "CUNY_API_KEY": "&lt;your key&gt;" }} }} }} }}</pre>
-<p class="muted small">Tools: <code>resolve_college</code>, <code>list_colleges</code>, <code>get_college</code>, <code>get_enrollment</code>, <code>get_retention</code>, <code>find_programs</code>, <code>get_employees</code>, <code>get_excelsior_awards</code>, <code>find_research_datasets</code>, <code>find_scholarship</code>, <code>get_enrollment_by_level</code>, <code>get_degrees</code>, <code>get_retention_cohorts</code>.</p>
-<h2>University-wide</h2><div class="tablewrap"><table><thead><tr><th>Route</th><th>What</th><th>Filters</th></tr></thead><tbody>{wrows}</tbody></table></div>
-<h2>Per college</h2>{sec}"""
+{{ "mcpServers": {{ "cuny": {{ "command": "node", "args": ["/path/to/cuny/mcp/index.mjs"],
+                         "env": {{ "CUNY_API_KEY": "&lt;your key&gt;" }} }} }} }}</pre>
+<p class="muted small">Tools: <code>resolve_college</code>, <code>list_colleges</code>, <code>get_college</code>, <code>get_enrollment</code>, <code>get_enrollment_by_level</code>, <code>get_degrees</code>, <code>get_retention</code>, <code>get_retention_cohorts</code>, <code>find_programs</code>, <code>get_employees</code>, <code>get_excelsior_awards</code>, <code>find_research_datasets</code>, <code>find_scholarship</code>.</p></div></section>"""
 os.makedirs("api", exist_ok=True)
 open("api/index.html", "w").write(page("The CUNY API · CUNY Exploration", "Read-only CUNY data, live: enrollment, retention, programs, employees, Excelsior awards, research datasets and Academic Works for every college, with a free key.", abody, "/api/"))
 
