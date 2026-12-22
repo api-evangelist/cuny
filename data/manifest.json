@@ -5215,7 +5215,7 @@
      "status": "gap",
      "source": {
       "kind": "none",
-      "note": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college"
+      "note": "Not reported separately: the State headcount dataset (95p4-ep6e) has no rows for this school, and it shares IPEDS id 190576 with the Graduate Center, so its staff are probably inside the Graduate Center's counts. Unconfirmed; OAREDA's six public dashboards don't cover employees either (checked 2026-12-22)"
      },
      "many": true
     },
@@ -5457,7 +5457,7 @@
      "status": "gap",
      "source": {
       "kind": "none",
-      "note": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college"
+      "note": "Not reported separately: the State headcount dataset (95p4-ep6e) has no rows for this school, and it shares IPEDS id 190576 with the Graduate Center, so its staff are probably inside the Graduate Center's counts. Unconfirmed; OAREDA's six public dashboards don't cover employees either (checked 2026-12-22)"
      },
      "many": true
     },
@@ -5707,7 +5707,7 @@
      "status": "gap",
      "source": {
       "kind": "none",
-      "note": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college"
+      "note": "Not reported separately: the State headcount dataset (95p4-ep6e) has no rows for this school, and it shares IPEDS id 190576 with the Graduate Center, so its staff are probably inside the Graduate Center's counts. Unconfirmed; OAREDA's six public dashboards don't cover employees either (checked 2026-12-22)"
      },
      "many": true
     },
@@ -5951,7 +5951,7 @@
      "status": "gap",
      "source": {
       "kind": "none",
-      "note": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college"
+      "note": "Not reported separately: the State headcount dataset (95p4-ep6e) has no rows for this school, and it shares IPEDS id 190576 with the Graduate Center, so its staff are probably inside the Graduate Center's counts. Unconfirmed; OAREDA's six public dashboards don't cover employees either (checked 2026-12-22)"
      },
      "many": true
     },
@@ -6196,7 +6196,7 @@
      "status": "gap",
      "source": {
       "kind": "none",
-      "note": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college"
+      "note": "Not reported separately: the State headcount dataset (95p4-ep6e) has no rows for this school, and it shares IPEDS id 190567 with City College, so its staff are probably inside City College's counts. Unconfirmed; OAREDA's six public dashboards don't cover employees either (checked 2026-12-22)"
      },
      "many": true
     },

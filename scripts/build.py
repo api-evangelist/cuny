@@ -168,6 +168,12 @@ NA = {
 }
 
 
+# Real gaps, with what was checked. Not "doesn't apply": the data exists somewhere, but no public source breaks it out.
+SHARED_GC = "Not reported separately: the State headcount dataset (95p4-ep6e) has no rows for this school, and it shares IPEDS id 190576 with the Graduate Center, so its staff are probably inside the Graduate Center's counts. Unconfirmed; OAREDA's six public dashboards don't cover employees either (checked 2026-12-22)"
+GAPNOTE = {**{(s_, "headcount"): SHARED_GC for s_ in ("journalism", "public-health", "sps", "labor-urban")},
+           ("medicine", "headcount"): SHARED_GC.replace("IPEDS id 190576 with the Graduate Center", "IPEDS id 190567 with City College").replace("inside the Graduate Center's", "inside City College's")}
+
+
 def ops_for(c):
     pr = P.get(c["slug"], {})
     od = pr.get("opendata", {})
@@ -199,7 +205,7 @@ def ops_for(c):
             add(op, "get", f"/colleges/{S}/{path}", summ, schema, "not-applicable", {"kind": "none", "note": NA[(S, key)]})
         else:
             add(op, "get", f"/colleges/{S}/{path}", summ, schema, "gap",
-                {"kind": "none", "note": f"{DATASETS[key]['title']} has no rows for this college"})
+                {"kind": "none", "note": GAPNOTE.get((S, key)) or f"{DATASETS[key]['title']} has no rows for this college"})
     if aw:
         n = len([s for s in SETS if s[0] == f"publication:{aw}" or s[0].startswith(f"publication:{aw}_")])
         add("listCollections", "get", f"/colleges/{S}/collections", "Academic Works collections (OAI-PMH sets)", "collection", "bound",

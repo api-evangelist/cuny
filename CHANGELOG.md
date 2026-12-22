@@ -18,6 +18,7 @@ All notable work on CUNY Exploration, newest first. Dates are absolute. Every en
 - [One College, Five Names](/blog/one-college-five-names/)
 
 ### Changed
+- **The five employee gaps now say why.** OAREDA's six public dashboards (Student Data Book, Registered Programs Inventory, Fast Facts, HEOA Report, Wage Dashboard, Student Experience Survey) don't cover employees. The State headcount dataset has no rows for Journalism, Public Health, Professional Studies, Labor and Urban Studies or Medicine. The first four share IPEDS id 190576 with the Graduate Center and Medicine shares 190567 with City College, so their staff are probably counted there. That's unconfirmed, so they stay gaps, with that reason on each college page.
 - **The [API page](/api/)** uses the site layout and reads in one screen per section: one row per resource with its route template, filters, source and college count, plus a coverage grid of colleges against resources. It replaces a list of 234 routes.
 - **18 operations marked "doesn't apply"** instead of "gap", each with its reason: the Central Office enrolls no students; Macaulay students are counted at their home colleges; graduate schools have no freshman retention cohort; the Excelsior Scholarship is for undergraduates; the School of Medicine's BS/MD years report through City College. Gaps fell from 52 to 34. Four more were added with the Student Data Book (Central Office and Macaulay).
 

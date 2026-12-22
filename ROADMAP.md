@@ -6,7 +6,7 @@ Where CUNY Exploration is headed. Status: 🟢 done · 🟡 in progress · ⚪ p
 
 ### 🟡 Close the remaining gaps
 34 operations have no public source yet. Nine are real administrative gaps; the rest are system-wide (course catalogs, applications) and wait on CUNYfirst.
-- 🟡 **Employee counts** for Journalism, Public Health, Professional Studies, Labor and Urban Studies and Medicine: checking OAREDA's other public workbooks.
+- ⚪ **Employee counts** for Journalism, Public Health, Professional Studies, Labor and Urban Studies and Medicine. OAREDA's public dashboards don't cover employees (checked 2026-12-22), and the State headcount dataset has no rows for them; they're probably counted with the Graduate Center or City College. Closing this needs CUNY to confirm it, or to publish the split.
 - ⚪ **Retention** for Professional Studies, and **Excelsior awards** for Professional Studies and Labor and Urban Studies.
 - ⚪ **Medicine's scholarship**: the School of Medicine has no Academic Works community of its own.
 - ⚪ **The year behind degrees granted**, confirmed against a published total the way Fall 2025 enrollment was.
@@ -19,7 +19,7 @@ Two stories a weekday from the [story queue](https://github.com/api-evangelist/c
 
 ## Next
 
-- ⚪ **More of OAREDA's public dashboards**: the Registered Program Inventory, Fast Facts, the HEOA disclosure report and the wage dashboard, assessed for routes the way the Student Data Book was.
+- ⚪ **More of OAREDA's public dashboards**: the Registered Programs Inventory and the Wage Dashboard export data and could become routes. Fast Facts and the HEOA Report export no data rows, so they're out.
 - ⚪ **Research center APIs**: the centers that already publish data for people, ranked on the [research data](/research/) page by how little work each needs.
 - ⚪ **A CUNY address for the API**: `api.cuny.apievangelist.com` alongside the NYC path.
 - ⏸ **The MCP server on npm and the MCP registry**, as `@apicommons/cuny-mcp` / `com.apievangelist/cuny-mcp`. Built and tested; publishing is paused.

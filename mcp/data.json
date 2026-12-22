@@ -569,7 +569,7 @@
    ],
    "missing": {
     "retention": "No first-time freshmen, so no retention cohort: CUNY's retention and graduation rates (State dataset and OAREDA Student Data Book) track entering freshmen only",
-    "employees": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college",
+    "employees": "Not reported separately: the State headcount dataset (95p4-ep6e) has no rows for this school, and it shares IPEDS id 190576 with the Graduate Center, so its staff are probably inside the Graduate Center's counts. Unconfirmed; OAREDA's six public dashboards don't cover employees either (checked 2026-12-22)",
     "state-aid": "Graduate and professional students only: the Excelsior Scholarship is for undergraduates",
     "research-datasets": "No DataCite dataset names this college in a creator affiliation"
    }
@@ -598,7 +598,7 @@
    ],
    "missing": {
     "retention": "No first-time freshmen, so no retention cohort: CUNY's retention and graduation rates (State dataset and OAREDA Student Data Book) track entering freshmen only",
-    "employees": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college",
+    "employees": "Not reported separately: the State headcount dataset (95p4-ep6e) has no rows for this school, and it shares IPEDS id 190576 with the Graduate Center, so its staff are probably inside the Graduate Center's counts. Unconfirmed; OAREDA's six public dashboards don't cover employees either (checked 2026-12-22)",
     "state-aid": "Graduate and professional students only: the Excelsior Scholarship is for undergraduates"
    }
   },
@@ -625,7 +625,7 @@
    ],
    "missing": {
     "retention": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college",
-    "employees": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college",
+    "employees": "Not reported separately: the State headcount dataset (95p4-ep6e) has no rows for this school, and it shares IPEDS id 190576 with the Graduate Center, so its staff are probably inside the Graduate Center's counts. Unconfirmed; OAREDA's six public dashboards don't cover employees either (checked 2026-12-22)",
     "state-aid": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college",
     "research-datasets": "No DataCite dataset names this college in a creator affiliation"
    }
@@ -653,7 +653,7 @@
     "degrees-granted"
    ],
    "missing": {
-    "employees": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college",
+    "employees": "Not reported separately: the State headcount dataset (95p4-ep6e) has no rows for this school, and it shares IPEDS id 190576 with the Graduate Center, so its staff are probably inside the Graduate Center's counts. Unconfirmed; OAREDA's six public dashboards don't cover employees either (checked 2026-12-22)",
     "state-aid": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college",
     "research-datasets": "No DataCite dataset names this college in a creator affiliation"
    }
@@ -681,7 +681,7 @@
    ],
    "missing": {
     "retention": "No first-time freshmen, so no retention cohort: CUNY's retention and graduation rates (State dataset and OAREDA Student Data Book) track entering freshmen only",
-    "employees": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college",
+    "employees": "Not reported separately: the State headcount dataset (95p4-ep6e) has no rows for this school, and it shares IPEDS id 190567 with City College, so its staff are probably inside City College's counts. Unconfirmed; OAREDA's six public dashboards don't cover employees either (checked 2026-12-22)",
     "state-aid": "The BS/MD program's undergraduate years are reported through City College, which is where its Excelsior awards appear",
     "scholarship": "No Academic Works community of its own"
    }

@@ -188,7 +188,8 @@ paths:
       x-status: gap
       x-source:
         kind: none
-        note: 'CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college'
+        note: 'Not reported separately: the State headcount dataset (95p4-ep6e) has no rows for this school, and it shares IPEDS id 190576 with the Graduate Center, so its staff are probably inside the
+          Graduate Center''s counts. Unconfirmed; OAREDA''s six public dashboards don''t cover employees either (checked 2026-12-22)'
       parameters:
       - name: limit
         in: query
