@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>CUNY Publishes to the State, Not the City · CUNY Exploration</title>
+<meta name="description" content="Filter NYC Open Data by CUNY and you get one link to a Bronx portal. One portal up, data.ny.gov has seven CUNY datasets and a map. The gap is discovery, and it&#x27;s a small fix."><link rel="canonical" href="https://cuny.apievangelist.com/blog/cuny-publishes-to-the-state-not-the-city/">
+<meta property="og:title" content="CUNY Publishes to the State, Not the City · CUNY Exploration"><meta property="og:description" content="Filter NYC Open Data by CUNY and you get one link to a Bronx portal. One portal up, data.ny.gov has seven CUNY datasets and a map. The gap is discovery, and it&#x27;s a small fix.">
+<meta property="og:url" content="https://cuny.apievangelist.com/blog/cuny-publishes-to-the-state-not-the-city/"><meta property="og:site_name" content="CUNY Exploration">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%232f5bb7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css"></head><body><div class="nav"><div class="wrap" style="display:flex;align-items:center;gap:18px;height:58px;flex-wrap:wrap">
+<a class="brand" href="/"><span class="dot"></span>CUNY Exploration</a>
+<a class="link" href="/#colleges">Colleges</a><a class="link" href="/api/">API</a><a class="link" href="/inventory/">API inventory</a>
+<a class="link" href="/research/">Research data</a><a class="link" href="/pilots/ny-uhmt/">Pilot</a><a class="link" href="/commons/">Commons</a>
+<a class="link" href="/skills/">Skills</a><a class="link" href="/blog/">Blog</a>
+<span style="flex:1"></span><a class="link ghost" href="https://nyc.apievangelist.com/">NYC Exploration ↗</a></div></div><div class="dhead"><div class="wrap"><div class="small muted">2026-12-22 · Kin Lane</div><h1>CUNY Publishes to the State, Not the City</h1></div></div><section class="plain"><div class="wrap md" style="max-width:760px"><p>When I first mapped New York City government for <a
+href="https://nyc.apievangelist.com/">NYC Exploration</a>, I searched
+NYC Open Data for the City University of New York the same way I
+searched for every other agency. I filtered the city's catalog by
+agency, picked "City University of New York (CUNY)", and got exactly one
+result back. It isn't a dataset. It's an external link to Lehman
+College's Bronx Information Portal, a map-based portal for Bronx data
+that Lehman built. If you stopped there, and I did at first, you'd
+conclude that CUNY publishes nothing.</p>
+<p>Searching the city's catalog for the word "CUNY" doesn't change the
+picture much. It returns 13 assets, and only one of them is about CUNY
+itself: "CUNY Community College Expenditures By Source", which is
+published by the Mayor's Office of Management and Budget, not by CUNY.
+The other twelve mention CUNY somewhere in their descriptions, like the
+sea level rise maps and floodplain projections that CUNY researchers
+helped produce. Searching "City University" brings back 32 assets,
+almost all of them other agencies' data with a CUNY partner named in the
+fine print.</p>
+<p>Then I went one portal up. On the State's portal, data.ny.gov,
+filtering by the agency "City University of New York" returns 8 assets:
+seven datasets and a map. There are campus locations, fall enrollment by
+college since 1990, university-wide enrollment since 1990, retention and
+graduation rates since 1990, registered programs since Fall 2008,
+degrees granted by type since 1966, and employee headcount by function
+and employment status since 2009. The enrollment, retention, programs
+and degrees datasets were last updated on January 27, 2026 and the
+headcount on March 13, 2026. Four more State datasets from the Higher
+Education Services Corporation break out Excelsior, TAP and part-time
+aid by college, CUNY's included.</p>
+<p>This makes sense once you know where CUNY sits. It's funded by both
+the city and the state, and it publishes its open data on the State's
+portal. Nothing is wrong with that choice. The problem is discovery: the
+city's portal is where anyone looking at New York City government
+starts, and nothing there points to the State's catalog. The one asset
+under CUNY's name on the city portal is a link to a Bronx portal, not to
+CUNY's own data.</p>
+<p>It's a small fix. A single external link on NYC Open Data, labeled
+with CUNY as the agency and pointing to the State's CUNY datasets, would
+close the gap for anyone searching the city's portal. Until then, I've
+done the joining myself. The State datasets are what the <a
+href="https://cuny.apievangelist.com/">CUNY college APIs</a> are built
+on, and the operations bound to them are live on the <a
+href="https://nyc.apievangelist.com/api/">NYC API</a> under
+<code>/cuny/</code>, alongside the rest of the city's agencies, with the
+same free key.</p>
+<p>This is a pattern I expect to keep running into. A city agency
+doesn't always publish to the city. When an agency looks empty in a
+catalog, it's worth asking which other catalog it reports to before
+deciding it has nothing to share.</p>
+<p><em>Measured December 22, 2026 from the Socrata Discovery API:
+data.cityofnewyork.us filtered by agency "City University of New York
+(CUNY)" (1 result, <code>vijr-8gr7</code>), and searches for "CUNY" (13)
+and "City University" (32); data.ny.gov filtered by agency "City
+University of New York" (8: <code>irqs-74ez</code>,
+<code>i5b5-imzn</code>, <code>487n-fp4r</code>, <code>366h-mnau</code>,
+<code>ba86-tr5c</code>, <code>28gk-bu58</code>, <code>ybg5-afvs</code>,
+<code>95p4-ep6e</code>). Update dates are from each dataset's catalog
+metadata.</em></p>
+</div></section><footer><div class="wrap">A sister site to <a href="https://nyc.apievangelist.com/">NYC Exploration</a>, where CUNY is one of the
+city's agencies (<a href="https://nyc.apievangelist.com/cuny/">its NYC page</a>). The method for turning research into APIs is the
+<a href="https://academic-research.apievangelist.com/">APIs for Academic Research</a> playbook. By <a href="https://apievangelist.com">API Evangelist</a>.
+Content CC BY-NC-SA 4.0. Not affiliated with or endorsed by CUNY. <a href="https://github.com/api-evangelist/cuny">Repository</a>.</div></footer></body></html>
