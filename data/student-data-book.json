@@ -1,0 +1,72 @@
+{
+ "retrieved": "2026-12-22",
+ "rows": 504,
+ "retentionRows": 465,
+ "cohorts": [
+  "2010",
+  "2024"
+ ],
+ "totals": {
+  "enrollment": 246503,
+  "degrees": 44701
+ },
+ "byCollege": {
+  "enrollment": {
+   "baruch": 6,
+   "brooklyn": 6,
+   "ccny": 7,
+   "hunter": 7,
+   "john-jay": 6,
+   "lehman": 7,
+   "medgar-evers": 5,
+   "city-tech": 5,
+   "queens": 6,
+   "csi": 7,
+   "york": 5,
+   "graduate-center": 5,
+   "journalism": 3,
+   "sps": 6,
+   "labor-urban": 6,
+   "public-health": 5,
+   "law": 3,
+   "medicine": 3,
+   "bmcc": 4,
+   "bronx-cc": 4,
+   "guttman": 4,
+   "hostos": 4,
+   "kingsborough": 4,
+   "laguardia": 4,
+   "queensborough": 4,
+   "cuny": 22
+  },
+  "degrees": {
+   "bmcc": 3,
+   "bronx-cc": 3,
+   "brooklyn": 5,
+   "ccny": 7,
+   "guttman": 3,
+   "hostos": 3,
+   "hunter": 6,
+   "john-jay": 5,
+   "kingsborough": 3,
+   "labor-urban": 5,
+   "laguardia": 3,
+   "lehman": 6,
+   "medgar-evers": 4,
+   "city-tech": 4,
+   "sps": 5,
+   "queensborough": 3,
+   "cuny": 21,
+   "csi": 6,
+   "baruch": 5,
+   "graduate-center": 6,
+   "queens": 4,
+   "york": 3,
+   "journalism": 2,
+   "medicine": 3,
+   "public-health": 4,
+   "law": 2
+  }
+ },
+ "note": "The Tableau export doesn't state the term or academic year; it is the dashboard's default (latest) view on the retrieval date."
+}

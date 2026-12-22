@@ -28,7 +28,8 @@ COLLEGE_FIELDS = {"name": "campus", "type": {"$column": "college_or_institution_
                       "Honors Colleges": "Honors College"}}, "website": "campus_website",
                   "address": "address", "city": "city", "zip": "zip", "lat": "lat", "long": "long"}
 SCHEMA_OF = {"listEnrollment": "enrollment-record", "listRetention": "retention-record", "listPrograms": "program",
-             "listEmployees": "employee-headcount", "listResearchDatasets": "research-dataset", "listScholarship": "scholarship-record", "listStateAid": "state-aid-award", "getCollege": "college"}
+             "listEmployees": "employee-headcount", "listResearchDatasets": "research-dataset", "listScholarship": "scholarship-record", "listStateAid": "state-aid-award", "getCollege": "college",
+             "listEnrollmentByLevel": "student-data-book-count", "listDegreesGranted": "student-data-book-count"}
 FILTERS = {  # query parameters each list operation accepts (exact match on a source column)
     "listEnrollment": {"fallTerm": "fall_term", "enrollmentType": "enrollment_type_description"},
     "listRetention": {"fallTerm": "fall_term", "measure": "record_type_description"},
@@ -36,6 +37,8 @@ FILTERS = {  # query parameters each list operation accepts (exact match on a so
     "listEmployees": {"year": "year"},
     "listStateAid": {"academicYear": "academic_year"},
     "listScholarship": {"year": "year", "type": "type", "collection": "collection"},
+    "listEnrollmentByLevel": {"level": "level", "sector": "sector"},
+    "listDegreesGranted": {"level": "level", "sector": "sector"},
     "listResearchDatasets": {"year": "year", "publisher": "publisher", "repository": "repository", "doi": "doi"},
 }
 RD_ID = "fruit.cuny.cuny-research-datasets-datacite"
@@ -44,6 +47,10 @@ DS_NAME[RD_ID] = "CUNY research datasets (DataCite)"
 AW_ID = "fruit.cuny.cuny-academic-works-records"
 AW_CSV = "https://cuny.apievangelist.com/data/academic-works.csv"
 DS_NAME[AW_ID] = "CUNY Academic Works records"
+SDB_ID, RC_ID = "fruit.cuny.cuny-oareda-student-data-book", "fruit.cuny.cuny-oareda-retention-cohorts"
+SDB_CSV, RC_CSV = "https://cuny.apievangelist.com/data/student-data-book.csv", "https://cuny.apievangelist.com/data/retention-cohorts.csv"
+DS_NAME[SDB_ID] = "CUNY OAREDA Student Data Book (enrollment and degrees)"
+DS_NAME[RC_ID] = "CUNY OAREDA retention and graduation cohorts"
 
 
 def inline(schema):
@@ -126,6 +133,27 @@ paths["/scholarship"] = {"get": {"operationId": "listScholarship", "summary": "E
                   [{"name": "limit", "in": "query", "schema": {"type": "integer", "maximum": 1000}}, {"name": "cursor", "in": "query", "schema": {"type": "string"}}],
     "responses": {"200": {"description": "OK", "content": {"application/json": {"schema": {"type": "object", "properties": {
         "data": {"type": "array", "items": inline(sr)}, "meta": {"type": "object"}, "links": {"type": "object"}}}}}}}}}
+
+def wide(op, path, summary, schema_key, ds, where, filters, note):
+    sc = COMMONS[schema_key]
+    bindings.append({"operationId": op, "method": "GET", "path": path, "status": "bound", "domain": "cuny", "dataset": ds,
+                     "datasetName": DS_NAME[ds], "owner": "CUNY", "fields": dict(sc["x-source"]["map"]), "filters": filters,
+                     "where": where, "note": note})
+    paths[path] = {"get": {"operationId": op, "summary": summary, "tags": ["CUNY"],
+        "parameters": [{"name": k, "in": "query", "schema": {"type": "string"}} for k in filters] +
+                      [{"name": "limit", "in": "query", "schema": {"type": "integer", "maximum": 1000}}, {"name": "cursor", "in": "query", "schema": {"type": "string"}}],
+        "responses": {"200": {"description": "OK", "content": {"application/json": {"schema": {"type": "object", "properties": {
+            "data": {"type": "array", "items": inline(sc)}, "meta": {"type": "object"}, "links": {"type": "object"}}}}}}}}}
+
+
+if os.path.exists(ROOT / "data" / "student-data-book.csv"):
+    f3 = {"college": "college", "level": "level", "sector": "sector"}
+    wide("listEnrollmentByLevel", "/enrollment-by-level", "Enrollment by college and degree level (OAREDA Student Data Book)", "student-data-book-count",
+         SDB_ID, "measure = 'enrollment'", f3, f"Every college plus the CUNY total (college=cuny), from the snapshot {SDB_CSV} (scripts/oareda.py).")
+    wide("listDegreesGranted", "/degrees-granted", "Degrees granted by college and award level (OAREDA Student Data Book)", "student-data-book-count",
+         SDB_ID, "measure = 'degrees'", f3, f"Every college plus the CUNY total (college=cuny), from the snapshot {SDB_CSV} (scripts/oareda.py).")
+    wide("listRetentionCohorts", "/retention-cohorts", "University-wide retention, persistence and graduation of first-time freshmen by fall cohort (OAREDA)", "retention-cohort",
+         RC_ID, None, {"cohort": "cohort", "outcome": "outcome", "yearsFromEntry": "yearsfromentry"}, f"From the snapshot {RC_CSV} (scripts/oareda.py).")
 
 api = {"openapi": "3.1.0", "info": {"title": "CUNY colleges (served by the NYC API)", "version": "0.1.0",
        "description": "Generated by cuny.apievangelist.com scripts/export-nyc.py. Each college's API is designed at https://cuny.apievangelist.com/<college>/; these are its operations bound to NY Open Data (data.ny.gov), served at https://api.nyc.apievangelist.com/cuny."},

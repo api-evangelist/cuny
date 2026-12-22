@@ -90,6 +90,17 @@ COMMONS = {
    "properties": {"academicYear": {"type": "string"}, "program": {"type": "string"}, "tapCollegeCode": {"type": "string"},
      "recipients": {"type": "integer"}, "dollars": {"type": "number"}},
    "x-source": {"dataset": "c7f2-hjqd", "map": {"academicYear": "academic_year", "program": "scholarship_name", "tapCollegeCode": "tap_college_code", "recipients": "scholarship_headcount", "dollars": "scholarship_dollars"}}},
+ "student-data-book-count": {"title": "Student Data Book count", "description": "One college x level cell of OAREDA's Student Data Book (insights.cuny.edu): measure is enrollment (students enrolled) or degrees (degrees granted). college cuny is CUNY as a whole; level and sector All are totals, so read them before summing. The export doesn't state the term; retrieved says when it was read.",
+   "type": "object", "properties": {"measure": {"enum": ["enrollment", "degrees"]}, "college": {"type": "string"}, "oaredaName": {"type": "string"},
+     "sector": {"type": "string"}, "level": {"type": "string"}, "value": {"type": "string", "description": "Count; empty where OAREDA shows no value"},
+     "source": {"type": "string", "format": "uri"}, "retrieved": {"type": "string", "format": "date"}},
+   "x-source": {"kind": "tableau", "url": "https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment", "snapshot": "https://cuny.apievangelist.com/data/student-data-book.csv",
+                "map": {"measure": "measure", "college": "college", "oaredaName": "oaredaname", "sector": "sector", "level": "level", "value": "value", "source": "source", "retrieved": "retrieved"}}},
+ "retention-cohort": {"title": "Retention cohort", "description": "University-wide retention, persistence and graduation of first-time freshmen by fall cohort, from OAREDA's Student Data Book. rate is a percent; empty where the cohort hasn't reached that year.",
+   "type": "object", "properties": {"cohort": {"type": "string"}, "studentType": {"type": "string"}, "outcome": {"type": "string"}, "yearsFromEntry": {"type": "string"},
+     "cohortCount": {"type": "string"}, "rate": {"type": "string"}, "footnote": {"type": "string"}, "source": {"type": "string", "format": "uri"}, "retrieved": {"type": "string", "format": "date"}},
+   "x-source": {"kind": "tableau", "url": "https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/RetentionandGraduation", "snapshot": "https://cuny.apievangelist.com/data/retention-cohorts.csv",
+                "map": {"cohort": "cohort", "studentType": "studenttype", "outcome": "outcome", "yearsFromEntry": "yearsfromentry", "cohortCount": "cohortcount", "rate": "rate", "footnote": "footnote", "source": "source", "retrieved": "retrieved"}}},
  "scholarship-record": {"title": "Scholarship record", "description": "A work in CUNY Academic Works (article, thesis, dissertation, report, archival item), from OAI-PMH Dublin Core. college is the college community it sits in; cuny means a university-wide collection.",
    "type": "object", "properties": {"identifier": {"type": "string"}, "title": {"type": "string"}, "creators": {"type": "string", "description": "Semicolon-separated"},
      "date": {"type": "string"}, "year": {"type": "string"}, "type": {"type": "string"}, "college": {"type": "string"}, "collection": {"type": "string"},
@@ -135,6 +146,11 @@ AWS = json.load(open("data/academic-works.json")) if os.path.exists("data/academ
 AW_ID = "fruit.cuny.cuny-academic-works-records"
 AW_CSV = "https://cuny.apievangelist.com/data/academic-works.csv"
 RD_CSV = "https://cuny.apievangelist.com/data/research-datasets.csv"
+SDB = json.load(open("data/student-data-book.json")) if os.path.exists("data/student-data-book.json") else {}
+SDB_ID = "fruit.cuny.cuny-oareda-student-data-book"
+SDB_CSV = "https://cuny.apievangelist.com/data/student-data-book.csv"
+RC_ID = "fruit.cuny.cuny-oareda-retention-cohorts"
+RC_CSV = "https://cuny.apievangelist.com/data/retention-cohorts.csv"
 
 
 # Operations that can't apply to a college: not a missing source, so not a gap. Checked against
@@ -213,6 +229,17 @@ def ops_for(c):
     else:
         add("listResearchDatasets", "get", f"/colleges/{S}/research-datasets", "Research datasets credited to the college's researchers (DataCite)", "research-dataset", "gap",
             {"kind": "none", "note": "No DataCite dataset names this college in a creator affiliation"})
+    for m, op, path, summ in [("enrollment", "listEnrollmentByLevel", "enrollment-by-level", "Enrollment by degree level (OAREDA Student Data Book)"),
+                              ("degrees", "listDegreesGranted", "degrees-granted", "Degrees granted by award level (OAREDA Student Data Book)")]:
+        n = SDB.get("byCollege", {}).get(m, {}).get(S, 0)
+        if n:
+            add(op, "get", f"/colleges/{S}/{path}", summ, "student-data-book-count", "bound",
+                {"kind": "fruit", "dataset": SDB_ID, "url": SDB_CSV, "where": f"measure = '{m}' AND college = '{S}'", "rows": n,
+                 "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"})
+        elif (S, "enrollment") in NA:
+            add(op, "get", f"/colleges/{S}/{path}", summ, "student-data-book-count", "not-applicable", {"kind": "none", "note": NA[(S, "enrollment")]})
+        else:
+            add(op, "get", f"/colleges/{S}/{path}", summ, "student-data-book-count", "gap", {"kind": "none", "note": "Not in OAREDA's Student Data Book"})
     add("listCourses", "get", f"/colleges/{S}/courses", "Course catalog by term", "course", "design",
         {"kind": "none", "note": "Locked in CUNYfirst (Oracle PeopleSoft); no public API"})
     add("createApplication", "post", f"/colleges/{S}/applications", "Start an admissions application", "admissions-application", "design",
@@ -263,7 +290,7 @@ def openapi(c, ops):
             "info": {"title": f"{c['name']} API", "version": "0.1.0",
                      "description": f"Design-first API for {c['name']} (CUNY). Each operation names the public source it is bound to in x-source; x-status is bound (a public source answers), partial, gap (no public source holds it), design (a workflow with no API today) or not-applicable (the operation can't apply to this college; x-source says why).",
                      "license": {"name": "CC BY-NC-SA 4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}},
-            "servers": [{"url": "https://api.nyc.apievangelist.com/cuny", "description": "Live for every operation bound to NY Open Data (x-source kind soda) or to a snapshot this site publishes (kind fruit: DataCite, Academic Works), from a weekly mirror. Others: call x-source directly."}],
+            "servers": [{"url": "https://api.nyc.apievangelist.com/cuny", "description": "Live for every operation bound to NY Open Data (x-source kind soda) or to a snapshot this site publishes (kind fruit: DataCite, Academic Works, OAREDA Student Data Book), from a weekly mirror. Others: call x-source directly."}],
             "security": [{"apiKey": []}],
             "components": {"securitySchemes": {"apiKey": {"type": "apiKey", "in": "header", "name": "x-api-key", "description": "A free key from https://api.nyc.apievangelist.com/keys (GitHub sign-in; 1,000 calls a day)."}}},
             "paths": paths}
@@ -328,7 +355,7 @@ for c in manifest["colleges"]:
         if s["kind"] == "soda":
             src = f'<a href="https://data.ny.gov/d/{s["dataset"]}">NY Open Data {s["dataset"]}</a>' + (f' · {s["rows"]:,} rows' if s.get("rows") else "") + (f' · <b><a href="https://api.nyc.apievangelist.com/cuny{o["path"]}">live</a></b>' if o["status"] == "bound" else "")
         elif s["kind"] == "fruit":
-            label = "Academic Works snapshot" if "academic-works" in s["url"] else "DataCite snapshot"
+            label = "Academic Works snapshot" if "academic-works" in s["url"] else "OAREDA Student Data Book snapshot" if "student-data-book" in s["url"] else "DataCite snapshot"
             src = f'<a href="{s["url"]}">{label}</a>' + (f' · {s["rows"]:,} rows' if s.get("rows") else "") + f' · <b><a href="https://api.nyc.apievangelist.com/cuny{o["path"]}">live</a></b>'
         elif s["kind"] == "oai-pmh":
             src = f'<a href="{s["url"]}?verb=ListSets">Academic Works OAI-PMH</a> <code>{s["params"].get("set") or s.get("filter")}</code>'
@@ -580,18 +607,23 @@ groups = collections.OrderedDict()
 for c, o in live:
     groups.setdefault(o["path"].split("/")[-1] if o["path"].count("/") > 2 else "college", []).append((c, o))
 LABEL = {"college": "College", "enrollment": "Enrollment", "retention": "Retention and graduation", "programs": "Programs",
-         "employees": "Employees", "state-aid": "Excelsior Scholarship", "research-datasets": "Research datasets", "scholarship": "Academic Works"}
-SRC = lambda o: ("NY Open Data " + o["source"]["dataset"]) if o["source"]["kind"] == "soda" else ("Academic Works snapshot" if "academic-works" in o["source"]["url"] else "DataCite snapshot")
+         "employees": "Employees", "state-aid": "Excelsior Scholarship", "research-datasets": "Research datasets", "scholarship": "Academic Works",
+         "enrollment-by-level": "Enrollment by degree level", "degrees-granted": "Degrees granted"}
+SRC = lambda o: ("NY Open Data " + o["source"]["dataset"]) if o["source"]["kind"] == "soda" else ("Academic Works snapshot" if "academic-works" in o["source"]["url"] else "OAREDA Student Data Book" if "student-data-book" in o["source"]["url"] else "DataCite snapshot")
 sec = ""
 for g, items in groups.items():
     lis = "".join(f'<tr><td><code>GET /cuny{o["path"]}</code></td><td class="small">{html.escape(c["name"])}</td><td class="small muted">{SRC(o)}</td></tr>' for c, o in items)
     sec += f'<h3 style="margin-top:1.4em">{LABEL.get(g, g)} <span class="muted small">· {len(items)} routes</span></h3><div class="tablewrap"><table><thead><tr><th>Route</th><th>College</th><th>Source</th></tr></thead><tbody>{lis}</tbody></table></div>'
 wide = [("/colleges", "Every college and school, with the slug each per-college route uses", "type, city"),
         ("/research-datasets", "Every DataCite dataset with a CUNY-affiliated creator", "college, year, publisher, repository, doi")]
+if SDB:
+    wide += [("/enrollment-by-level", "Enrollment by college and degree level, CUNY total included (OAREDA)", "college, level, sector"),
+             ("/degrees-granted", "Degrees granted by college and award level (OAREDA)", "college, level, sector"),
+             ("/retention-cohorts", f"Retention, persistence and graduation of first-time freshmen, fall {SDB['cohorts'][0]} to {SDB['cohorts'][1]} (OAREDA)", "cohort, outcome, yearsFromEntry")]
 if AWS:
     wide.append(("/scholarship", "Every work in Academic Works", "college, year, type, collection"))
 wrows = "".join(f'<tr><td><code>GET /cuny{pth}</code></td><td class="small">{d}</td><td class="small muted">{f}</td></tr>' for pth, d, f in wide)
-abody = f"""<h1>The CUNY API</h1><p class="lead muted">{len(live) + len(wide)} read-only routes, live at <code>{API}</code>. They're served by the <a href="{NYC}/api/">NYC API</a> from a weekly mirror of NY Open Data, DataCite and Academic Works, in the shapes designed on each <a href="/#colleges">college page</a>.</p>
+abody = f"""<h1>The CUNY API</h1><p class="lead muted">{len(live) + len(wide)} read-only routes, live at <code>{API}</code>. They're served by the <a href="{NYC}/api/">NYC API</a> from a weekly mirror of NY Open Data, DataCite, Academic Works and OAREDA's Student Data Book, in the shapes designed on each <a href="/#colleges">college page</a>.</p>
 <h2>Get started</h2><ol class="muted"><li>Get a free key at <a href="https://api.nyc.apievangelist.com/keys">api.nyc.apievangelist.com/keys</a> (GitHub sign-in; 1 call a second, 1,000 a day).</li><li>Send it in the <code>x-api-key</code> header.</li><li>List results come back as <code>{{data, meta, links}}</code>; page with <code>limit</code> (up to 1,000) and <code>links.next</code>. <code>meta.sources</code> names the dataset, snapshot and last sync behind every answer.</li></ol>
 <pre>curl -H "x-api-key: $KEY" "{API}/colleges?limit=3"
 curl -H "x-api-key: $KEY" "{API}/colleges/hunter/enrollment?fallTerm=Fall%202024"

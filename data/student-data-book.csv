@@ -1,0 +1,505 @@
+measure,college,oaredaName,sector,level,value,source,retrieved
+enrollment,baruch,Baruch,Senior,Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,baruch,Baruch,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,baruch,Baruch,Senior,Baccalaureate,16359,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,baruch,Baruch,Senior,Master's,3762,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,baruch,Baruch,Senior,Advanced Certificate,44,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,baruch,Baruch,Senior,Doctoral,26,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,baruch,Baruch,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,baruch,Baruch,Senior,Non-degree,388,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,baruch,Baruch,Senior,All,20579,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,brooklyn,Brooklyn,Senior,Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,brooklyn,Brooklyn,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,brooklyn,Brooklyn,Senior,Baccalaureate,10527,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,brooklyn,Brooklyn,Senior,Master's,2665,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,brooklyn,Brooklyn,Senior,Advanced Certificate,211,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,brooklyn,Brooklyn,Senior,Doctoral,11,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,brooklyn,Brooklyn,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,brooklyn,Brooklyn,Senior,Non-degree,1055,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,brooklyn,Brooklyn,Senior,All,14469,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,ccny,City,Senior,Certificate,11,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,ccny,City,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,ccny,City,Senior,Baccalaureate,13036,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,ccny,City,Senior,Master's,1905,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,ccny,City,Senior,Advanced Certificate,106,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,ccny,City,Senior,Doctoral,231,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,ccny,City,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,ccny,City,Senior,Non-degree,1374,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,ccny,City,Senior,All,16663,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,hunter,Hunter,Senior,Certificate,1,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,hunter,Hunter,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,hunter,Hunter,Senior,Baccalaureate,16258,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,hunter,Hunter,Senior,Master's,4952,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,hunter,Hunter,Senior,Advanced Certificate,235,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,hunter,Hunter,Senior,Doctoral,211,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,hunter,Hunter,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,hunter,Hunter,Senior,Non-degree,1055,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,hunter,Hunter,Senior,All,22712,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,john-jay,John Jay,Senior,Certificate,8,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,john-jay,John Jay,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,john-jay,John Jay,Senior,Baccalaureate,11804,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,john-jay,John Jay,Senior,Master's,1609,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,john-jay,John Jay,Senior,Advanced Certificate,150,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,john-jay,John Jay,Senior,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,john-jay,John Jay,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,john-jay,John Jay,Senior,Non-degree,417,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,john-jay,John Jay,Senior,All,13988,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,lehman,Lehman,Senior,Certificate,97,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,lehman,Lehman,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,lehman,Lehman,Senior,Baccalaureate,10653,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,lehman,Lehman,Senior,Master's,1575,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,lehman,Lehman,Senior,Advanced Certificate,109,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,lehman,Lehman,Senior,Doctoral,55,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,lehman,Lehman,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,lehman,Lehman,Senior,Non-degree,1126,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,lehman,Lehman,Senior,All,13615,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,medgar-evers,Medgar Evers,Senior,Certificate,114,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,medgar-evers,Medgar Evers,Senior,Associate,976,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,medgar-evers,Medgar Evers,Senior,Baccalaureate,2185,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,medgar-evers,Medgar Evers,Senior,Master's,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,medgar-evers,Medgar Evers,Senior,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,medgar-evers,Medgar Evers,Senior,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,medgar-evers,Medgar Evers,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,medgar-evers,Medgar Evers,Senior,Non-degree,510,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,medgar-evers,Medgar Evers,Senior,All,3785,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,city-tech,NYCCT,Senior,Certificate,4,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,city-tech,NYCCT,Senior,Associate,7874,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,city-tech,NYCCT,Senior,Baccalaureate,6507,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,city-tech,NYCCT,Senior,Master's,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,city-tech,NYCCT,Senior,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,city-tech,NYCCT,Senior,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,city-tech,NYCCT,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,city-tech,NYCCT,Senior,Non-degree,867,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,city-tech,NYCCT,Senior,All,15252,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,queens,Queens,Senior,Certificate,2,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,queens,Queens,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,queens,Queens,Senior,Baccalaureate,11812,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,queens,Queens,Senior,Master's,2135,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,queens,Queens,Senior,Advanced Certificate,288,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,queens,Queens,Senior,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,queens,Queens,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,queens,Queens,Senior,Non-degree,677,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,queens,Queens,Senior,All,14914,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,csi,Staten Island,Senior,Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,csi,Staten Island,Senior,Associate,2827,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,csi,Staten Island,Senior,Baccalaureate,7051,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,csi,Staten Island,Senior,Master's,688,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,csi,Staten Island,Senior,Advanced Certificate,61,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,csi,Staten Island,Senior,Doctoral,101,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,csi,Staten Island,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,csi,Staten Island,Senior,Non-degree,604,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,csi,Staten Island,Senior,All,11332,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,york,York,Senior,Certificate,1,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,york,York,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,york,York,Senior,Baccalaureate,4248,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,york,York,Senior,Master's,256,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,york,York,Senior,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,york,York,Senior,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,york,York,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,york,York,Senior,Non-degree,1985,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,york,York,Senior,All,6490,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,graduate-center,Graduate School,Senior,Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,graduate-center,Graduate School,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,graduate-center,Graduate School,Senior,Baccalaureate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,graduate-center,Graduate School,Senior,Master's,553,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,graduate-center,Graduate School,Senior,Advanced Certificate,6,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,graduate-center,Graduate School,Senior,Doctoral,2612,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,graduate-center,Graduate School,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,graduate-center,Graduate School,Senior,Non-degree,31,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,graduate-center,Graduate School,Senior,All,3202,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,journalism,Journalism,Senior,Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,journalism,Journalism,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,journalism,Journalism,Senior,Baccalaureate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,journalism,Journalism,Senior,Master's,215,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,journalism,Journalism,Senior,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,journalism,Journalism,Senior,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,journalism,Journalism,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,journalism,Journalism,Senior,Non-degree,8,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,journalism,Journalism,Senior,All,223,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,sps,Professional Studies,Senior,Certificate,265,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,sps,Professional Studies,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,sps,Professional Studies,Senior,Baccalaureate,2974,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,sps,Professional Studies,Senior,Master's,1322,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,sps,Professional Studies,Senior,Advanced Certificate,134,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,sps,Professional Studies,Senior,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,sps,Professional Studies,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,sps,Professional Studies,Senior,Non-degree,91,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,sps,Professional Studies,Senior,All,4786,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,labor-urban,Labor & Urban Studies,Senior,Certificate,54,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,labor-urban,Labor & Urban Studies,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,labor-urban,Labor & Urban Studies,Senior,Baccalaureate,72,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,labor-urban,Labor & Urban Studies,Senior,Master's,109,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,labor-urban,Labor & Urban Studies,Senior,Advanced Certificate,99,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,labor-urban,Labor & Urban Studies,Senior,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,labor-urban,Labor & Urban Studies,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,labor-urban,Labor & Urban Studies,Senior,Non-degree,212,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,labor-urban,Labor & Urban Studies,Senior,All,546,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,public-health,Public Health,Senior,Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,public-health,Public Health,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,public-health,Public Health,Senior,Baccalaureate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,public-health,Public Health,Senior,Master's,828,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,public-health,Public Health,Senior,Advanced Certificate,58,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,public-health,Public Health,Senior,Doctoral,112,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,public-health,Public Health,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,public-health,Public Health,Senior,Non-degree,4,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,public-health,Public Health,Senior,All,1002,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,law,Law School,Senior,Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,law,Law School,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,law,Law School,Senior,Baccalaureate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,law,Law School,Senior,Master's,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,law,Law School,Senior,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,law,Law School,Senior,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,law,Law School,Senior,First-professional,691,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,law,Law School,Senior,Non-degree,5,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,law,Law School,Senior,All,696,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,medicine,Medical School,Senior,Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,medicine,Medical School,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,medicine,Medical School,Senior,Baccalaureate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,medicine,Medical School,Senior,Master's,102,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,medicine,Medical School,Senior,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,medicine,Medical School,Senior,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,medicine,Medical School,Senior,First-professional,264,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,medicine,Medical School,Senior,Non-degree,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,medicine,Medical School,Senior,All,366,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,bmcc,BMCC,Community,Certificate,138,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,bmcc,BMCC,Community,Associate,20168,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,bmcc,BMCC,Community,Baccalaureate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,bmcc,BMCC,Community,Master's,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,bmcc,BMCC,Community,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,bmcc,BMCC,Community,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,bmcc,BMCC,Community,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,bmcc,BMCC,Community,Non-degree,1594,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,bmcc,BMCC,Community,All,21900,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,bronx-cc,Bronx,Community,Certificate,149,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,bronx-cc,Bronx,Community,Associate,6370,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,bronx-cc,Bronx,Community,Baccalaureate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,bronx-cc,Bronx,Community,Master's,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,bronx-cc,Bronx,Community,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,bronx-cc,Bronx,Community,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,bronx-cc,Bronx,Community,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,bronx-cc,Bronx,Community,Non-degree,826,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,bronx-cc,Bronx,Community,All,7345,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,guttman,Guttman,Community,Certificate,9,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,guttman,Guttman,Community,Associate,999,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,guttman,Guttman,Community,Baccalaureate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,guttman,Guttman,Community,Master's,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,guttman,Guttman,Community,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,guttman,Guttman,Community,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,guttman,Guttman,Community,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,guttman,Guttman,Community,Non-degree,134,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,guttman,Guttman,Community,All,1142,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,hostos,Hostos,Community,Certificate,278,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,hostos,Hostos,Community,Associate,4884,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,hostos,Hostos,Community,Baccalaureate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,hostos,Hostos,Community,Master's,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,hostos,Hostos,Community,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,hostos,Hostos,Community,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,hostos,Hostos,Community,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,hostos,Hostos,Community,Non-degree,691,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,hostos,Hostos,Community,All,5853,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,kingsborough,Kingsborough,Community,Certificate,8,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,kingsborough,Kingsborough,Community,Associate,7875,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,kingsborough,Kingsborough,Community,Baccalaureate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,kingsborough,Kingsborough,Community,Master's,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,kingsborough,Kingsborough,Community,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,kingsborough,Kingsborough,Community,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,kingsborough,Kingsborough,Community,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,kingsborough,Kingsborough,Community,Non-degree,11367,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,kingsborough,Kingsborough,Community,All,19250,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,laguardia,LaGuardia,Community,Certificate,642,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,laguardia,LaGuardia,Community,Associate,11914,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,laguardia,LaGuardia,Community,Baccalaureate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,laguardia,LaGuardia,Community,Master's,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,laguardia,LaGuardia,Community,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,laguardia,LaGuardia,Community,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,laguardia,LaGuardia,Community,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,laguardia,LaGuardia,Community,Non-degree,3218,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,laguardia,LaGuardia,Community,All,15774,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,queensborough,Queensborough,Community,Certificate,5,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,queensborough,Queensborough,Community,Associate,9081,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,queensborough,Queensborough,Community,Baccalaureate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,queensborough,Queensborough,Community,Master's,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,queensborough,Queensborough,Community,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,queensborough,Queensborough,Community,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,queensborough,Queensborough,Community,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,queensborough,Queensborough,Community,Non-degree,1533,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,queensborough,Queensborough,Community,All,10619,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,All,Certificate,1786,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,All,Associate,72968,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,All,Baccalaureate,113486,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,All,Master's,22676,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,All,Advanced Certificate,1501,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,All,Doctoral,3359,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,All,First-professional,955,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,All,Non-degree,29772,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,All,All,246503,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,Senior,Certificate,557,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,Senior,Associate,11677,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,Senior,Baccalaureate,113486,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,Senior,Master's,22676,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,Senior,Advanced Certificate,1501,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,Senior,Doctoral,3359,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,Senior,First-professional,955,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,Senior,Non-degree,10409,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,Senior,All,164620,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,Community,Certificate,1229,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,Community,Associate,61291,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,Community,Baccalaureate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,Community,Master's,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,Community,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,Community,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,Community,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,Community,Non-degree,19363,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+enrollment,cuny,All,Community,All,81883,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment,2026-12-22
+degrees,baruch,Baruch,Senior,Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,bmcc,BMCC,Community,Certificate,25,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,bronx-cc,Bronx,Community,Certificate,26,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,brooklyn,Brooklyn,Senior,Certificate,1,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,ccny,City,Senior,Certificate,22,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,graduate-center,Graduate School,Senior,Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,guttman,Guttman,Community,Certificate,21,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,hostos,Hostos,Community,Certificate,26,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,hunter,Hunter,Senior,Certificate,99,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,john-jay,John Jay,Senior,Certificate,51,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,journalism,Journalism,Senior,Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,kingsborough,Kingsborough,Community,Certificate,4,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,labor-urban,Labor & Urban Studies,Senior,Certificate,52,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,laguardia,LaGuardia,Community,Certificate,54,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,law,Law School,Senior,Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,lehman,Lehman,Senior,Certificate,58,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,medgar-evers,Medgar Evers,Senior,Certificate,1,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,medicine,Medical School,Senior,Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,city-tech,NYCCT,Senior,Certificate,4,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,sps,Professional Studies,Senior,Certificate,117,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,public-health,Public Health,Senior,Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,queens,Queens,Senior,Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,queensborough,Queensborough,Community,Certificate,3,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,csi,Staten Island,Senior,Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,york,York,Senior,Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,Senior,Certificate,405,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,Community,Certificate,159,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,All,Certificate,564,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,baruch,Baruch,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,bmcc,BMCC,Community,Associate,3214,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,bronx-cc,Bronx,Community,Associate,867,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,brooklyn,Brooklyn,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,ccny,City,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,graduate-center,Graduate School,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,guttman,Guttman,Community,Associate,126,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,hostos,Hostos,Community,Associate,752,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,hunter,Hunter,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,john-jay,John Jay,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,journalism,Journalism,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,kingsborough,Kingsborough,Community,Associate,1681,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,labor-urban,Labor & Urban Studies,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,laguardia,LaGuardia,Community,Associate,1769,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,law,Law School,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,lehman,Lehman,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,medgar-evers,Medgar Evers,Senior,Associate,272,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,medicine,Medical School,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,city-tech,NYCCT,Senior,Associate,1074,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,sps,Professional Studies,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,public-health,Public Health,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,queens,Queens,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,queensborough,Queensborough,Community,Associate,1456,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,csi,Staten Island,Senior,Associate,518,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,york,York,Senior,Associate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,Senior,Associate,1864,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,Community,Associate,9865,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,All,Associate,11729,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,baruch,Baruch,Senior,Baccalaureate,3516,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,bmcc,BMCC,Community,Baccalaureate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,bronx-cc,Bronx,Community,Baccalaureate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,brooklyn,Brooklyn,Senior,Baccalaureate,2137,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,ccny,City,Senior,Baccalaureate,1972,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,graduate-center,Graduate School,Senior,Baccalaureate,79,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,guttman,Guttman,Community,Baccalaureate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,hostos,Hostos,Community,Baccalaureate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,hunter,Hunter,Senior,Baccalaureate,3327,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,john-jay,John Jay,Senior,Baccalaureate,2706,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,journalism,Journalism,Senior,Baccalaureate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,kingsborough,Kingsborough,Community,Baccalaureate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,labor-urban,Labor & Urban Studies,Senior,Baccalaureate,12,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,laguardia,LaGuardia,Community,Baccalaureate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,law,Law School,Senior,Baccalaureate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,lehman,Lehman,Senior,Baccalaureate,2124,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,medgar-evers,Medgar Evers,Senior,Baccalaureate,396,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,medicine,Medical School,Senior,Baccalaureate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,city-tech,NYCCT,Senior,Baccalaureate,1146,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,sps,Professional Studies,Senior,Baccalaureate,816,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,public-health,Public Health,Senior,Baccalaureate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,queens,Queens,Senior,Baccalaureate,1668,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,queensborough,Queensborough,Community,Baccalaureate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,csi,Staten Island,Senior,Baccalaureate,1308,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,york,York,Senior,Baccalaureate,810,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,Senior,Baccalaureate,22017,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,Community,Baccalaureate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,All,Baccalaureate,22017,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,baruch,Baruch,Senior,Master's,1409,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,bmcc,BMCC,Community,Master's,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,bronx-cc,Bronx,Community,Master's,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,brooklyn,Brooklyn,Senior,Master's,894,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,ccny,City,Senior,Master's,697,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,graduate-center,Graduate School,Senior,Master's,195,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,guttman,Guttman,Community,Master's,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,hostos,Hostos,Community,Master's,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,hunter,Hunter,Senior,Master's,1885,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,john-jay,John Jay,Senior,Master's,647,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,journalism,Journalism,Senior,Master's,84,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,kingsborough,Kingsborough,Community,Master's,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,labor-urban,Labor & Urban Studies,Senior,Master's,40,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,laguardia,LaGuardia,Community,Master's,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,law,Law School,Senior,Master's,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,lehman,Lehman,Senior,Master's,571,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,medgar-evers,Medgar Evers,Senior,Master's,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,medicine,Medical School,Senior,Master's,34,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,city-tech,NYCCT,Senior,Master's,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,sps,Professional Studies,Senior,Master's,367,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,public-health,Public Health,Senior,Master's,268,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,queens,Queens,Senior,Master's,817,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,queensborough,Queensborough,Community,Master's,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,csi,Staten Island,Senior,Master's,251,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,york,York,Senior,Master's,121,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,Senior,Master's,8280,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,Community,Master's,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,All,Master's,8280,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,baruch,Baruch,Senior,Advanced Certificate,17,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,bmcc,BMCC,Community,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,bronx-cc,Bronx,Community,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,brooklyn,Brooklyn,Senior,Advanced Certificate,107,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,ccny,City,Senior,Advanced Certificate,98,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,graduate-center,Graduate School,Senior,Advanced Certificate,71,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,guttman,Guttman,Community,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,hostos,Hostos,Community,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,hunter,Hunter,Senior,Advanced Certificate,132,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,john-jay,John Jay,Senior,Advanced Certificate,234,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,journalism,Journalism,Senior,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,kingsborough,Kingsborough,Community,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,labor-urban,Labor & Urban Studies,Senior,Advanced Certificate,56,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,laguardia,LaGuardia,Community,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,law,Law School,Senior,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,lehman,Lehman,Senior,Advanced Certificate,51,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,medgar-evers,Medgar Evers,Senior,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,medicine,Medical School,Senior,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,city-tech,NYCCT,Senior,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,sps,Professional Studies,Senior,Advanced Certificate,100,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,public-health,Public Health,Senior,Advanced Certificate,26,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,queens,Queens,Senior,Advanced Certificate,169,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,queensborough,Queensborough,Community,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,csi,Staten Island,Senior,Advanced Certificate,35,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,york,York,Senior,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,Senior,Advanced Certificate,1096,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,Community,Advanced Certificate,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,All,Advanced Certificate,1096,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,baruch,Baruch,Senior,Master of Philosophy,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,bmcc,BMCC,Community,Master of Philosophy,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,bronx-cc,Bronx,Community,Master of Philosophy,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,brooklyn,Brooklyn,Senior,Master of Philosophy,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,ccny,City,Senior,Master of Philosophy,33,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,graduate-center,Graduate School,Senior,Master of Philosophy,290,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,guttman,Guttman,Community,Master of Philosophy,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,hostos,Hostos,Community,Master of Philosophy,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,hunter,Hunter,Senior,Master of Philosophy,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,john-jay,John Jay,Senior,Master of Philosophy,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,journalism,Journalism,Senior,Master of Philosophy,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,kingsborough,Kingsborough,Community,Master of Philosophy,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,labor-urban,Labor & Urban Studies,Senior,Master of Philosophy,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,laguardia,LaGuardia,Community,Master of Philosophy,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,law,Law School,Senior,Master of Philosophy,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,lehman,Lehman,Senior,Master of Philosophy,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,medgar-evers,Medgar Evers,Senior,Master of Philosophy,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,medicine,Medical School,Senior,Master of Philosophy,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,city-tech,NYCCT,Senior,Master of Philosophy,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,sps,Professional Studies,Senior,Master of Philosophy,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,public-health,Public Health,Senior,Master of Philosophy,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,queens,Queens,Senior,Master of Philosophy,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,queensborough,Queensborough,Community,Master of Philosophy,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,csi,Staten Island,Senior,Master of Philosophy,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,york,York,Senior,Master of Philosophy,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,Senior,Master of Philosophy,323,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,Community,Master of Philosophy,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,All,Master of Philosophy,323,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,baruch,Baruch,Senior,Doctoral,5,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,bmcc,BMCC,Community,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,bronx-cc,Bronx,Community,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,brooklyn,Brooklyn,Senior,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,ccny,City,Senior,Doctoral,42,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,graduate-center,Graduate School,Senior,Doctoral,311,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,guttman,Guttman,Community,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,hostos,Hostos,Community,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,hunter,Hunter,Senior,Doctoral,43,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,john-jay,John Jay,Senior,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,journalism,Journalism,Senior,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,kingsborough,Kingsborough,Community,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,labor-urban,Labor & Urban Studies,Senior,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,laguardia,LaGuardia,Community,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,law,Law School,Senior,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,lehman,Lehman,Senior,Doctoral,4,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,medgar-evers,Medgar Evers,Senior,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,medicine,Medical School,Senior,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,city-tech,NYCCT,Senior,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,sps,Professional Studies,Senior,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,public-health,Public Health,Senior,Doctoral,10,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,queens,Queens,Senior,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,queensborough,Queensborough,Community,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,csi,Staten Island,Senior,Doctoral,23,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,york,York,Senior,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,Senior,Doctoral,438,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,Community,Doctoral,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,All,Doctoral,438,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,baruch,Baruch,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,bmcc,BMCC,Community,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,bronx-cc,Bronx,Community,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,brooklyn,Brooklyn,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,ccny,City,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,graduate-center,Graduate School,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,guttman,Guttman,Community,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,hostos,Hostos,Community,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,hunter,Hunter,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,john-jay,John Jay,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,journalism,Journalism,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,kingsborough,Kingsborough,Community,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,labor-urban,Labor & Urban Studies,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,laguardia,LaGuardia,Community,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,law,Law School,Senior,First-professional,195,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,lehman,Lehman,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,medgar-evers,Medgar Evers,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,medicine,Medical School,Senior,First-professional,59,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,city-tech,NYCCT,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,sps,Professional Studies,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,public-health,Public Health,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,queens,Queens,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,queensborough,Queensborough,Community,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,csi,Staten Island,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,york,York,Senior,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,Senior,First-professional,254,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,Community,First-professional,,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,All,First-professional,254,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,baruch,Baruch,Senior,All,4947,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,bmcc,BMCC,Community,All,3239,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,bronx-cc,Bronx,Community,All,893,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,brooklyn,Brooklyn,Senior,All,3139,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,ccny,City,Senior,All,2864,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,graduate-center,Graduate School,Senior,All,946,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,guttman,Guttman,Community,All,147,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,hostos,Hostos,Community,All,778,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,hunter,Hunter,Senior,All,5486,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,john-jay,John Jay,Senior,All,3638,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,journalism,Journalism,Senior,All,84,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,kingsborough,Kingsborough,Community,All,1685,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,labor-urban,Labor & Urban Studies,Senior,All,160,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,laguardia,LaGuardia,Community,All,1823,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,law,Law School,Senior,All,195,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,lehman,Lehman,Senior,All,2808,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,medgar-evers,Medgar Evers,Senior,All,669,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,medicine,Medical School,Senior,All,93,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,city-tech,NYCCT,Senior,All,2224,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,sps,Professional Studies,Senior,All,1400,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,public-health,Public Health,Senior,All,304,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,queens,Queens,Senior,All,2654,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,queensborough,Queensborough,Community,All,1459,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,csi,Staten Island,Senior,All,2135,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,york,York,Senior,All,931,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,Senior,All,34677,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,Community,All,10024,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22
+degrees,cuny,All,All,All,44701,https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/DegreesGranted,2026-12-22

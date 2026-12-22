@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuny.apievangelist.com/commons/retention-cohort.json",
+  "title": "Retention cohort",
+  "description": "University-wide retention, persistence and graduation of first-time freshmen by fall cohort, from OAREDA's Student Data Book. rate is a percent; empty where the cohort hasn't reached that year.",
+  "type": "object",
+  "properties": {
+    "cohort": {
+      "type": "string"
+    },
+    "studentType": {
+      "type": "string"
+    },
+    "outcome": {
+      "type": "string"
+    },
+    "yearsFromEntry": {
+      "type": "string"
+    },
+    "cohortCount": {
+      "type": "string"
+    },
+    "rate": {
+      "type": "string"
+    },
+    "footnote": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "format": "uri"
+    },
+    "retrieved": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "x-source": {
+    "kind": "tableau",
+    "url": "https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/RetentionandGraduation",
+    "snapshot": "https://cuny.apievangelist.com/data/retention-cohorts.csv",
+    "map": {
+      "cohort": "cohort",
+      "studentType": "studenttype",
+      "outcome": "outcome",
+      "yearsFromEntry": "yearsfromentry",
+      "cohortCount": "cohortcount",
+      "rate": "rate",
+      "footnote": "footnote",
+      "source": "source",
+      "retrieved": "retrieved"
+    }
+  }
+}

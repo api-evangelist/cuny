@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cuny.apievangelist.com/commons/student-data-book-count.json",
+  "title": "Student Data Book count",
+  "description": "One college x level cell of OAREDA's Student Data Book (insights.cuny.edu): measure is enrollment (students enrolled) or degrees (degrees granted). college cuny is CUNY as a whole; level and sector All are totals, so read them before summing. The export doesn't state the term; retrieved says when it was read.",
+  "type": "object",
+  "properties": {
+    "measure": {
+      "enum": [
+        "enrollment",
+        "degrees"
+      ]
+    },
+    "college": {
+      "type": "string"
+    },
+    "oaredaName": {
+      "type": "string"
+    },
+    "sector": {
+      "type": "string"
+    },
+    "level": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string",
+      "description": "Count; empty where OAREDA shows no value"
+    },
+    "source": {
+      "type": "string",
+      "format": "uri"
+    },
+    "retrieved": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "x-source": {
+    "kind": "tableau",
+    "url": "https://insights.cuny.edu/t/CUNYGuest/views/StudentDataBook/Enrollment",
+    "snapshot": "https://cuny.apievangelist.com/data/student-data-book.csv",
+    "map": {
+      "measure": "measure",
+      "college": "college",
+      "oaredaName": "oaredaname",
+      "sector": "sector",
+      "level": "level",
+      "value": "value",
+      "source": "source",
+      "retrieved": "retrieved"
+    }
+  }
+}

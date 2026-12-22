@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "colleges": [
   {
    "slug": "baruch",
@@ -192,6 +192,40 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/baruch/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'enrollment' AND college = 'baruch'",
+      "rows": 6,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/baruch/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'degrees' AND college = 'baruch'",
+      "rows": 5,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/baruch/courses",
@@ -219,7 +253,7 @@
     }
    ],
    "counts": {
-    "bound": 9,
+    "bound": 11,
     "partial": 1,
     "design": 2
    }
@@ -414,6 +448,40 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/brooklyn/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'enrollment' AND college = 'brooklyn'",
+      "rows": 6,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/brooklyn/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'degrees' AND college = 'brooklyn'",
+      "rows": 5,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/brooklyn/courses",
@@ -441,7 +509,7 @@
     }
    ],
    "counts": {
-    "bound": 9,
+    "bound": 11,
     "gap": 1,
     "design": 2
    }
@@ -636,6 +704,40 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/ccny/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'enrollment' AND college = 'ccny'",
+      "rows": 7,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/ccny/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'degrees' AND college = 'ccny'",
+      "rows": 7,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/ccny/courses",
@@ -663,7 +765,7 @@
     }
    ],
    "counts": {
-    "bound": 9,
+    "bound": 11,
     "gap": 1,
     "design": 2
    }
@@ -859,6 +961,40 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/hunter/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'enrollment' AND college = 'hunter'",
+      "rows": 7,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/hunter/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'degrees' AND college = 'hunter'",
+      "rows": 6,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/hunter/courses",
@@ -886,7 +1022,7 @@
     }
    ],
    "counts": {
-    "bound": 9,
+    "bound": 11,
     "partial": 1,
     "design": 2
    }
@@ -1082,6 +1218,40 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/john-jay/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'enrollment' AND college = 'john-jay'",
+      "rows": 6,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/john-jay/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'degrees' AND college = 'john-jay'",
+      "rows": 5,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/john-jay/courses",
@@ -1109,7 +1279,7 @@
     }
    ],
    "counts": {
-    "bound": 9,
+    "bound": 11,
     "gap": 1,
     "design": 2
    }
@@ -1304,6 +1474,40 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/lehman/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'enrollment' AND college = 'lehman'",
+      "rows": 7,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/lehman/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'degrees' AND college = 'lehman'",
+      "rows": 6,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/lehman/courses",
@@ -1331,7 +1535,7 @@
     }
    ],
    "counts": {
-    "bound": 9,
+    "bound": 11,
     "gap": 1,
     "design": 2
    }
@@ -1527,6 +1731,40 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/queens/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'enrollment' AND college = 'queens'",
+      "rows": 6,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/queens/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'degrees' AND college = 'queens'",
+      "rows": 4,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/queens/courses",
@@ -1554,7 +1792,7 @@
     }
    ],
    "counts": {
-    "bound": 9,
+    "bound": 11,
     "partial": 1,
     "design": 2
    }
@@ -1749,6 +1987,40 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/york/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'enrollment' AND college = 'york'",
+      "rows": 5,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/york/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'degrees' AND college = 'york'",
+      "rows": 3,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/york/courses",
@@ -1776,7 +2048,7 @@
     }
    ],
    "counts": {
-    "bound": 9,
+    "bound": 11,
     "gap": 1,
     "design": 2
    }
@@ -1971,6 +2243,40 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/medgar-evers/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'enrollment' AND college = 'medgar-evers'",
+      "rows": 5,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/medgar-evers/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'degrees' AND college = 'medgar-evers'",
+      "rows": 4,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/medgar-evers/courses",
@@ -1998,7 +2304,7 @@
     }
    ],
    "counts": {
-    "bound": 9,
+    "bound": 11,
     "gap": 1,
     "design": 2
    }
@@ -2194,6 +2500,40 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/city-tech/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'enrollment' AND college = 'city-tech'",
+      "rows": 5,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/city-tech/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'degrees' AND college = 'city-tech'",
+      "rows": 4,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/city-tech/courses",
@@ -2221,7 +2561,7 @@
     }
    ],
    "counts": {
-    "bound": 9,
+    "bound": 11,
     "gap": 1,
     "design": 2
    }
@@ -2416,6 +2756,40 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/csi/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'enrollment' AND college = 'csi'",
+      "rows": 7,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/csi/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'degrees' AND college = 'csi'",
+      "rows": 6,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/csi/courses",
@@ -2443,7 +2817,7 @@
     }
    ],
    "counts": {
-    "bound": 9,
+    "bound": 11,
     "gap": 1,
     "design": 2
    }
@@ -2640,6 +3014,40 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/bmcc/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'enrollment' AND college = 'bmcc'",
+      "rows": 4,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/bmcc/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'degrees' AND college = 'bmcc'",
+      "rows": 3,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/bmcc/courses",
@@ -2667,7 +3075,7 @@
     }
    ],
    "counts": {
-    "bound": 9,
+    "bound": 11,
     "partial": 1,
     "design": 2
    }
@@ -2863,6 +3271,40 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/bronx-cc/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'enrollment' AND college = 'bronx-cc'",
+      "rows": 4,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/bronx-cc/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'degrees' AND college = 'bronx-cc'",
+      "rows": 3,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/bronx-cc/courses",
@@ -2890,7 +3332,7 @@
     }
    ],
    "counts": {
-    "bound": 9,
+    "bound": 11,
     "gap": 1,
     "design": 2
    }
@@ -3081,6 +3523,40 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/guttman/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'enrollment' AND college = 'guttman'",
+      "rows": 4,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/guttman/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'degrees' AND college = 'guttman'",
+      "rows": 3,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/guttman/courses",
@@ -3108,7 +3584,7 @@
     }
    ],
    "counts": {
-    "bound": 8,
+    "bound": 10,
     "gap": 2,
     "design": 2
    }
@@ -3300,6 +3776,40 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/hostos/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'enrollment' AND college = 'hostos'",
+      "rows": 4,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/hostos/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'degrees' AND college = 'hostos'",
+      "rows": 3,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/hostos/courses",
@@ -3327,7 +3837,7 @@
     }
    ],
    "counts": {
-    "bound": 8,
+    "bound": 10,
     "gap": 2,
     "design": 2
    }
@@ -3523,6 +4033,40 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/kingsborough/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'enrollment' AND college = 'kingsborough'",
+      "rows": 4,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/kingsborough/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'degrees' AND college = 'kingsborough'",
+      "rows": 3,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/kingsborough/courses",
@@ -3550,7 +4094,7 @@
     }
    ],
    "counts": {
-    "bound": 9,
+    "bound": 11,
     "gap": 1,
     "design": 2
    }
@@ -3746,6 +4290,40 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/laguardia/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'enrollment' AND college = 'laguardia'",
+      "rows": 4,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/laguardia/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'degrees' AND college = 'laguardia'",
+      "rows": 3,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/laguardia/courses",
@@ -3773,7 +4351,7 @@
     }
    ],
    "counts": {
-    "bound": 9,
+    "bound": 11,
     "gap": 1,
     "design": 2
    }
@@ -3969,6 +4547,40 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/queensborough/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'enrollment' AND college = 'queensborough'",
+      "rows": 4,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/queensborough/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'degrees' AND college = 'queensborough'",
+      "rows": 3,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/queensborough/courses",
@@ -3996,7 +4608,7 @@
     }
    ],
    "counts": {
-    "bound": 9,
+    "bound": 11,
     "gap": 1,
     "design": 2
    }
@@ -4189,6 +4801,40 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/graduate-center/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'enrollment' AND college = 'graduate-center'",
+      "rows": 5,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/graduate-center/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'degrees' AND college = 'graduate-center'",
+      "rows": 6,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/graduate-center/courses",
@@ -4216,7 +4862,7 @@
     }
    ],
    "counts": {
-    "bound": 8,
+    "bound": 10,
     "not-applicable": 1,
     "gap": 1,
     "design": 2
@@ -4406,6 +5052,40 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/law/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'enrollment' AND college = 'law'",
+      "rows": 3,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/law/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'degrees' AND college = 'law'",
+      "rows": 2,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/law/courses",
@@ -4433,7 +5113,7 @@
     }
    ],
    "counts": {
-    "bound": 7,
+    "bound": 9,
     "not-applicable": 2,
     "gap": 1,
     "design": 2
@@ -4614,6 +5294,40 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/journalism/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'enrollment' AND college = 'journalism'",
+      "rows": 3,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/journalism/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'degrees' AND college = 'journalism'",
+      "rows": 2,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/journalism/courses",
@@ -4641,7 +5355,7 @@
     }
    ],
    "counts": {
-    "bound": 5,
+    "bound": 7,
     "not-applicable": 2,
     "gap": 3,
     "design": 2
@@ -4830,6 +5544,40 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/public-health/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'enrollment' AND college = 'public-health'",
+      "rows": 5,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/public-health/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'degrees' AND college = 'public-health'",
+      "rows": 4,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/public-health/courses",
@@ -4857,7 +5605,7 @@
     }
    ],
    "counts": {
-    "bound": 7,
+    "bound": 9,
     "not-applicable": 2,
     "gap": 1,
     "design": 2
@@ -5038,6 +5786,40 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/sps/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'enrollment' AND college = 'sps'",
+      "rows": 6,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/sps/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'degrees' AND college = 'sps'",
+      "rows": 5,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/sps/courses",
@@ -5065,7 +5847,7 @@
     }
    ],
    "counts": {
-    "bound": 5,
+    "bound": 7,
     "gap": 5,
     "design": 2
    }
@@ -5252,6 +6034,40 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/labor-urban/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'enrollment' AND college = 'labor-urban'",
+      "rows": 6,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/labor-urban/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'degrees' AND college = 'labor-urban'",
+      "rows": 5,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/labor-urban/courses",
@@ -5279,7 +6095,7 @@
     }
    ],
    "counts": {
-    "bound": 7,
+    "bound": 9,
     "gap": 3,
     "design": 2
    }
@@ -5441,6 +6257,40 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/medicine/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'enrollment' AND college = 'medicine'",
+      "rows": 3,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/medicine/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "bound",
+     "source": {
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-oareda-student-data-book",
+      "url": "https://cuny.apievangelist.com/data/student-data-book.csv",
+      "where": "measure = 'degrees' AND college = 'medicine'",
+      "rows": 3,
+      "note": "OAREDA Student Data Book on insights.cuny.edu (Tableau, guest), snapshotted by scripts/oareda.py"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/medicine/courses",
@@ -5468,7 +6318,7 @@
     }
    ],
    "counts": {
-    "bound": 4,
+    "bound": 6,
     "not-applicable": 2,
     "gap": 3,
     "design": 2
@@ -5651,6 +6501,32 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/macaulay/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "not-applicable",
+     "source": {
+      "kind": "none",
+      "note": "Macaulay students enroll through a home senior college, so they're counted there"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/macaulay/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "not-applicable",
+     "source": {
+      "kind": "none",
+      "note": "Macaulay students enroll through a home senior college, so they're counted there"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/macaulay/courses",
@@ -5679,7 +6555,7 @@
    ],
    "counts": {
     "bound": 5,
-    "not-applicable": 5,
+    "not-applicable": 7,
     "design": 2
    }
   },
@@ -5856,6 +6732,32 @@
      "many": true
     },
     {
+     "operationId": "listEnrollmentByLevel",
+     "method": "get",
+     "path": "/colleges/central-office/enrollment-by-level",
+     "summary": "Enrollment by degree level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "not-applicable",
+     "source": {
+      "kind": "none",
+      "note": "The Central Office enrolls no students"
+     },
+     "many": true
+    },
+    {
+     "operationId": "listDegreesGranted",
+     "method": "get",
+     "path": "/colleges/central-office/degrees-granted",
+     "summary": "Degrees granted by award level (OAREDA Student Data Book)",
+     "schema": "student-data-book-count",
+     "status": "not-applicable",
+     "source": {
+      "kind": "none",
+      "note": "The Central Office enrolls no students"
+     },
+     "many": true
+    },
+    {
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/central-office/courses",
@@ -5884,7 +6786,7 @@
    ],
    "counts": {
     "partial": 2,
-    "not-applicable": 4,
+    "not-applicable": 6,
     "bound": 3,
     "gap": 1,
     "design": 2
