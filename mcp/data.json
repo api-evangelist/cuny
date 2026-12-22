@@ -1,0 +1,689 @@
+{
+ "generated": "2026-12-21",
+ "api": "https://api.nyc.apievangelist.com/cuny",
+ "site": "https://cuny.apievangelist.com",
+ "routes": 181,
+ "colleges": [
+  {
+   "slug": "baruch",
+   "name": "Baruch College",
+   "type": "Senior College",
+   "host": "baruch.cuny.edu",
+   "ipeds": "190512",
+   "names": [
+    "Baruch College",
+    "CUNY Baruch College",
+    "baruch",
+    "baruch.cuny.edu"
+   ],
+   "profile": true,
+   "live": [
+    "enrollment",
+    "retention",
+    "programs",
+    "employees",
+    "state-aid",
+    "research-datasets",
+    "scholarship"
+   ],
+   "missing": {}
+  },
+  {
+   "slug": "brooklyn",
+   "name": "Brooklyn College",
+   "type": "Senior College",
+   "host": "brooklyn.cuny.edu",
+   "ipeds": "190549",
+   "names": [
+    "Brooklyn College",
+    "CUNY Brooklyn College",
+    "brooklyn",
+    "brooklyn.cuny.edu"
+   ],
+   "profile": true,
+   "live": [
+    "enrollment",
+    "retention",
+    "programs",
+    "employees",
+    "state-aid",
+    "research-datasets",
+    "scholarship"
+   ],
+   "missing": {}
+  },
+  {
+   "slug": "ccny",
+   "name": "The City College of New York",
+   "type": "Senior College",
+   "host": "ccny.cuny.edu",
+   "ipeds": "190567",
+   "names": [
+    "CUNY City College",
+    "City College",
+    "The City College of New York",
+    "ccny",
+    "ccny.cuny.edu"
+   ],
+   "profile": true,
+   "live": [
+    "enrollment",
+    "retention",
+    "programs",
+    "employees",
+    "state-aid",
+    "research-datasets",
+    "scholarship"
+   ],
+   "missing": {}
+  },
+  {
+   "slug": "hunter",
+   "name": "Hunter College",
+   "type": "Senior College",
+   "host": "hunter.cuny.edu",
+   "ipeds": "190594",
+   "names": [
+    "CUNY Hunter College",
+    "Hunter College",
+    "hunter",
+    "hunter.cuny.edu"
+   ],
+   "profile": true,
+   "live": [
+    "enrollment",
+    "retention",
+    "programs",
+    "employees",
+    "state-aid",
+    "research-datasets",
+    "scholarship"
+   ],
+   "missing": {}
+  },
+  {
+   "slug": "john-jay",
+   "name": "John Jay College of Criminal Justice",
+   "type": "Senior College",
+   "host": "jjay.cuny.edu",
+   "ipeds": "190600",
+   "names": [
+    "CUNY John Jay College of Criminal Justice",
+    "John Jay College",
+    "John Jay College of Criminal Justice",
+    "jjay.cuny.edu",
+    "john-jay"
+   ],
+   "profile": true,
+   "live": [
+    "enrollment",
+    "retention",
+    "programs",
+    "employees",
+    "state-aid",
+    "research-datasets",
+    "scholarship"
+   ],
+   "missing": {}
+  },
+  {
+   "slug": "lehman",
+   "name": "Lehman College",
+   "type": "Senior College",
+   "host": "lehman.cuny.edu",
+   "ipeds": "190637",
+   "names": [
+    "CUNY Lehman College",
+    "Lehman College",
+    "lehman",
+    "lehman.cuny.edu"
+   ],
+   "profile": true,
+   "live": [
+    "enrollment",
+    "retention",
+    "programs",
+    "employees",
+    "state-aid",
+    "research-datasets",
+    "scholarship"
+   ],
+   "missing": {}
+  },
+  {
+   "slug": "queens",
+   "name": "Queens College",
+   "type": "Senior College",
+   "host": "qc.cuny.edu",
+   "ipeds": "190664",
+   "names": [
+    "CUNY Queens College",
+    "Queens College",
+    "qc.cuny.edu",
+    "queens"
+   ],
+   "profile": true,
+   "live": [
+    "enrollment",
+    "retention",
+    "programs",
+    "employees",
+    "state-aid",
+    "research-datasets",
+    "scholarship"
+   ],
+   "missing": {}
+  },
+  {
+   "slug": "york",
+   "name": "York College",
+   "type": "Senior College",
+   "host": "york.cuny.edu",
+   "ipeds": "190691",
+   "names": [
+    "CUNY York College",
+    "York College",
+    "york",
+    "york.cuny.edu"
+   ],
+   "profile": true,
+   "live": [
+    "enrollment",
+    "retention",
+    "programs",
+    "employees",
+    "state-aid",
+    "research-datasets",
+    "scholarship"
+   ],
+   "missing": {}
+  },
+  {
+   "slug": "medgar-evers",
+   "name": "Medgar Evers College",
+   "type": "Comprehensive College",
+   "host": "mec.cuny.edu",
+   "ipeds": "190646",
+   "names": [
+    "CUNY Medgar Evers College",
+    "Medgar Evers College",
+    "mec.cuny.edu",
+    "medgar-evers"
+   ],
+   "profile": true,
+   "live": [
+    "enrollment",
+    "retention",
+    "programs",
+    "employees",
+    "state-aid",
+    "scholarship"
+   ],
+   "missing": {
+    "research-datasets": "No DataCite dataset names this college in a creator affiliation"
+   }
+  },
+  {
+   "slug": "city-tech",
+   "name": "New York City College of Technology",
+   "type": "Comprehensive College",
+   "host": "citytech.cuny.edu",
+   "ipeds": "190655",
+   "names": [
+    "CUNY New York City College of Technology",
+    "NYC College of Technology",
+    "New York City College of Technology",
+    "city-tech",
+    "citytech.cuny.edu"
+   ],
+   "profile": true,
+   "live": [
+    "enrollment",
+    "retention",
+    "programs",
+    "employees",
+    "state-aid",
+    "research-datasets",
+    "scholarship"
+   ],
+   "missing": {}
+  },
+  {
+   "slug": "csi",
+   "name": "College of Staten Island",
+   "type": "Comprehensive College",
+   "host": "csi.cuny.edu",
+   "ipeds": "190558",
+   "names": [
+    "CUNY College of Staten Island",
+    "College of Staten Island",
+    "The College of Staten Island",
+    "csi",
+    "csi.cuny.edu"
+   ],
+   "profile": true,
+   "live": [
+    "enrollment",
+    "retention",
+    "programs",
+    "employees",
+    "state-aid",
+    "research-datasets",
+    "scholarship"
+   ],
+   "missing": {}
+  },
+  {
+   "slug": "bmcc",
+   "name": "Borough of Manhattan Community College",
+   "type": "Community College",
+   "host": "bmcc.cuny.edu",
+   "ipeds": "190521",
+   "names": [
+    "Borough of Manhattan CC",
+    "Borough of Manhattan Community College",
+    "CUNY Borough of Manhattan Community College",
+    "bmcc",
+    "bmcc.cuny.edu"
+   ],
+   "profile": true,
+   "live": [
+    "enrollment",
+    "retention",
+    "programs",
+    "employees",
+    "state-aid",
+    "research-datasets",
+    "scholarship"
+   ],
+   "missing": {}
+  },
+  {
+   "slug": "bronx-cc",
+   "name": "Bronx Community College",
+   "type": "Community College",
+   "host": "bcc.cuny.edu",
+   "ipeds": "190530",
+   "names": [
+    "Bronx CC",
+    "Bronx Community College",
+    "CUNY Bronx Community College",
+    "bcc.cuny.edu",
+    "bronx-cc"
+   ],
+   "profile": true,
+   "live": [
+    "enrollment",
+    "retention",
+    "programs",
+    "employees",
+    "state-aid",
+    "scholarship"
+   ],
+   "missing": {
+    "research-datasets": "No DataCite dataset names this college in a creator affiliation"
+   }
+  },
+  {
+   "slug": "guttman",
+   "name": "Guttman Community College",
+   "type": "Community College",
+   "host": "guttman.cuny.edu",
+   "ipeds": "475565",
+   "names": [
+    "CUNY Guttman Community College",
+    "Guttman Community College",
+    "guttman",
+    "guttman.cuny.edu"
+   ],
+   "profile": true,
+   "live": [
+    "enrollment",
+    "retention",
+    "programs",
+    "employees",
+    "state-aid",
+    "scholarship"
+   ],
+   "missing": {
+    "research-datasets": "No DataCite dataset names this college in a creator affiliation"
+   }
+  },
+  {
+   "slug": "hostos",
+   "name": "Hostos Community College",
+   "type": "Community College",
+   "host": "hostos.cuny.edu",
+   "ipeds": "190585",
+   "names": [
+    "CUNY Hostos Community College",
+    "Hostos CC",
+    "Hostos Community College",
+    "hostos",
+    "hostos.cuny.edu"
+   ],
+   "profile": true,
+   "live": [
+    "enrollment",
+    "retention",
+    "programs",
+    "employees",
+    "state-aid",
+    "scholarship"
+   ],
+   "missing": {
+    "research-datasets": "No DataCite dataset names this college in a creator affiliation"
+   }
+  },
+  {
+   "slug": "kingsborough",
+   "name": "Kingsborough Community College",
+   "type": "Community College",
+   "host": "kbcc.cuny.edu",
+   "ipeds": "190619",
+   "names": [
+    "CUNY Kingsborough Community College",
+    "Kingsborough CC",
+    "Kingsborough Community College",
+    "kbcc.cuny.edu",
+    "kingsborough"
+   ],
+   "profile": true,
+   "live": [
+    "enrollment",
+    "retention",
+    "programs",
+    "employees",
+    "state-aid",
+    "research-datasets",
+    "scholarship"
+   ],
+   "missing": {}
+  },
+  {
+   "slug": "laguardia",
+   "name": "LaGuardia Community College",
+   "type": "Community College",
+   "host": "laguardia.edu",
+   "ipeds": "190628",
+   "names": [
+    "CUNY LaGuardia Community College",
+    "LaGuardia CC",
+    "LaGuardia Community College",
+    "laguardia",
+    "laguardia.edu"
+   ],
+   "profile": true,
+   "live": [
+    "enrollment",
+    "retention",
+    "programs",
+    "employees",
+    "state-aid",
+    "scholarship"
+   ],
+   "missing": {
+    "research-datasets": "No DataCite dataset names this college in a creator affiliation"
+   }
+  },
+  {
+   "slug": "queensborough",
+   "name": "Queensborough Community College",
+   "type": "Community College",
+   "host": "qcc.cuny.edu",
+   "ipeds": "190673",
+   "names": [
+    "CUNY Queensborough Community College",
+    "Queensborough CC",
+    "Queensborough Community College",
+    "qcc.cuny.edu",
+    "queensborough"
+   ],
+   "profile": true,
+   "live": [
+    "enrollment",
+    "retention",
+    "programs",
+    "employees",
+    "state-aid",
+    "research-datasets",
+    "scholarship"
+   ],
+   "missing": {}
+  },
+  {
+   "slug": "graduate-center",
+   "name": "The Graduate Center",
+   "type": "Graduate and Professional School",
+   "host": "gc.cuny.edu",
+   "ipeds": "190576",
+   "names": [
+    "CUNY Graduate School and University Center",
+    "Graduate Center",
+    "Graduate School and University Center",
+    "The Graduate Center",
+    "The Graduate School and University Center",
+    "gc.cuny.edu",
+    "graduate-center"
+   ],
+   "profile": true,
+   "live": [
+    "enrollment",
+    "programs",
+    "employees",
+    "state-aid",
+    "research-datasets",
+    "scholarship"
+   ],
+   "missing": {
+    "retention": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college"
+   }
+  },
+  {
+   "slug": "law",
+   "name": "CUNY School of Law",
+   "type": "Graduate and Professional School",
+   "host": "law.cuny.edu",
+   "ipeds": "190682",
+   "names": [
+    "CUNY Law School",
+    "CUNY School of Law",
+    "Law School",
+    "School of Law",
+    "law",
+    "law.cuny.edu"
+   ],
+   "profile": true,
+   "live": [
+    "enrollment",
+    "programs",
+    "employees",
+    "scholarship"
+   ],
+   "missing": {
+    "retention": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college",
+    "state-aid": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college",
+    "research-datasets": "No DataCite dataset names this college in a creator affiliation"
+   }
+  },
+  {
+   "slug": "journalism",
+   "name": "Craig Newmark Graduate School of Journalism",
+   "type": "Graduate and Professional School",
+   "host": "journalism.cuny.edu",
+   "ipeds": "190576",
+   "names": [
+    "CUNY School of Journalism",
+    "Craig Newmark Graduate School of Journalism",
+    "School of Journalism",
+    "journalism",
+    "journalism.cuny.edu"
+   ],
+   "profile": true,
+   "live": [
+    "enrollment",
+    "programs",
+    "scholarship"
+   ],
+   "missing": {
+    "retention": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college",
+    "employees": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college",
+    "state-aid": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college",
+    "research-datasets": "No DataCite dataset names this college in a creator affiliation"
+   }
+  },
+  {
+   "slug": "public-health",
+   "name": "CUNY Graduate School of Public Health and Health Policy",
+   "type": "Graduate and Professional School",
+   "host": "sph.cuny.edu",
+   "ipeds": "190576",
+   "names": [
+    "CUNY Graduate School of Public Health and Health Policy",
+    "CUNY School of Public Health",
+    "School of Public Health",
+    "public-health",
+    "sph.cuny.edu"
+   ],
+   "profile": true,
+   "live": [
+    "enrollment",
+    "programs",
+    "research-datasets",
+    "scholarship"
+   ],
+   "missing": {
+    "retention": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college",
+    "employees": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college",
+    "state-aid": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college"
+   }
+  },
+  {
+   "slug": "sps",
+   "name": "CUNY School of Professional Studies",
+   "type": "Graduate and Professional School",
+   "host": "sps.cuny.edu",
+   "ipeds": "190576",
+   "names": [
+    "CUNY School of Professional Studies",
+    "School Prof Studies (GC)",
+    "School of Professional Studies",
+    "sps",
+    "sps.cuny.edu"
+   ],
+   "profile": true,
+   "live": [
+    "enrollment",
+    "programs",
+    "scholarship"
+   ],
+   "missing": {
+    "retention": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college",
+    "employees": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college",
+    "state-aid": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college",
+    "research-datasets": "No DataCite dataset names this college in a creator affiliation"
+   }
+  },
+  {
+   "slug": "labor-urban",
+   "name": "CUNY School of Labor and Urban Studies",
+   "type": "Graduate and Professional School",
+   "host": "slu.cuny.edu",
+   "ipeds": "190576",
+   "names": [
+    "CUNY School of Labor and Urban Studies",
+    "Labor and Urban Studies",
+    "School of Labor and Urban Studies",
+    "labor-urban",
+    "slu.cuny.edu"
+   ],
+   "profile": true,
+   "live": [
+    "enrollment",
+    "retention",
+    "programs",
+    "scholarship"
+   ],
+   "missing": {
+    "employees": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college",
+    "state-aid": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college",
+    "research-datasets": "No DataCite dataset names this college in a creator affiliation"
+   }
+  },
+  {
+   "slug": "medicine",
+   "name": "CUNY School of Medicine",
+   "type": "Graduate and Professional School",
+   "host": "ccny.cuny.edu/csom",
+   "ipeds": "190567",
+   "names": [
+    "CUNY School of Medicine",
+    "Medical School (CC)",
+    "School of Medicine",
+    "ccny.cuny.edu/csom",
+    "medicine"
+   ],
+   "profile": true,
+   "live": [
+    "enrollment",
+    "programs",
+    "research-datasets"
+   ],
+   "missing": {
+    "retention": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college",
+    "employees": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college",
+    "state-aid": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college",
+    "scholarship": "No Academic Works community of its own"
+   }
+  },
+  {
+   "slug": "macaulay",
+   "name": "Macaulay Honors College",
+   "type": "Honors College",
+   "host": "macaulay.cuny.edu",
+   "ipeds": null,
+   "names": [
+    "Macaulay Honors College",
+    "macaulay",
+    "macaulay.cuny.edu"
+   ],
+   "profile": true,
+   "live": [
+    "research-datasets",
+    "scholarship"
+   ],
+   "missing": {
+    "enrollment": "CUNY Enrollment Trends by College: Beginning Fall 1990 has no rows for this college",
+    "retention": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college",
+    "programs": "CUNY Programs: Beginning Fall 2008 has no rows for this college",
+    "employees": "CUNY Employee Headcount by Function and Employment Status: Beginning 2009 has no rows for this college",
+    "state-aid": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college"
+   }
+  },
+  {
+   "slug": "central-office",
+   "name": "CUNY Central Office",
+   "type": "University-wide",
+   "host": "cuny.edu",
+   "ipeds": null,
+   "names": [
+    "CUNY Central Office",
+    "Central Office",
+    "central-office",
+    "cuny.edu"
+   ],
+   "profile": false,
+   "live": [
+    "employees",
+    "scholarship"
+   ],
+   "missing": {
+    "enrollment": "CUNY Enrollment Trends by College: Beginning Fall 1990 has no rows for this college",
+    "retention": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college",
+    "programs": "CUNY Programs: Beginning Fall 2008 has no rows for this college",
+    "state-aid": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college",
+    "research-datasets": "No DataCite dataset names this college in a creator affiliation"
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@api-common/cuny-mcp",
+  "version": "0.1.0",
+  "description": "An MCP server over the live CUNY API: colleges, enrollment, retention, programs, staffing, Excelsior awards, research datasets and Academic Works for every CUNY college, with a free key.",
+  "type": "module",
+  "bin": { "cuny-mcp": "index.mjs" },
+  "files": ["index.mjs", "data.json", "README.md"],
+  "engines": { "node": ">=18" },
+  "dependencies": { "@modelcontextprotocol/sdk": "^1.29.0" },
+  "keywords": ["mcp", "model-context-protocol", "cuny", "higher-education", "open-data", "api-evangelist"],
+  "author": "API Evangelist (CUNY Exploration)",
+  "license": "Apache-2.0",
+  "homepage": "https://cuny.apievangelist.com/api/#mcp",
+  "repository": { "type": "git", "url": "https://github.com/api-evangelist/cuny", "directory": "mcp" }
+}

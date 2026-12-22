@@ -579,6 +579,10 @@ abody = f"""<h1>The CUNY API</h1><p class="lead muted">{len(live) + len(wide)} r
 curl -H "x-api-key: $KEY" "{API}/colleges/hunter/enrollment?fallTerm=Fall%202024"
 curl -H "x-api-key: $KEY" "{API}/research-datasets?college=ccny&amp;year=2025"</pre>
 <p class="muted small">Contract: <a href="{NYC}/cuny/openapi/cuny-colleges.yaml">cuny-colleges.yaml</a> (OpenAPI 3.1). Each college's full design, including operations with no public source yet, is its <code>openapi.yaml</code> on its college page.</p>
+<h2 id="mcp">For agents: MCP server</h2><p class="muted">The same data as ten tools for any MCP client (Claude, Cursor, VS Code), calling these routes with your key. It resolves any name a college goes by (CCNY, "CUNY City College", "The City College of New York"), and when a college has no data for a tool, it says why. <a href="https://github.com/api-evangelist/cuny/tree/main/mcp">Source and setup →</a></p>
+<pre>git clone https://github.com/api-evangelist/cuny &amp;&amp; cd cuny/mcp &amp;&amp; npm install
+{{ "mcpServers": {{ "cuny": {{ "command": "node", "args": ["/path/to/cuny/mcp/index.mjs"], "env": {{ "CUNY_API_KEY": "&lt;your key&gt;" }} }} }} }}</pre>
+<p class="muted small">Tools: <code>resolve_college</code>, <code>list_colleges</code>, <code>get_college</code>, <code>get_enrollment</code>, <code>get_retention</code>, <code>find_programs</code>, <code>get_employees</code>, <code>get_excelsior_awards</code>, <code>find_research_datasets</code>, <code>find_scholarship</code>.</p>
 <h2>University-wide</h2><div class="tablewrap"><table><thead><tr><th>Route</th><th>What</th><th>Filters</th></tr></thead><tbody>{wrows}</tbody></table></div>
 <h2>Per college</h2>{sec}"""
 os.makedirs("api", exist_ok=True)
