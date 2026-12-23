@@ -2,9 +2,10 @@
 
 All notable work on CUNY Exploration, newest first. Dates are absolute. Every entry links to what shipped; the full history is the [commit log](https://github.com/api-evangelist/cuny/commits/main). Where this is headed is on the [roadmap](/roadmap/).
 
-## 2026-12-23: Two stories
+## 2026-12-23: Three stories
 
 ### Published
+- [All of CUNY, by Degree Level](/blog/all-of-cuny-by-degree-level/)
 - [CUNY Enrollment Since 1990, by College](/blog/cuny-enrollment-since-1990/)
 - [The Weather Stations That Went Quiet](/blog/the-weather-stations-that-went-quiet/)
 

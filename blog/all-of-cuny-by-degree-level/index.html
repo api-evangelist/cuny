@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>All of CUNY, by Degree Level · CUNY Exploration</title>
+<meta name="description" content="The State&#x27;s CUNY dataset counts students by enrollment type; OAREDA&#x27;s Student Data Book counts them by degree level. Side by side, 78% of doctoral students are at the Graduate Center, every first-professional student is at Law or Medicine, and Kingsborough holds 38% of non-degree enrollment."><link rel="canonical" href="https://cuny.apievangelist.com/blog/all-of-cuny-by-degree-level/">
+<meta property="og:title" content="All of CUNY, by Degree Level · CUNY Exploration"><meta property="og:description" content="The State&#x27;s CUNY dataset counts students by enrollment type; OAREDA&#x27;s Student Data Book counts them by degree level. Side by side, 78% of doctoral students are at the Graduate Center, every first-professional student is at Law or Medicine, and Kingsborough holds 38% of non-degree enrollment.">
+<meta property="og:url" content="https://cuny.apievangelist.com/blog/all-of-cuny-by-degree-level/"><meta property="og:site_name" content="CUNY Exploration">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%232f5bb7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css"><meta property="og:image" content="https://cuny.apievangelist.com/blog/images/all-of-cuny-by-degree-level-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://cuny.apievangelist.com/blog/images/all-of-cuny-by-degree-level-card.png"></head><body><div class="nav"><div class="wrap" style="display:flex;align-items:center;gap:14px;height:58px;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto">
+<a class="brand" href="/"><span class="dot"></span>CUNY Exploration</a>
+<a class="link" href="/#colleges">Colleges</a><a class="link" href="/api/">API</a><a class="link" href="/inventory/">API inventory</a>
+<a class="link" href="/research/">Research data</a><a class="link" href="/pilots/ny-uhmt/">Pilot</a><a class="link" href="/commons/">Commons</a>
+<a class="link" href="/skills/">Skills</a><a class="link" href="/blog/">Blog</a><a class="link" href="/roadmap/">Roadmap</a><a class="link" href="/changelog/">Changelog</a>
+<span style="flex:1"></span><a class="link ghost" href="https://nyc.apievangelist.com/">NYC Exploration ↗</a></div></div><div class="dhead"><div class="wrap" style="max-width:760px"><div class="small muted">2026-12-23 · Kin Lane</div><h1>All of CUNY, by Degree Level</h1></div></div><section class="plain"><div class="wrap md" style="max-width:760px"><img src="/blog/images/all-of-cuny-by-degree-level.svg" alt="Every CUNY college plotted at its real location and linked into a network; the colleges this post names are lit in gold" style="width:100%;border-radius:12px;margin:0 0 1.4em;display:block"><p>Kin Lane · December 23, 2026</p>
+<p>The State's CUNY enrollment dataset, <a
+href="https://data.ny.gov/d/487n-fp4r"><code>487n-fp4r</code></a> on
+data.ny.gov, covers all 25 colleges and schools and goes back to 1990.
+What it doesn't tell you is what students are studying for. It counts by
+enrollment type: first-time freshmen, transfers, undergraduates,
+graduate students and a total. CUNY's Office of Applied Research,
+Evaluation and Data Analytics publishes a second view of the same
+university in its Student Data Book, on its own Tableau server, and that
+one counts by degree level, from certificates up to doctorates and
+first-professional degrees, along with the degrees each school granted.
+I've been snapshotting it weekly, so I lined the 25 units up side by
+side.</p>
+<p>CUNY enrolled 246,503 students in Fall 2025. 113,486 were working
+toward a bachelor's degree and 72,968 toward an associate degree. 22,676
+were in master's programs, 3,359 in doctoral programs and 955 in
+first-professional programs. Another 29,772 were enrolled without being
+in a degree program at all, and certificates and advanced certificates
+account for the rest. Senior colleges enrolled 164,620 and community
+colleges 81,883.</p>
+<p>Spread across the levels, the colleges look very different.
+Bachelor's students are spread out: Baruch and Hunter each enroll about
+16,300, City College 13,036 and Queens 11,812, and no college has more
+than 14 percent of the total. Associate students are more concentrated,
+with BMCC's 20,168 making up 28 percent of CUNY's associate enrollment,
+and LaGuardia second at 11,914. Master's students cluster at Hunter
+(4,952) and Baruch (3,762), which together enroll nearly two in
+five.</p>
+<p>The top of the ladder is where one school dominates. The Graduate
+Center enrolls 2,612 of CUNY's 3,359 doctoral students, 78 percent, with
+City College, Hunter and the School of Public Health making up most of
+the rest. First-professional students are in just two places: the Law
+School (691) and the School of Medicine (264). The non-degree count is
+the most lopsided of all. Kingsborough has 11,367 non-degree students,
+38 percent of CUNY's total and more than half of Kingsborough's own
+19,250. The Student Data Book doesn't break that category down further,
+so I'll leave it at the number.</p>
+<p>Degrees granted in 2024–25 follow the same shape. CUNY awarded
+44,701: 22,017 bachelor's, 11,729 associate, 8,280 master's, 1,096
+advanced certificates, 564 certificates, 323 Master of Philosophy
+degrees, 438 doctorates and 254 first-professional degrees. Hunter
+granted the most degrees of any school (5,486) and the most master's
+(1,885). Baruch granted the most bachelor's (3,516) and BMCC the most
+associate degrees (3,214). The Graduate Center awarded 311 of the 438
+doctorates, and Law and Medicine awarded all 254 first-professional
+degrees, 195 and 59.</p>
+<p>None of this is visible in the State dataset, and the Student Data
+Book on its own isn't easy to query. It's a dashboard. Both are now
+behind the same college keys on this site:
+<code>/cuny/colleges/{college}/enrollment-by-level</code> and
+<code>/cuny/colleges/{college}/degrees-granted</code> for one school,
+and <code>/cuny/enrollment-by-level</code> and
+<code>/cuny/degrees-granted</code> for all of them. One thing to know
+before adding the rows up: each table includes "All" rows, which are
+already totals, so sum across levels only after leaving those out. The
+<a href="https://cuny.apievangelist.com/api/">API page</a> has the
+routes, and the MCP server answers the same questions by name.</p>
+<p><em>Measured December 23, 2026 from OAREDA's Student Data Book
+(insights.cuny.edu, <code>Enrollment</code> and
+<code>DegreesGranted</code> views, snapshot
+<code>data/student-data-book.csv</code> retrieved December 22, 2026;
+CUNY total re-checked live at <code>/cuny/enrollment-by-level</code>).
+Enrollment is Fall 2025, confirmed against the Mayor's Management Report
+FY2026; degrees are 2024–25, confirmed against NY Open Data
+<code>ybg5-afvs</code>. College coverage of <code>487n-fp4r</code>
+checked by SoQL the same day.</em></p>
+</div></section><footer><div class="wrap">A sister site to <a href="https://nyc.apievangelist.com/">NYC Exploration</a>, where CUNY is one of the
+city's agencies (<a href="https://nyc.apievangelist.com/cuny/">its NYC page</a>). The method for turning research into APIs is the
+<a href="https://academic-research.apievangelist.com/">APIs for Academic Research</a> playbook. By <a href="https://apievangelist.com">API Evangelist</a>.
+Content CC BY-NC-SA 4.0. Not affiliated with or endorsed by CUNY. <a href="/roadmap/">Roadmap</a> · <a href="/changelog/">Changelog</a> · <a href="https://github.com/api-evangelist/cuny">Repository</a>.</div></footer></body></html>
