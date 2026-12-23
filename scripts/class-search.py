@@ -85,7 +85,7 @@ def form_fields(page, name):
 
 def options(page, name):
     s = re.search(r'name="' + name + r'".*?</select>', page, re.S)
-    return [(v, html.unescape(t).strip()) for v, t in re.findall(r"<option value='([^']+)'>([^<]*)", s.group(0))] if s else []
+    return [(v, html.unescape(t).strip()) for v, t in re.findall(r"<option value='([^']+)'[^>]*>([^<]*)", s.group(0))] if s else []
 
 
 def terms():
@@ -119,7 +119,7 @@ def parse(page):
                 continue
             sec = text(cells.get("Section", ""))
             sm = re.match(r"(\S+)-(\w+)\s*(.*)", sec)
-            st = re.search(r'alt="([^"]+)"', cells.get("Status", "")) or re.search(r'title="([^"]+)"', cells.get("Status", ""))
+            st = re.search(r'title\s*=\s*"([^"]+)"', cells.get("Status", ""))  # alt is "Open" on every image; title is real
             dates = text(cells.get("Meeting Dates", ""))
             dd = re.findall(r"\d{2}/\d{2}/\d{4}", dates)
             iso = lambda x: f"{x[6:]}-{x[:2]}-{x[3:5]}"
@@ -212,7 +212,7 @@ def main():
     n, by = len(rs), {}
     for r in rs:
         by[r["college"]] = by.get(r["college"], 0) + 1
-    META.write_text(json.dumps({"term": term, "termName": tname, "retrieved": today, "rows": n, "byCollege": by,
+    META.write_text(json.dumps({"term": term, "termName": tname, "retrieved": today, "rows": n, "byCollege": by, "statusKnown": True,
                                 "source": BASE + "search.jsp", "note": "Instructor names omitted by design."}, indent=1))
     DONE.unlink(missing_ok=True)
     print(f"wrote {OUT} ({n} sections)")
