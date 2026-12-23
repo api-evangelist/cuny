@@ -91,11 +91,13 @@ These looked promising but blocked automated access or didn't respond:
 
 ## Suggested first pilots
 
-1. **NY-uHMT weather stations.** The data, purpose and audience are already in place. An API, a station feed and a map embed would put hyperlocal NYC weather in front of emergency management, schools and app builders.
-2. **CIDR population and climate.** One API over a widely used, CUNY-led global data series.
-3. **Data Collaborative for Justice.** Document and version the files the dashboards already load, and publish them as an API.
-4. **Community media directory.** Turn the Airtable directory into an open API that agencies and advertisers can build on.
+1. **NY-uHMT weather stations.** Done: [assessed and designed](/pilots/ny-uhmt/). The stations stopped reporting in August 2024, and the terms require the network's agreement before readings are served.
+2. **CIDR population and climate.** Blocked for now (checked 2026-12-23): Harvard Dataverse sends automated API requests to a status page that returns Access Denied, and its home page answers with a bot check. We don't work around bot walls, so this waits until Dataverse's API answers again.
+3. **Data Collaborative for Justice.** Assessed 2026-12-23 (one request every 10 seconds, per its robots.txt). Only one dashboard is backed by files:
+   - **Stop, question and frisk:** public CSVs the page loads (`templates/dashboard/assets/data/`): stops by race, year, sex and single year of age 16 to 64, 2003 to 2017, plus Census population by the same breakdown as the denominator. Wide format, one file per race. Last modified November 2025, but the data ends in 2017.
+   - **NYC jail population tracker:** a Streamlit app; **jail admissions by zip code** and **convictions by county:** R Shiny apps. All three compute on the server, so there are no files to bind.
+   - **Criminal summons:** no data source on the page.
+   - No license or reuse terms are stated anywhere on the site. An API here needs the center to publish its data files and terms, so the next step is a conversation, not code.
+4. **Community media directory.** Turn the Airtable directory into an open API that agencies and advertisers can build on. Not yet assessed.
 
 Each of these would make a strong worked example for the playbook.
-
-*Compiled by [Kin Lane](https://apievangelist.com/about/kin-lane/), API Evangelist. This is a first pass. Affiliations and licenses come from public records, and corrections and additions are welcome at [kin@apievangelist.com](mailto:kin@apievangelist.com).*

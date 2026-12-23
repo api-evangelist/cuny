@@ -295,26 +295,40 @@ Lab.</li>
 </ul>
 <h2 id="suggested-first-pilots">Suggested first pilots</h2>
 <ol type="1">
-<li><strong>NY-uHMT weather stations.</strong> The data, purpose and
-audience are already in place. An API, a station feed and a map embed
-would put hyperlocal NYC weather in front of emergency management,
-schools and app builders.</li>
-<li><strong>CIDR population and climate.</strong> One API over a widely
-used, CUNY-led global data series.</li>
-<li><strong>Data Collaborative for Justice.</strong> Document and
-version the files the dashboards already load, and publish them as an
-API.</li>
+<li><strong>NY-uHMT weather stations.</strong> Done: <a
+href="/pilots/ny-uhmt/">assessed and designed</a>. The stations stopped
+reporting in August 2024, and the terms require the network's agreement
+before readings are served.</li>
+<li><strong>CIDR population and climate.</strong> Blocked for now
+(checked 2026-12-23): Harvard Dataverse sends automated API requests to
+a status page that returns Access Denied, and its home page answers with
+a bot check. We don't work around bot walls, so this waits until
+Dataverse's API answers again.</li>
+<li><strong>Data Collaborative for Justice.</strong> Assessed 2026-12-23
+(one request every 10 seconds, per its robots.txt). Only one dashboard
+is backed by files:
+<ul>
+<li><strong>Stop, question and frisk:</strong> public CSVs the page
+loads (<code>templates/dashboard/assets/data/</code>): stops by race,
+year, sex and single year of age 16 to 64, 2003 to 2017, plus Census
+population by the same breakdown as the denominator. Wide format, one
+file per race. Last modified November 2025, but the data ends in
+2017.</li>
+<li><strong>NYC jail population tracker:</strong> a Streamlit app;
+<strong>jail admissions by zip code</strong> and <strong>convictions by
+county:</strong> R Shiny apps. All three compute on the server, so there
+are no files to bind.</li>
+<li><strong>Criminal summons:</strong> no data source on the page.</li>
+<li>No license or reuse terms are stated anywhere on the site. An API
+here needs the center to publish its data files and terms, so the next
+step is a conversation, not code.</li>
+</ul></li>
 <li><strong>Community media directory.</strong> Turn the Airtable
-directory into an open API that agencies and advertisers can build
-on.</li>
+directory into an open API that agencies and advertisers can build on.
+Not yet assessed.</li>
 </ol>
 <p>Each of these would make a strong worked example for the
 playbook.</p>
-<p><em>Compiled by <a
-href="https://apievangelist.com/about/kin-lane/">Kin Lane</a>, API
-Evangelist. This is a first pass. Affiliations and licenses come from
-public records, and corrections and additions are welcome at <a
-href="mailto:kin@apievangelist.com"><span>kin@apievangelist.com</span></a>.</em></p>
 </div></section><footer><div class="wrap">A sister site to <a href="https://nyc.apievangelist.com/">NYC Exploration</a>, where CUNY is one of the
 city's agencies (<a href="https://nyc.apievangelist.com/cuny/">its NYC page</a>). The method for turning research into APIs is the
 <a href="https://academic-research.apievangelist.com/">APIs for Academic Research</a> playbook. By <a href="https://apievangelist.com">API Evangelist</a>.

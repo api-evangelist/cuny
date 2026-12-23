@@ -9,6 +9,7 @@ All notable work on CUNY Exploration, newest first. Dates are absolute. Every en
 - **What went wrong on the way, fixed:** the first pass skipped every search for the career the site had just used (it marks it `selected`, which the parser didn't expect), so five community colleges had no sections and four senior colleges were missing a career. A second pass filled exactly those in. It also read every class as Open, because the site's status images all say `alt="Open"`; status now comes from the image title, and the first pass's 27,680 sections stay blank until Thursday's harvest.
 
 ### Changed
+- **Research pilots 2 and 3 assessed.** CIDR's population and climate data on Harvard Dataverse is blocked: Dataverse's API redirects automated requests to an Access Denied page. John Jay's Data Collaborative for Justice: the stop-and-frisk dashboard loads public CSVs (2003–2017); the jail tracker is Streamlit and the zip-code and county maps are R Shiny, with no files behind them; no license is stated. Details on the [research data](/research/) page.
 - **Queens news: live.** Its press releases are dated WordPress pages on the communications subsite; filtering the pages endpoint with `search=press release` leaves only them (29 of 30 when checked, the exception a stray auto-draft page). News now answers for 10 colleges plus the Central Office; Baruch is the one gap.
 
 ### Published

@@ -23,7 +23,7 @@ Two stories a weekday from the [story queue](https://github.com/api-evangelist/c
 ## Next
 
 - ⏸ **More of OAREDA's public dashboards**: the Registered Programs Inventory and the Wage Dashboard export only title panels as CSV; their data sheets aren't publicly named. Revisit if OAREDA documents them. Fast Facts and the HEOA Report export no data rows.
-- ⚪ **Research center APIs**: the centers that already publish data for people, ranked on the [research data](/research/) page by how little work each needs.
+- 🟡 **Research center APIs**, from the [research data](/research/) shortlist. Assessed 2026-12-23: CIDR's Dataverse datasets are blocked by a bot wall on Dataverse's API; John Jay's Data Collaborative for Justice has one file-backed dashboard (stop-and-frisk, 2003–2017) and no stated license, so it needs the center's agreement. Next to assess: the Journalism School's community media directory and CCNY's air-quality archive.
 - ⚪ **A CUNY address for the API**: `api.cuny.apievangelist.com` alongside the NYC path.
 - 📋 **The MCP server on npm and the MCP registry**, as `@apicommons/cuny-mcp` / `com.apievangelist/cuny-mcp`. Built and tested; publishing is paused.
 - 📋 **NY-uHMT**: the pilot's API binds to the network's data only with the network's agreement. Outreach is on the backlog.
