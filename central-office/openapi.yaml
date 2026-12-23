@@ -518,13 +518,13 @@ paths:
   /colleges/central-office/courses:
     get:
       operationId: listCourses
-      summary: Course catalog by term
+      summary: Class sections (Global Class Search)
       tags:
       - CUNY Central Office
-      x-status: design
+      x-status: gap
       x-source:
         kind: none
-        note: Public in CUNY Global Class Search (HTML only); first harvest in progress
+        note: Global Class Search lists no 2027 Spring Term sections for this school
       parameters:
       - name: limit
         in: query

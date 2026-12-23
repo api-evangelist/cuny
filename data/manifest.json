@@ -228,12 +228,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/baruch/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'baruch'",
+      "rows": 2650,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -252,9 +256,9 @@
     }
    ],
    "counts": {
-    "bound": 11,
+    "bound": 12,
     "gap": 1,
-    "design": 2
+    "design": 1
    }
   },
   {
@@ -484,12 +488,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/brooklyn/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'brooklyn'",
+      "rows": 3367,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -508,9 +516,9 @@
     }
    ],
    "counts": {
-    "bound": 11,
+    "bound": 12,
     "gap": 1,
-    "design": 2
+    "design": 1
    }
   },
   {
@@ -740,12 +748,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/ccny/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'ccny'",
+      "rows": 3294,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -764,9 +776,9 @@
     }
    ],
    "counts": {
-    "bound": 11,
+    "bound": 12,
     "gap": 1,
-    "design": 2
+    "design": 1
    }
   },
   {
@@ -997,12 +1009,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/hunter/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'hunter'",
+      "rows": 5430,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -1021,8 +1037,8 @@
     }
    ],
    "counts": {
-    "bound": 12,
-    "design": 2
+    "bound": 13,
+    "design": 1
    }
   },
   {
@@ -1253,12 +1269,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/john-jay/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'john-jay'",
+      "rows": 2665,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -1277,9 +1297,9 @@
     }
    ],
    "counts": {
-    "bound": 11,
+    "bound": 12,
     "gap": 1,
-    "design": 2
+    "design": 1
    }
   },
   {
@@ -1509,12 +1529,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/lehman/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'lehman'",
+      "rows": 3152,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -1533,9 +1557,9 @@
     }
    ],
    "counts": {
-    "bound": 11,
+    "bound": 12,
     "gap": 1,
-    "design": 2
+    "design": 1
    }
   },
   {
@@ -1773,12 +1797,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/queens/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'queens'",
+      "rows": 2907,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -1797,8 +1825,8 @@
     }
    ],
    "counts": {
-    "bound": 12,
-    "design": 2
+    "bound": 13,
+    "design": 1
    }
   },
   {
@@ -2028,12 +2056,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/york/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'york'",
+      "rows": 1367,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -2052,9 +2084,9 @@
     }
    ],
    "counts": {
-    "bound": 11,
+    "bound": 12,
     "gap": 1,
-    "design": 2
+    "design": 1
    }
   },
   {
@@ -2284,12 +2316,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/medgar-evers/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'medgar-evers'",
+      "rows": 886,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -2308,9 +2344,9 @@
     }
    ],
    "counts": {
-    "bound": 11,
+    "bound": 12,
     "gap": 1,
-    "design": 2
+    "design": 1
    }
   },
   {
@@ -2541,12 +2577,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/city-tech/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'city-tech'",
+      "rows": 3405,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -2565,9 +2605,9 @@
     }
    ],
    "counts": {
-    "bound": 11,
+    "bound": 12,
     "gap": 1,
-    "design": 2
+    "design": 1
    }
   },
   {
@@ -2797,12 +2837,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/csi/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'csi'",
+      "rows": 1921,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -2821,9 +2865,9 @@
     }
    ],
    "counts": {
-    "bound": 11,
+    "bound": 12,
     "gap": 1,
-    "design": 2
+    "design": 1
    }
   },
   {
@@ -3055,12 +3099,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/bmcc/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'bmcc'",
+      "rows": 3536,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -3079,8 +3127,8 @@
     }
    ],
    "counts": {
-    "bound": 12,
-    "design": 2
+    "bound": 13,
+    "design": 1
    }
   },
   {
@@ -3311,12 +3359,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/bronx-cc/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'bronx-cc'",
+      "rows": 1745,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -3335,9 +3387,9 @@
     }
    ],
    "counts": {
-    "bound": 11,
+    "bound": 12,
     "gap": 1,
-    "design": 2
+    "design": 1
    }
   },
   {
@@ -3563,12 +3615,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/guttman/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'guttman'",
+      "rows": 219,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -3587,9 +3643,9 @@
     }
    ],
    "counts": {
-    "bound": 10,
+    "bound": 11,
     "gap": 2,
-    "design": 2
+    "design": 1
    }
   },
   {
@@ -3816,12 +3872,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/hostos/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'hostos'",
+      "rows": 1001,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -3840,9 +3900,9 @@
     }
    ],
    "counts": {
-    "bound": 10,
+    "bound": 11,
     "gap": 2,
-    "design": 2
+    "design": 1
    }
   },
   {
@@ -4073,12 +4133,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/kingsborough/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'kingsborough'",
+      "rows": 2060,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -4097,9 +4161,9 @@
     }
    ],
    "counts": {
-    "bound": 11,
+    "bound": 12,
     "gap": 1,
-    "design": 2
+    "design": 1
    }
   },
   {
@@ -4330,12 +4394,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/laguardia/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'laguardia'",
+      "rows": 3134,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -4354,9 +4422,9 @@
     }
    ],
    "counts": {
-    "bound": 11,
+    "bound": 12,
     "gap": 1,
-    "design": 2
+    "design": 1
    }
   },
   {
@@ -4587,12 +4655,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/queensborough/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'queensborough'",
+      "rows": 2149,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -4611,9 +4683,9 @@
     }
    ],
    "counts": {
-    "bound": 11,
+    "bound": 12,
     "gap": 1,
-    "design": 2
+    "design": 1
    }
   },
   {
@@ -4841,12 +4913,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/graduate-center/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'graduate-center'",
+      "rows": 3205,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -4865,10 +4941,10 @@
     }
    ],
    "counts": {
-    "bound": 10,
+    "bound": 11,
     "not-applicable": 1,
     "gap": 1,
-    "design": 2
+    "design": 1
    }
   },
   {
@@ -5092,12 +5168,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/law/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'law'",
+      "rows": 124,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -5116,10 +5196,10 @@
     }
    ],
    "counts": {
-    "bound": 9,
+    "bound": 10,
     "not-applicable": 2,
     "gap": 1,
-    "design": 2
+    "design": 1
    }
   },
   {
@@ -5334,12 +5414,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/journalism/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'journalism'",
+      "rows": 52,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -5358,10 +5442,10 @@
     }
    ],
    "counts": {
-    "bound": 7,
+    "bound": 8,
     "not-applicable": 2,
     "gap": 3,
-    "design": 2
+    "design": 1
    }
   },
   {
@@ -5584,12 +5668,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/public-health/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'public-health'",
+      "rows": 130,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -5608,10 +5696,10 @@
     }
    ],
    "counts": {
-    "bound": 9,
+    "bound": 10,
     "not-applicable": 2,
     "gap": 1,
-    "design": 2
+    "design": 1
    }
   },
   {
@@ -5826,12 +5914,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/sps/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'sps'",
+      "rows": 703,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -5850,9 +5942,9 @@
     }
    ],
    "counts": {
-    "bound": 7,
+    "bound": 8,
     "gap": 5,
-    "design": 2
+    "design": 1
    }
   },
   {
@@ -6074,12 +6166,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/labor-urban/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'labor-urban'",
+      "rows": 55,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -6098,9 +6194,9 @@
     }
    ],
    "counts": {
-    "bound": 9,
+    "bound": 10,
     "gap": 3,
-    "design": 2
+    "design": 1
    }
   },
   {
@@ -6297,12 +6393,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/medicine/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'medicine'",
+      "rows": 293,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -6321,10 +6421,10 @@
     }
    ],
    "counts": {
-    "bound": 6,
+    "bound": 7,
     "not-applicable": 2,
     "gap": 3,
-    "design": 2
+    "design": 1
    }
   },
   {
@@ -6533,12 +6633,16 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/macaulay/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections, 2027 Spring Term (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "bound",
      "source": {
-      "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "kind": "fruit",
+      "dataset": "fruit.cuny.cuny-global-class-search-sections",
+      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+      "where": "college = 'macaulay'",
+      "rows": 8,
+      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
     },
@@ -6557,9 +6661,9 @@
     }
    ],
    "counts": {
-    "bound": 5,
+    "bound": 6,
     "not-applicable": 7,
-    "design": 2
+    "design": 1
    }
   },
   {
@@ -6769,12 +6873,12 @@
      "operationId": "listCourses",
      "method": "get",
      "path": "/colleges/central-office/courses",
-     "summary": "Course catalog by term",
+     "summary": "Class sections (Global Class Search)",
      "schema": "course",
-     "status": "design",
+     "status": "gap",
      "source": {
       "kind": "none",
-      "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+      "note": "Global Class Search lists no 2027 Spring Term sections for this school"
      },
      "many": true
     },
@@ -6796,8 +6900,8 @@
     "partial": 1,
     "not-applicable": 6,
     "bound": 4,
-    "gap": 1,
-    "design": 2
+    "gap": 2,
+    "design": 1
    }
   }
  ]

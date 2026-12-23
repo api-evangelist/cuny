@@ -15,10 +15,9 @@ shipped is in the <a href="/changelog/">changelog</a>.</p>
 <h2 id="now">Now</h2>
 <h3 id="yellow_circle-close-the-remaining-gaps">🟡 Close the remaining
 gaps</h3>
-<p>35 operations have no public source yet and 54 are design-only.
-Course schedules turned out to be public (below); admissions
-applications stay design-only because they're a write that goes through
-the CUNY Application.</p>
+<p>36 operations have no public source yet and 27 are design-only:
+admissions applications, a write that goes through the CUNY
+Application.</p>
 <ul>
 <li>⚪ <strong>Employee counts</strong> for Journalism, Public Health,
 Professional Studies, Labor and Urban Studies and Medicine. OAREDA's
@@ -34,18 +33,18 @@ has no Academic Works community of its own.</li>
 <li>🟢 <strong>The year behind degrees granted</strong>: 2024–25,
 confirmed 2026-12-22 against NY Open Data <code>ybg5-afvs</code>.</li>
 </ul>
-<h3 id="yellow_circle-class-schedules-for-every-college">🟡 Class
+<h3 id="green_circle-class-schedules-for-every-college">🟢 Class
 schedules for every college</h3>
-<p>CUNY Global Class Search (globalsearch.cuny.edu) shows every
-college's class sections, public and with no login: class number,
-section, days and times, room, mode, dates and open/closed status. It's
-an HTML form on CUNYfirst, not an API, and every search needs a subject
-and a career, so one term is about 3,500 requests. At one request every
-30 seconds that's roughly 30 hours. <code>scripts/class-search.py</code>
-harvests the current term (Spring 2027) every Thursday; the Saturday
-refresh publishes it, and <code>/colleges/{college}/courses</code> goes
-live for all 27 colleges after the first full run. Instructor names are
-left out on purpose. First harvest started 2026-12-22.</p>
+<p><code>/colleges/{college}/courses</code> answers for 26 colleges:
+49,458 Spring 2027 class sections from CUNY Global Class Search
+(globalsearch.cuny.edu), public with no login. Each has the class
+number, course, section, days and times, room, mode, dates and
+open/closed status. It's an HTML form on CUNYfirst, not an API, so
+<code>scripts/class-search.py</code> harvests it every Thursday, one
+request every 30 seconds (about 2,700 searches, roughly a day).
+Instructor names are left out on purpose. Status is blank for the first
+pass's 27,680 sections until the next harvest. The Central Office offers
+no classes.</p>
 <h3 id="green_circle-college-news">🟢 College news</h3>
 <p>News answers live for 10 colleges plus the Central Office: seven
 through WordPress REST posts, Hunter and BMCC through RSS feeds, Queens

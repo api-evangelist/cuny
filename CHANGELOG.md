@@ -2,7 +2,11 @@
 
 All notable work on CUNY Exploration, newest first. Dates are absolute. Every entry links to what shipped; the full history is the [commit log](https://github.com/api-evangelist/cuny/commits/main). Where this is headed is on the [roadmap](/roadmap/).
 
-## 2026-12-23: Three stories, and Queens news live
+## 2026-12-23: Class schedules for 26 colleges, three stories, and Queens news
+
+### Added
+- **Class schedules, live.** `/colleges/{college}/courses` for 26 colleges: 49,458 Spring 2027 sections from CUNY Global Class Search, mirrored as a weekly snapshot (`data/course-sections.csv`). Filter by `subject`, `catalogNumber`, `component`, `instructionMode` and `status`. `listCourses` is bound for every college that offers classes (the Central Office is a gap), taking design-only operations from 54 to 27. The `get_courses` MCP tool answers over it.
+- **What went wrong on the way, fixed:** the first pass skipped every search for the career the site had just used (it marks it `selected`, which the parser didn't expect), so five community colleges had no sections and four senior colleges were missing a career. A second pass filled exactly those in. It also read every class as Open, because the site's status images all say `alt="Open"`; status now comes from the image title, and the first pass's 27,680 sections stay blank until Thursday's harvest.
 
 ### Changed
 - **Queens news: live.** Its press releases are dated WordPress pages on the communications subsite; filtering the pages endpoint with `search=press release` leaves only them (29 of 30 when checked, the exception a stray auto-draft page). News now answers for 10 colleges plus the Central Office; Baruch is the one gap.

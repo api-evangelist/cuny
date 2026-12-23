@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
  "api": "https://api.nyc.apievangelist.com/cuny",
  "site": "https://cuny.apievangelist.com",
- "routes": 234,
+ "routes": 260,
  "colleges": [
   {
    "slug": "baruch",
@@ -26,11 +26,10 @@
     "research-datasets",
     "scholarship",
     "enrollment-by-level",
-    "degrees-granted"
+    "degrees-granted",
+    "courses"
    ],
-   "missing": {
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
-   }
+   "missing": {}
   },
   {
    "slug": "brooklyn",
@@ -54,11 +53,10 @@
     "research-datasets",
     "scholarship",
     "enrollment-by-level",
-    "degrees-granted"
+    "degrees-granted",
+    "courses"
    ],
-   "missing": {
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
-   }
+   "missing": {}
   },
   {
    "slug": "ccny",
@@ -83,11 +81,10 @@
     "research-datasets",
     "scholarship",
     "enrollment-by-level",
-    "degrees-granted"
+    "degrees-granted",
+    "courses"
    ],
-   "missing": {
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
-   }
+   "missing": {}
   },
   {
    "slug": "hunter",
@@ -111,11 +108,10 @@
     "research-datasets",
     "scholarship",
     "enrollment-by-level",
-    "degrees-granted"
+    "degrees-granted",
+    "courses"
    ],
-   "missing": {
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
-   }
+   "missing": {}
   },
   {
    "slug": "john-jay",
@@ -140,11 +136,10 @@
     "research-datasets",
     "scholarship",
     "enrollment-by-level",
-    "degrees-granted"
+    "degrees-granted",
+    "courses"
    ],
-   "missing": {
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
-   }
+   "missing": {}
   },
   {
    "slug": "lehman",
@@ -168,11 +163,10 @@
     "research-datasets",
     "scholarship",
     "enrollment-by-level",
-    "degrees-granted"
+    "degrees-granted",
+    "courses"
    ],
-   "missing": {
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
-   }
+   "missing": {}
   },
   {
    "slug": "queens",
@@ -196,11 +190,10 @@
     "research-datasets",
     "scholarship",
     "enrollment-by-level",
-    "degrees-granted"
+    "degrees-granted",
+    "courses"
    ],
-   "missing": {
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
-   }
+   "missing": {}
   },
   {
    "slug": "york",
@@ -224,11 +217,10 @@
     "research-datasets",
     "scholarship",
     "enrollment-by-level",
-    "degrees-granted"
+    "degrees-granted",
+    "courses"
    ],
-   "missing": {
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
-   }
+   "missing": {}
   },
   {
    "slug": "medgar-evers",
@@ -251,11 +243,11 @@
     "state-aid",
     "scholarship",
     "enrollment-by-level",
-    "degrees-granted"
+    "degrees-granted",
+    "courses"
    ],
    "missing": {
-    "research-datasets": "No DataCite dataset names this college in a creator affiliation",
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+    "research-datasets": "No DataCite dataset names this college in a creator affiliation"
    }
   },
   {
@@ -281,11 +273,10 @@
     "research-datasets",
     "scholarship",
     "enrollment-by-level",
-    "degrees-granted"
+    "degrees-granted",
+    "courses"
    ],
-   "missing": {
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
-   }
+   "missing": {}
   },
   {
    "slug": "csi",
@@ -310,11 +301,10 @@
     "research-datasets",
     "scholarship",
     "enrollment-by-level",
-    "degrees-granted"
+    "degrees-granted",
+    "courses"
    ],
-   "missing": {
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
-   }
+   "missing": {}
   },
   {
    "slug": "bmcc",
@@ -339,11 +329,10 @@
     "research-datasets",
     "scholarship",
     "enrollment-by-level",
-    "degrees-granted"
+    "degrees-granted",
+    "courses"
    ],
-   "missing": {
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
-   }
+   "missing": {}
   },
   {
    "slug": "bronx-cc",
@@ -367,11 +356,11 @@
     "state-aid",
     "scholarship",
     "enrollment-by-level",
-    "degrees-granted"
+    "degrees-granted",
+    "courses"
    ],
    "missing": {
-    "research-datasets": "No DataCite dataset names this college in a creator affiliation",
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+    "research-datasets": "No DataCite dataset names this college in a creator affiliation"
    }
   },
   {
@@ -395,11 +384,11 @@
     "state-aid",
     "scholarship",
     "enrollment-by-level",
-    "degrees-granted"
+    "degrees-granted",
+    "courses"
    ],
    "missing": {
-    "research-datasets": "No DataCite dataset names this college in a creator affiliation",
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+    "research-datasets": "No DataCite dataset names this college in a creator affiliation"
    }
   },
   {
@@ -424,11 +413,11 @@
     "state-aid",
     "scholarship",
     "enrollment-by-level",
-    "degrees-granted"
+    "degrees-granted",
+    "courses"
    ],
    "missing": {
-    "research-datasets": "No DataCite dataset names this college in a creator affiliation",
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+    "research-datasets": "No DataCite dataset names this college in a creator affiliation"
    }
   },
   {
@@ -454,11 +443,10 @@
     "research-datasets",
     "scholarship",
     "enrollment-by-level",
-    "degrees-granted"
+    "degrees-granted",
+    "courses"
    ],
-   "missing": {
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
-   }
+   "missing": {}
   },
   {
    "slug": "laguardia",
@@ -482,11 +470,11 @@
     "state-aid",
     "scholarship",
     "enrollment-by-level",
-    "degrees-granted"
+    "degrees-granted",
+    "courses"
    ],
    "missing": {
-    "research-datasets": "No DataCite dataset names this college in a creator affiliation",
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+    "research-datasets": "No DataCite dataset names this college in a creator affiliation"
    }
   },
   {
@@ -512,11 +500,10 @@
     "research-datasets",
     "scholarship",
     "enrollment-by-level",
-    "degrees-granted"
+    "degrees-granted",
+    "courses"
    ],
-   "missing": {
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
-   }
+   "missing": {}
   },
   {
    "slug": "graduate-center",
@@ -542,11 +529,11 @@
     "research-datasets",
     "scholarship",
     "enrollment-by-level",
-    "degrees-granted"
+    "degrees-granted",
+    "courses"
    ],
    "missing": {
-    "retention": "No first-time freshmen, so no retention cohort: CUNY's retention and graduation rates (State dataset and OAREDA Student Data Book) track entering freshmen only",
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+    "retention": "No first-time freshmen, so no retention cohort: CUNY's retention and graduation rates (State dataset and OAREDA Student Data Book) track entering freshmen only"
    }
   },
   {
@@ -570,13 +557,13 @@
     "employees",
     "scholarship",
     "enrollment-by-level",
-    "degrees-granted"
+    "degrees-granted",
+    "courses"
    ],
    "missing": {
     "retention": "No first-time freshmen, so no retention cohort: CUNY's retention and graduation rates (State dataset and OAREDA Student Data Book) track entering freshmen only",
     "state-aid": "Graduate and professional students only: the Excelsior Scholarship is for undergraduates",
-    "research-datasets": "No DataCite dataset names this college in a creator affiliation",
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+    "research-datasets": "No DataCite dataset names this college in a creator affiliation"
    }
   },
   {
@@ -598,14 +585,14 @@
     "programs",
     "scholarship",
     "enrollment-by-level",
-    "degrees-granted"
+    "degrees-granted",
+    "courses"
    ],
    "missing": {
     "retention": "No first-time freshmen, so no retention cohort: CUNY's retention and graduation rates (State dataset and OAREDA Student Data Book) track entering freshmen only",
     "employees": "Not reported separately: the State headcount dataset (95p4-ep6e) has no rows for this school, and it shares IPEDS id 190576 with the Graduate Center, so its staff are probably inside the Graduate Center's counts. Unconfirmed; OAREDA's six public dashboards don't cover employees either (checked 2026-12-22)",
     "state-aid": "Graduate and professional students only: the Excelsior Scholarship is for undergraduates",
-    "research-datasets": "No DataCite dataset names this college in a creator affiliation",
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+    "research-datasets": "No DataCite dataset names this college in a creator affiliation"
    }
   },
   {
@@ -628,13 +615,13 @@
     "research-datasets",
     "scholarship",
     "enrollment-by-level",
-    "degrees-granted"
+    "degrees-granted",
+    "courses"
    ],
    "missing": {
     "retention": "No first-time freshmen, so no retention cohort: CUNY's retention and graduation rates (State dataset and OAREDA Student Data Book) track entering freshmen only",
     "employees": "Not reported separately: the State headcount dataset (95p4-ep6e) has no rows for this school, and it shares IPEDS id 190576 with the Graduate Center, so its staff are probably inside the Graduate Center's counts. Unconfirmed; OAREDA's six public dashboards don't cover employees either (checked 2026-12-22)",
-    "state-aid": "Graduate and professional students only: the Excelsior Scholarship is for undergraduates",
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+    "state-aid": "Graduate and professional students only: the Excelsior Scholarship is for undergraduates"
    }
   },
   {
@@ -656,14 +643,14 @@
     "programs",
     "scholarship",
     "enrollment-by-level",
-    "degrees-granted"
+    "degrees-granted",
+    "courses"
    ],
    "missing": {
     "retention": "CUNY Retention and Graduation Rates: Beginning 1990 has no rows for this college",
     "employees": "Not reported separately: the State headcount dataset (95p4-ep6e) has no rows for this school, and it shares IPEDS id 190576 with the Graduate Center, so its staff are probably inside the Graduate Center's counts. Unconfirmed; OAREDA's six public dashboards don't cover employees either (checked 2026-12-22)",
     "state-aid": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college",
-    "research-datasets": "No DataCite dataset names this college in a creator affiliation",
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+    "research-datasets": "No DataCite dataset names this college in a creator affiliation"
    }
   },
   {
@@ -686,13 +673,13 @@
     "programs",
     "scholarship",
     "enrollment-by-level",
-    "degrees-granted"
+    "degrees-granted",
+    "courses"
    ],
    "missing": {
     "employees": "Not reported separately: the State headcount dataset (95p4-ep6e) has no rows for this school, and it shares IPEDS id 190576 with the Graduate Center, so its staff are probably inside the Graduate Center's counts. Unconfirmed; OAREDA's six public dashboards don't cover employees either (checked 2026-12-22)",
     "state-aid": "Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017 (HESC) has no rows for this college",
-    "research-datasets": "No DataCite dataset names this college in a creator affiliation",
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+    "research-datasets": "No DataCite dataset names this college in a creator affiliation"
    }
   },
   {
@@ -714,14 +701,14 @@
     "programs",
     "research-datasets",
     "enrollment-by-level",
-    "degrees-granted"
+    "degrees-granted",
+    "courses"
    ],
    "missing": {
     "retention": "No first-time freshmen, so no retention cohort: CUNY's retention and graduation rates (State dataset and OAREDA Student Data Book) track entering freshmen only",
     "employees": "Not reported separately: the State headcount dataset (95p4-ep6e) has no rows for this school, and it shares IPEDS id 190567 with City College, so its staff are probably inside City College's counts. Unconfirmed; OAREDA's six public dashboards don't cover employees either (checked 2026-12-22)",
     "state-aid": "The BS/MD program's undergraduate years are reported through City College, which is where its Excelsior awards appear",
-    "scholarship": "No Academic Works community of its own",
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+    "scholarship": "No Academic Works community of its own"
    }
   },
   {
@@ -738,7 +725,8 @@
    "profile": true,
    "live": [
     "research-datasets",
-    "scholarship"
+    "scholarship",
+    "courses"
    ],
    "missing": {
     "enrollment": "Macaulay students enroll through a home senior college, so they're counted there",
@@ -747,8 +735,7 @@
     "employees": "Macaulay's staff aren't reported separately in the State headcount dataset; they're counted with the senior colleges and the Central Office",
     "state-aid": "Macaulay students enroll through a home senior college, so they're counted there",
     "enrollment-by-level": "Macaulay students enroll through a home senior college, so they're counted there",
-    "degrees-granted": "Macaulay students enroll through a home senior college, so they're counted there",
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+    "degrees-granted": "Macaulay students enroll through a home senior college, so they're counted there"
    }
   },
   {
@@ -776,7 +763,7 @@
     "research-datasets": "No DataCite dataset names this college in a creator affiliation",
     "enrollment-by-level": "The Central Office enrolls no students",
     "degrees-granted": "The Central Office enrolls no students",
-    "courses": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+    "courses": "Global Class Search lists no 2027 Spring Term sections for this school"
    }
   }
  ]

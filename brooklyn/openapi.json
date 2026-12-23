@@ -878,14 +878,18 @@
   "/colleges/brooklyn/courses": {
    "get": {
     "operationId": "listCourses",
-    "summary": "Course catalog by term",
+    "summary": "Class sections, 2027 Spring Term (Global Class Search)",
     "tags": [
      "Brooklyn College"
     ],
-    "x-status": "design",
+    "x-status": "bound",
     "x-source": {
-     "kind": "none",
-     "note": "Public in CUNY Global Class Search (HTML only); first harvest in progress"
+     "kind": "fruit",
+     "dataset": "fruit.cuny.cuny-global-class-search-sections",
+     "url": "https://cuny.apievangelist.com/data/course-sections.csv",
+     "where": "college = 'brooklyn'",
+     "rows": 3367,
+     "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
     },
     "parameters": [
      {

@@ -14,8 +14,30 @@ absolute. Every entry links to what shipped; the full history is the <a
 href="https://github.com/api-evangelist/cuny/commits/main">commit
 log</a>. Where this is headed is on the <a
 href="/roadmap/">roadmap</a>.</p>
-<h2 id="2026-12-23-three-stories-and-queens-news-live">2026-12-23: Three
-stories, and Queens news live</h2>
+<h2
+id="2026-12-23-class-schedules-for-26-colleges-three-stories-and-queens-news">2026-12-23:
+Class schedules for 26 colleges, three stories, and Queens news</h2>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong>Class schedules, live.</strong>
+<code>/colleges/{college}/courses</code> for 26 colleges: 49,458 Spring
+2027 sections from CUNY Global Class Search, mirrored as a weekly
+snapshot (<code>data/course-sections.csv</code>). Filter by
+<code>subject</code>, <code>catalogNumber</code>,
+<code>component</code>, <code>instructionMode</code> and
+<code>status</code>. <code>listCourses</code> is bound for every college
+that offers classes (the Central Office is a gap), taking design-only
+operations from 54 to 27. The <code>get_courses</code> MCP tool answers
+over it.</li>
+<li><strong>What went wrong on the way, fixed:</strong> the first pass
+skipped every search for the career the site had just used (it marks it
+<code>selected</code>, which the parser didn't expect), so five
+community colleges had no sections and four senior colleges were missing
+a career. A second pass filled exactly those in. It also read every
+class as Open, because the site's status images all say
+<code>alt="Open"</code>; status now comes from the image title, and the
+first pass's 27,680 sections stay blank until Thursday's harvest.</li>
+</ul>
 <h3 id="changed">Changed</h3>
 <ul>
 <li><strong>Queens news: live.</strong> Its press releases are dated
@@ -37,7 +59,7 @@ Stations That Went Quiet</a></li>
 <h2
 id="2026-12-22-the-oareda-student-data-book-blog-images-and-a-tighter-api-page">2026-12-22:
 The OAREDA Student Data Book, blog images, and a tighter API page</h2>
-<h3 id="added">Added</h3>
+<h3 id="added-1">Added</h3>
 <ul>
 <li><strong>OAREDA's Student Data Book, live.</strong> CUNY's Office of
 Applied Research, Evaluation and Data Analytics publishes its Student
@@ -147,7 +169,7 @@ College. Gaps fell from 52 to 34. Four more were added with the Student
 Data Book (Central Office and Macaulay).</li>
 </ul>
 <h2 id="2026-12-21-launch">2026-12-21: Launch</h2>
-<h3 id="added-1">Added</h3>
+<h3 id="added-2">Added</h3>
 <ul>
 <li><strong><a href="/blog/an-api-for-every-cuny-college/">An API for
 every CUNY college</a></strong>: 26 colleges and schools plus the
