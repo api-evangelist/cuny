@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>CUNY Enrollment Since 1990, by College · CUNY Exploration</title>
+<meta name="description" content="35 years of fall headcount from the State&#x27;s CUNY enrollment dataset: 200,628 in 1990, a peak of 275,132 in 2014, a low in 2022 and 246,503 in Fall 2025. Plus the triplicated 2019 rows to remove before adding anything up."><link rel="canonical" href="https://cuny.apievangelist.com/blog/cuny-enrollment-since-1990/">
+<meta property="og:title" content="CUNY Enrollment Since 1990, by College · CUNY Exploration"><meta property="og:description" content="35 years of fall headcount from the State&#x27;s CUNY enrollment dataset: 200,628 in 1990, a peak of 275,132 in 2014, a low in 2022 and 246,503 in Fall 2025. Plus the triplicated 2019 rows to remove before adding anything up.">
+<meta property="og:url" content="https://cuny.apievangelist.com/blog/cuny-enrollment-since-1990/"><meta property="og:site_name" content="CUNY Exploration">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%232f5bb7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css"><meta property="og:image" content="https://cuny.apievangelist.com/blog/images/cuny-enrollment-since-1990-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://cuny.apievangelist.com/blog/images/cuny-enrollment-since-1990-card.png"></head><body><div class="nav"><div class="wrap" style="display:flex;align-items:center;gap:14px;height:58px;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto">
+<a class="brand" href="/"><span class="dot"></span>CUNY Exploration</a>
+<a class="link" href="/#colleges">Colleges</a><a class="link" href="/api/">API</a><a class="link" href="/inventory/">API inventory</a>
+<a class="link" href="/research/">Research data</a><a class="link" href="/pilots/ny-uhmt/">Pilot</a><a class="link" href="/commons/">Commons</a>
+<a class="link" href="/skills/">Skills</a><a class="link" href="/blog/">Blog</a><a class="link" href="/roadmap/">Roadmap</a><a class="link" href="/changelog/">Changelog</a>
+<span style="flex:1"></span><a class="link ghost" href="https://nyc.apievangelist.com/">NYC Exploration ↗</a></div></div><div class="dhead"><div class="wrap" style="max-width:760px"><div class="small muted">2026-12-23 · Kin Lane</div><h1>CUNY Enrollment Since 1990, by College</h1></div></div><section class="plain"><div class="wrap md" style="max-width:760px"><img src="/blog/images/cuny-enrollment-since-1990.svg" alt="Every CUNY college plotted at its real location and linked into a network; the colleges this post names are lit in gold" style="width:100%;border-radius:12px;margin:0 0 1.4em;display:block"><p>Kin Lane · December 23, 2026</p>
+<p>The State's enrollment dataset for CUNY, <a
+href="https://data.ny.gov/d/487n-fp4r"><code>487n-fp4r</code></a> on
+data.ny.gov, has fall headcount for every college and school back to
+1990. It covers 25 units, from the senior colleges down to the School of
+Labor and Urban Studies, broken out by first-time freshmen, transfers,
+undergraduates, graduate students and a total. It's one of the most
+useful CUNY datasets there is, so I pulled the whole series by college
+to see what 35 years of enrollment look like.</p>
+<p>Before adding anything up, there's a catch. Every Fall 2019 row in
+the dataset appears three times, identical down to the FTE. Sum the
+totals naively and CUNY had 813,726 students that fall, three times the
+real number. After removing the duplicates, Fall 2019 is 271,242. The
+terms are also spelled two ways, "Fall 2020" and then "FALL 2021"
+onward, so a filter on one spelling quietly drops part of the series.
+These are the kind of things to check before calling something a
+trend.</p>
+<p>With that fixed, the shape is clear. CUNY had 200,628 students in
+Fall 1990 and drifted down to 194,994 by 1999. Then it climbed for
+fifteen years, past 250,000 in 2009 and to a high of 275,132 in Fall
+2014. It held near 275,000 through 2018 and was at 271,242 in 2019. Then
+came the pandemic: 261,134 in Fall 2020, 243,389 in 2021 and 225,881 in
+2022. That's a drop of about 17% in three years, back to where CUNY was
+in 2006. It turned in 2023, with 233,352 students, and reached 237,671
+in Fall 2024, the last year the State dataset has. CUNY's own Student
+Data Book from its Office of Applied Research, Evaluation and Data
+Analytics (OAREDA), which I read through <a
+href="https://cuny.apievangelist.com/"><code>/cuny/enrollment-by-level</code></a>,
+puts Fall 2025 at 246,503. That's 3.7% above 2024. The State said in
+October that Fall 2026 rose again, but neither source carries that
+number yet, so I'm not going to estimate it.</p>
+<p>The colleges didn't move together. Comparing Fall 2024 with Fall
+2019, the community colleges took the hardest hit: Medgar Evers is down
+35.6%, Bronx Community College 32.4%, Queensborough 26.3%, York 25.9%,
+Hostos 23.1%, LaGuardia 21.9% and BMCC 21.1%. A handful grew through it
+all. Kingsborough is up 17.6%, Baruch 7.5% (2024 was its highest fall on
+record, at 20,081), and the small graduate and professional schools grew
+fastest: Labor and Urban Studies is up 46.2%, Public Health 34.0% and
+Professional Studies 30.1%, all three at their highest in 2024.</p>
+<p>The rebound since the 2022 low is uneven too. Kingsborough is up
+20.8% from 2022 to 2024, BMCC 15.4%, Hostos 11.7%, LaGuardia 10.9% and
+City Tech 10.7%. Over the same two years, a few colleges kept shrinking:
+Queens College is down 6.1%, York 4.2%, the Graduate Center 3.0%, Hunter
+1.9% and John Jay 1.1%. Two years isn't much of a trend, so I'd read
+those as directions, not verdicts.</p>
+<p>This is all one query away. Each <a
+href="https://cuny.apievangelist.com/api/">college API</a> on this site
+has an enrollment operation bound to <code>487n-fp4r</code>, with names
+resolved through the college key crosswalk, so the five spellings of the
+Graduate Center don't split its history. The duplicate 2019 rows are
+something the publisher could fix in an afternoon, and until they do,
+any API in front of this dataset has to handle them.</p>
+<p><em>Measured December 23, 2026 with SoQL against data.ny.gov
+<code>487n-fp4r</code> (fall headcount,
+<code>enrollment_type_description = 'Total'</code>, grouped by college
+and upper-cased term; Fall 2019 deduplicated from 3 identical rows per
+college). Fall 2025 from OAREDA's Student Data Book
+(<code>data/student-data-book.csv</code>, retrieved December 22, 2026).
+Names resolved through this repo's
+<code>data/colleges.json</code>.</em></p>
+</div></section><footer><div class="wrap">A sister site to <a href="https://nyc.apievangelist.com/">NYC Exploration</a>, where CUNY is one of the
+city's agencies (<a href="https://nyc.apievangelist.com/cuny/">its NYC page</a>). The method for turning research into APIs is the
+<a href="https://academic-research.apievangelist.com/">APIs for Academic Research</a> playbook. By <a href="https://apievangelist.com">API Evangelist</a>.
+Content CC BY-NC-SA 4.0. Not affiliated with or endorsed by CUNY. <a href="/roadmap/">Roadmap</a> · <a href="/changelog/">Changelog</a> · <a href="https://github.com/api-evangelist/cuny">Repository</a>.</div></footer></body></html>

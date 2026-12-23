@@ -2,6 +2,12 @@
 
 All notable work on CUNY Exploration, newest first. Dates are absolute. Every entry links to what shipped; the full history is the [commit log](https://github.com/api-evangelist/cuny/commits/main). Where this is headed is on the [roadmap](/roadmap/).
 
+## 2026-12-23: Two stories
+
+### Published
+- [CUNY Enrollment Since 1990, by College](/blog/cuny-enrollment-since-1990/)
+- [The Weather Stations That Went Quiet](/blog/the-weather-stations-that-went-quiet/)
+
 ## 2026-12-22: The OAREDA Student Data Book, blog images, and a tighter API page
 
 ### Added
