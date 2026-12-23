@@ -2,7 +2,10 @@
 
 All notable work on CUNY Exploration, newest first. Dates are absolute. Every entry links to what shipped; the full history is the [commit log](https://github.com/api-evangelist/cuny/commits/main). Where this is headed is on the [roadmap](/roadmap/).
 
-## 2026-12-23: Three stories
+## 2026-12-23: Three stories, and Queens news live
+
+### Changed
+- **Queens news: live.** Its press releases are dated WordPress pages on the communications subsite; filtering the pages endpoint with `search=press release` leaves only them (29 of 30 when checked, the exception a stray auto-draft page). News now answers for 10 colleges plus the Central Office; Baruch is the one gap.
 
 ### Published
 - [All of CUNY, by Degree Level](/blog/all-of-cuny-by-degree-level/)

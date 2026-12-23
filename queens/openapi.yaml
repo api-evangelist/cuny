@@ -366,16 +366,18 @@ paths:
       summary: Latest news posts from the college website
       tags:
       - Queens College
-      x-status: partial
+      x-status: bound
       x-source:
         kind: wordpress
         url: https://www.qc.cuny.edu/communications/wp-json/wp/v2/pages
-        note: Queens publishes press releases as WordPress pages on its communications subsite. The pages endpoint answers, newest first, but mixes in non-news pages and returns a stray empty first element
-          (newest 2026-12-07; checked 2026-12-22)
+        note: 'Queens publishes its press releases as dated WordPress pages (''Press Releases December 18 2026'', each collecting that day''s releases) on its communications subsite. search=press release
+          narrows the pages endpoint to them: 29 of 30 when checked 2026-12-23, the exception a stray ''Auto Draft'' page. The endpoint can also return an empty first element. (newest 2026-12-20; checked
+          2026-12-22)'
         params:
           per_page: 10
           orderby: date
           order: desc
+          search: press release
           _fields: id,date,title,link
       parameters:
       - name: limit

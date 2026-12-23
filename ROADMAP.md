@@ -15,7 +15,7 @@ Where CUNY Exploration is headed. Status: 🟢 done · 🟡 in progress · ⚪ p
 CUNY Global Class Search (globalsearch.cuny.edu) shows every college's class sections, public and with no login: class number, section, days and times, room, mode, dates and open/closed status. It's an HTML form on CUNYfirst, not an API, and every search needs a subject and a career, so one term is about 3,500 requests. At one request every 30 seconds that's roughly 30 hours. `scripts/class-search.py` harvests the current term (Spring 2027) every Thursday; the Saturday refresh publishes it, and `/colleges/{college}/courses` goes live for all 27 colleges after the first full run. Instructor names are left out on purpose. First harvest started 2026-12-22.
 
 ### 🟢 College news
-News answers live for 9 colleges plus the Central Office: seven through WordPress REST posts, Hunter and BMCC through RSS feeds, and the Central Office through its custom `news` type. Queens is partial (press releases published as pages). Baruch is the one gap: its news center publishes no feed or API (checked 2026-12-22).
+News answers live for 10 colleges plus the Central Office: seven through WordPress REST posts, Hunter and BMCC through RSS feeds, Queens through its press-release pages (filtered with `search=press release`, checked 2026-12-23), and the Central Office through its custom `news` type. Baruch is the one gap: its news center publishes no feed or API (checked 2026-12-22).
 
 ### 🟡 Stories
 Two stories a weekday from the [story queue](https://github.com/api-evangelist/cuny/blob/main/STORIES.md), each re-measured from the live data the morning it's drafted. Next: CUNY enrollment since 1990 by college (Dec 23), and a first look at all 25 units side by side from the Student Data Book.
