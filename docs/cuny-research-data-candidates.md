@@ -100,4 +100,11 @@ These looked promising but blocked automated access or didn't respond:
    - No license or reuse terms are stated anywhere on the site. An API here needs the center to publish its data files and terms, so the next step is a conversation, not code.
 4. **Community media directory.** Assessed 2026-12-29 (one request every 30 seconds). The [New York State map](https://nysmap.journalism.cuny.edu) is a SvelteKit app; its outlet records aren't in the page or its bundles, and it loads them from Airtable with credentials built into the app, which an outside API shouldn't use. The two public Airtable links in the app are forms for suggesting outlets, not data. The directory site the app links to (ccm-directory.journalism.cuny.edu) returns 404. No license or reuse terms are stated. Like the justice dashboards, an API here needs the Center for Community Media to publish the directory, for example as a public Airtable view or a CSV.
 
+5. **CCNY Optical Remote Sensing Lab archive.** Assessed 2026-12-29 (a request every 15 seconds; the server has no robots.txt). The strongest research candidate so far, because it's current and needs nobody's help to read:
+   - **NO2:** one Teledyne T500U analyzer at the Shed Lab/NYSDEC site on CCNY's Administration Building roof, **1-minute averages from 2018**, as plain comma-separated text (local time, UTC, ppb) downloaded about monthly. Newest reading: 2026-12-04 13:33 local. Some files overlap (a 41 MB file spans May 2024 to February 2026), so an API must de-duplicate.
+   - **CO2 and water vapor:** a LI-COR LI-850 at the same site, **5-second readings**, tab-separated with instrument columns; files uploaded 2026-12-28.
+   - **Ozone** updated September 2026 and the **particle counter** August 2026. The microwave radiometer and smoke folders for 2026 haven't changed since they were created in December 2025, and the ceilometer and lidar "Current" folders since 2023.
+   - **Terms:** none stated. The NO2 readme names a contact (Yonghua Wu, CCNY). Unlike NY-uHMT, nothing restricts use, but nothing grants redistribution either.
+   - **Shape of an API:** sites and instruments; the latest reading per instrument; hourly and daily aggregates per pollutant; raw files by date range linked rather than copied.
+
 Each of these would make a strong worked example for the playbook.

@@ -295,18 +295,18 @@ Lab.</li>
 </ul>
 <h2 id="suggested-first-pilots">Suggested first pilots</h2>
 <ol type="1">
-<li><strong>NY-uHMT weather stations.</strong> Done: <a
+<li><p><strong>NY-uHMT weather stations.</strong> Done: <a
 href="/pilots/ny-uhmt/">assessed and designed</a>. The stations stopped
 reporting in August 2024, and the terms require the network's agreement
-before readings are served.</li>
-<li><strong>CIDR population and climate.</strong> Blocked for now
+before readings are served.</p></li>
+<li><p><strong>CIDR population and climate.</strong> Blocked for now
 (checked 2026-12-23): Harvard Dataverse sends automated API requests to
 a status page that returns Access Denied, and its home page answers with
 a bot check. We don't work around bot walls, so this waits until
-Dataverse's API answers again.</li>
-<li><strong>Data Collaborative for Justice.</strong> Assessed 2026-12-23
-(one request every 10 seconds, per its robots.txt). Only one dashboard
-is backed by files:
+Dataverse's API answers again.</p></li>
+<li><p><strong>Data Collaborative for Justice.</strong> Assessed
+2026-12-23 (one request every 10 seconds, per its robots.txt). Only one
+dashboard is backed by files:</p>
 <ul>
 <li><strong>Stop, question and frisk:</strong> public CSVs the page
 loads (<code>templates/dashboard/assets/data/</code>): stops by race,
@@ -323,8 +323,8 @@ are no files to bind.</li>
 here needs the center to publish its data files and terms, so the next
 step is a conversation, not code.</li>
 </ul></li>
-<li><strong>Community media directory.</strong> Assessed 2026-12-29 (one
-request every 30 seconds). The <a
+<li><p><strong>Community media directory.</strong> Assessed 2026-12-29
+(one request every 30 seconds). The <a
 href="https://nysmap.journalism.cuny.edu">New York State map</a> is a
 SvelteKit app; its outlet records aren't in the page or its bundles, and
 it loads them from Airtable with credentials built into the app, which
@@ -333,7 +333,33 @@ are forms for suggesting outlets, not data. The directory site the app
 links to (ccm-directory.journalism.cuny.edu) returns 404. No license or
 reuse terms are stated. Like the justice dashboards, an API here needs
 the Center for Community Media to publish the directory, for example as
-a public Airtable view or a CSV.</li>
+a public Airtable view or a CSV.</p></li>
+<li><p><strong>CCNY Optical Remote Sensing Lab archive.</strong>
+Assessed 2026-12-29 (a request every 15 seconds; the server has no
+robots.txt). The strongest research candidate so far, because it's
+current and needs nobody's help to read:</p>
+<ul>
+<li><strong>NO2:</strong> one Teledyne T500U analyzer at the Shed
+Lab/NYSDEC site on CCNY's Administration Building roof, <strong>1-minute
+averages from 2018</strong>, as plain comma-separated text (local time,
+UTC, ppb) downloaded about monthly. Newest reading: 2026-12-04 13:33
+local. Some files overlap (a 41 MB file spans May 2024 to February
+2026), so an API must de-duplicate.</li>
+<li><strong>CO2 and water vapor:</strong> a LI-COR LI-850 at the same
+site, <strong>5-second readings</strong>, tab-separated with instrument
+columns; files uploaded 2026-12-28.</li>
+<li><strong>Ozone</strong> updated September 2026 and the
+<strong>particle counter</strong> August 2026. The microwave radiometer
+and smoke folders for 2026 haven't changed since they were created in
+December 2025, and the ceilometer and lidar "Current" folders since
+2023.</li>
+<li><strong>Terms:</strong> none stated. The NO2 readme names a contact
+(Yonghua Wu, CCNY). Unlike NY-uHMT, nothing restricts use, but nothing
+grants redistribution either.</li>
+<li><strong>Shape of an API:</strong> sites and instruments; the latest
+reading per instrument; hourly and daily aggregates per pollutant; raw
+files by date range linked rather than copied.</li>
+</ul></li>
 </ol>
 <p>Each of these would make a strong worked example for the
 playbook.</p>
