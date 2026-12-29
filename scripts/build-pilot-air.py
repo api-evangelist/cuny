@@ -13,10 +13,13 @@ CITE = ("Optical Remote Sensing Laboratory, NOAA CESSRST, The City College of Ne
         "https://datadb.noaacrest.org/public/ORSL/ (accessed <date>). Averages computed by API Evangelist.")
 num = {"type": "number"}
 S = {
- "air-quality-site": {"title": "Air-quality site", "type": "object",
-   "properties": {"id": {"type": "string"}, "name": {"type": "string"}, "lat": num, "lon": num, "instrument": {"type": "string"},
-                  "resolution": {"type": "string"}, "firstReadingUtc": {"type": "string", "format": "date-time"},
-                  "lastReadingUtc": {"type": "string", "format": "date-time"}}},
+ "air-quality-site": {"title": "Air-quality site", "description": "One row per site and pollutant: where and with what the lab measures, and the coverage of the readings averaged here.",
+   "type": "object", "properties": {"id": {"type": "string"}, "name": {"type": "string"}, "pollutant": {"type": "string"}, "instrument": {"type": "string"},
+     "resolution": {"type": "string"}, "lat": {"type": "string"}, "lon": {"type": "string"}, "unit": {"type": "string"},
+     "firstReadingUtc": {"type": "string"}, "lastReadingUtc": {"type": "string"}, "hours": {"type": "string"},
+     "source": {"type": "string", "format": "uri"}, "retrieved": {"type": "string", "format": "date"}},
+   "x-source": {"kind": "html", "url": A["source"], "snapshot": "https://cuny.apievangelist.com/data/air-quality-sites.csv",
+                "map": {k: k.lower() for k in ["id", "name", "pollutant", "instrument", "resolution", "lat", "lon", "unit", "firstReadingUtc", "lastReadingUtc", "hours", "source", "retrieved"]}}},
  "no2-hourly": {"title": "NO2 hourly average", "description": "Mean, minimum and maximum of the lab's 1-minute NO2 readings in one UTC hour. minutes says how many readings the hour holds (60 is complete).",
    "type": "object", "properties": {"site": {"type": "string"}, "pollutant": {"const": "NO2"}, "year": {"type": "string"}, "month": {"type": "string", "description": "YYYY-MM, New York local"},
      "hourUtc": {"type": "string"}, "hourLocal": {"type": "string"}, "mean": {"type": "string"}, "min": {"type": "string"}, "max": {"type": "string"},
@@ -30,6 +33,13 @@ S = {
    "x-source": {"kind": "html", "url": A["source"], "snapshot": "https://cuny.apievangelist.com/data/air-quality-no2-daily.csv",
                 "map": {k: k.lower() for k in ["site", "pollutant", "year", "month", "date", "mean", "min", "max", "minutes", "completeness", "unit", "source", "retrieved"]}}},
 }
+SITE_COLS = ["id", "name", "pollutant", "instrument", "resolution", "lat", "lon", "unit", "firstReadingUtc", "lastReadingUtc", "hours", "source", "retrieved"]
+import csv
+with open("data/air-quality-sites.csv", "w", newline="") as f:
+    w = csv.writer(f); w.writerow(SITE_COLS)
+    for X in [A] + ([C] if C else []):
+        w.writerow([X["site"]["id"], X["site"]["name"], X["pollutant"], X["site"]["instrument"], X["site"]["resolution"], X["site"]["lat"], X["site"]["lon"],
+                    X["unit"], X["firstReadingUtc"], X["lastReadingUtc"], X["hours"], X["source"], X["retrieved"]])
 CO2_COLS = ["site", "pollutant", "year", "month", "hourUtc", "hourLocal", "mean", "min", "max", "h2oMean", "minutes", "unit", "source", "retrieved"]
 if C:
     S["co2-hourly"] = {"title": "CO2 hourly average", "description": "Mean, minimum and maximum of the lab's CO2 readings (rolled up to minute means) in one UTC hour, with mean water vapour. minutes says how many minutes hold readings (60 is complete). The logger clock carries no time zone and is read as New York local time.",
@@ -67,8 +77,8 @@ api = {"openapi": "3.1.0",
       {"kind": "fruit", "dataset": "fruit.cuny.ccny-orsl-no2-hourly", "url": S["no2-hourly"]["x-source"]["snapshot"], "rows": A["hours"]}, "no2-hourly", ["year", "month", "hourUtc"])},
   "/air-quality/no2/daily": {"get": op("listNo2Daily", "NO2 daily averages by New York local date", "bound",
       {"kind": "fruit", "dataset": "fruit.cuny.ccny-orsl-no2-daily", "url": S["no2-daily"]["x-source"]["snapshot"], "rows": A["days"]}, "no2-daily", ["year", "month", "date"])},
-  "/air-quality/sites": {"get": op("listAirQualitySites", "Where the lab measures, with coverage", "partial",
-      {"kind": "file", "url": "https://cuny.apievangelist.com/data/air-quality.json", "note": "Not on the live API yet: the site and coverage summary is a file, https://cuny.apievangelist.com/data/air-quality.json (NO2) and /data/air-quality-co2.json (CO2)"}, "air-quality-site")},
+  "/air-quality/sites": {"get": op("listAirQualitySites", "Where the lab measures and what, with coverage (one row per site and pollutant)", "bound",
+      {"kind": "fruit", "dataset": "fruit.cuny.ccny-orsl-sites", "url": S["air-quality-site"]["x-source"]["snapshot"], "rows": 1 + bool(C)}, "air-quality-site", ["pollutant"])},
   "/air-quality/ozone/daily": {"get": op("listOzoneDaily", "Ozone daily averages", "design",
       {"kind": "none", "note": "The ozone files have no header row and mix formats; waiting on the column definitions in readme_coast_O3.txt"})},
   "/air-quality/co2/hourly": {"get": op("listCo2Hourly", "CO2 and water vapour hourly averages (mean, min, max ppm)", "bound",

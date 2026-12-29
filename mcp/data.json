@@ -2,7 +2,7 @@
  "generated": "2026-12-29",
  "api": "https://api.nyc.apievangelist.com/cuny",
  "site": "https://cuny.apievangelist.com",
- "routes": 263,
+ "routes": 264,
  "colleges": [
   {
    "slug": "baruch",

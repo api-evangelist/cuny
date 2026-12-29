@@ -2,6 +2,7 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://cuny.apievangelist.com/pilots/ccny-air/schemas/air-quality-site.json",
  "title": "Air-quality site",
+ "description": "One row per site and pollutant: where and with what the lab measures, and the coverage of the readings averaged here.",
  "type": "object",
  "properties": {
   "id": {
@@ -10,11 +11,8 @@
   "name": {
    "type": "string"
   },
-  "lat": {
-   "type": "number"
-  },
-  "lon": {
-   "type": "number"
+  "pollutant": {
+   "type": "string"
   },
   "instrument": {
    "type": "string"
@@ -22,13 +20,51 @@
   "resolution": {
    "type": "string"
   },
+  "lat": {
+   "type": "string"
+  },
+  "lon": {
+   "type": "string"
+  },
+  "unit": {
+   "type": "string"
+  },
   "firstReadingUtc": {
-   "type": "string",
-   "format": "date-time"
+   "type": "string"
   },
   "lastReadingUtc": {
+   "type": "string"
+  },
+  "hours": {
+   "type": "string"
+  },
+  "source": {
    "type": "string",
-   "format": "date-time"
+   "format": "uri"
+  },
+  "retrieved": {
+   "type": "string",
+   "format": "date"
+  }
+ },
+ "x-source": {
+  "kind": "html",
+  "url": "https://datadb.noaacrest.org/public/ORSL/Archived_NO2/",
+  "snapshot": "https://cuny.apievangelist.com/data/air-quality-sites.csv",
+  "map": {
+   "id": "id",
+   "name": "name",
+   "pollutant": "pollutant",
+   "instrument": "instrument",
+   "resolution": "resolution",
+   "lat": "lat",
+   "lon": "lon",
+   "unit": "unit",
+   "firstReadingUtc": "firstreadingutc",
+   "lastReadingUtc": "lastreadingutc",
+   "hours": "hours",
+   "source": "source",
+   "retrieved": "retrieved"
   }
  }
 }

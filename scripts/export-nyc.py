@@ -166,14 +166,16 @@ if (ROOT / "data" / "air-quality-no2-hourly.csv").exists() and AQS.exists():
         ("listNo2Daily", "/air-quality/no2/daily", "no2-daily", "fruit.cuny.ccny-orsl-no2-daily", "CCNY ORSL NO2 daily averages",
          {"year": "year", "month": "month", "date": "date"}, "NO2 daily averages, CCNY rooftop (Optical Remote Sensing Lab)"),
         ("listCo2Hourly", "/air-quality/co2/hourly", "co2-hourly", "fruit.cuny.ccny-orsl-co2-hourly", "CCNY ORSL CO2 hourly averages",
-         {"year": "year", "month": "month", "hourUtc": "hourutc"}, "CO2 and water vapour hourly averages, CCNY rooftop (Optical Remote Sensing Lab)")]:
+         {"year": "year", "month": "month", "hourUtc": "hourutc"}, "CO2 and water vapour hourly averages, CCNY rooftop (Optical Remote Sensing Lab)"),
+        ("listAirQualitySites", "/air-quality/sites", "air-quality-site", "fruit.cuny.ccny-orsl-sites", "CCNY ORSL air-quality sites",
+         {"pollutant": "pollutant"}, "Where CCNY's rooftop lab measures and what, with coverage")]:
         if not (AQS / f"{key}.json").exists():
             continue
         sc = json.load(open(AQS / f"{key}.json"))
         DS_NAME[ds] = name
         bindings.append({"operationId": op, "method": "GET", "path": path, "status": "bound", "domain": "cuny", "dataset": ds,
                          "datasetName": name, "owner": "CUNY", "fields": dict(sc["x-source"]["map"]), "filters": filt, "where": None,
-                         "note": f"Averages computed from the lab's public files by cuny.apievangelist.com scripts/orsl-{key[:3]}.py; snapshot {sc['x-source']['snapshot']}. Designed at https://cuny.apievangelist.com/pilots/ccny-air/"})
+                         "note": f"Averages computed from the lab's public files by cuny.apievangelist.com scripts/{ {"no2": "orsl-no2.py", "co2": "orsl-co2.py"}.get(key[:3], "build-pilot-air.py") }; snapshot {sc['x-source']['snapshot']}. Designed at https://cuny.apievangelist.com/pilots/ccny-air/"})
         rec = {"type": "object", "properties": {k: {"type": "string"} for k in sc["properties"]}}
         paths[path] = {"get": {"operationId": op, "summary": summ, "tags": ["CUNY research"],
             "parameters": [{"name": k, "in": "query", "schema": {"type": "string"}} for k in filt] +

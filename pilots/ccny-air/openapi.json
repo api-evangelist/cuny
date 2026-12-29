@@ -181,16 +181,41 @@
   "/air-quality/sites": {
    "get": {
     "operationId": "listAirQualitySites",
-    "summary": "Where the lab measures, with coverage",
+    "summary": "Where the lab measures and what, with coverage (one row per site and pollutant)",
     "tags": [
      "Air quality"
     ],
-    "x-status": "partial",
+    "x-status": "bound",
     "x-source": {
-     "kind": "file",
-     "url": "https://cuny.apievangelist.com/data/air-quality.json",
-     "note": "Not on the live API yet: the site and coverage summary is a file, https://cuny.apievangelist.com/data/air-quality.json (NO2) and /data/air-quality-co2.json (CO2)"
+     "kind": "fruit",
+     "dataset": "fruit.cuny.ccny-orsl-sites",
+     "url": "https://cuny.apievangelist.com/data/air-quality-sites.csv",
+     "rows": 2
     },
+    "parameters": [
+     {
+      "name": "pollutant",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      }
+     },
+     {
+      "name": "cursor",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
     "responses": {
      "200": {
       "description": "OK",

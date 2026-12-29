@@ -48,7 +48,7 @@ if [ "$oldC" -gt 0 ] && [ $((newC * 10)) -lt $((oldC * 9)) ]; then echo "class s
 python3 scripts/build-pilot-air.py || echo "air pilot contract not rebuilt"
 python3 scripts/build.py || exit 1
 git add data/research-datasets.csv data/research-datasets.json data/academic-works.csv data/academic-works.json \
-  data/student-data-book.csv data/student-data-book.json data/retention-cohorts.csv data/course-sections.csv data/course-sections.json data/air-quality.json data/air-quality-no2-hourly.csv data/air-quality-no2-daily.csv data/air-quality-co2.json data/air-quality-co2-hourly.csv pilots/ccny-air data/manifest.json \
+  data/student-data-book.csv data/student-data-book.json data/retention-cohorts.csv data/course-sections.csv data/course-sections.json data/air-quality.json data/air-quality-no2-hourly.csv data/air-quality-no2-daily.csv data/air-quality-co2.json data/air-quality-co2-hourly.csv data/air-quality-sites.csv pilots/ccny-air data/manifest.json \
   index.html api/index.html sitemap.xml llms.txt commons skills */index.html */openapi.yaml */openapi.json 2>/dev/null
 if git diff --cached --quiet; then echo "no change"; exit 0; fi
 git commit -qm "Weekly refresh: research datasets $newR, Academic Works $newA, Student Data Book $newO, class sections $newC" && git push -q && echo "pushed $(git log --oneline -1)"
