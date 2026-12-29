@@ -2,13 +2,10 @@
 
 All notable work on CUNY Exploration, newest first. Dates are absolute. Every entry links to what shipped; the full history is the [commit log](https://github.com/api-evangelist/cuny/commits/main). Where this is headed is on the [roadmap](/roadmap/).
 
-## 2026-12-29: Four stories, fresher research data, and a refresh that retries
+## 2026-12-29: A nursing story, fresher research data, and a refresh that retries
 
 ### Published
 - [Which CUNY Colleges Teach Nursing? One Query](/blog/which-cuny-colleges-teach-nursing/)
-- [Excelsior Dollars by CUNY College](/blog/excelsior-dollars-by-cuny-college/)
-- [Who Teaches at CUNY: Full-Time and Part-Time Faculty](/blog/who-teaches-at-cuny/)
-- [Staying and Finishing: Retention and Graduation by CUNY College](/blog/cuny-retention-and-graduation-by-college/)
 
 ### Changed
 - **Research datasets 2,141, Academic Works 36,017 records**, up from 2,118 and 36,002. Saturday's refresh refused to publish when DataCite briefly returned 1,680 datasets; today's harvest is back to normal and is now live.
