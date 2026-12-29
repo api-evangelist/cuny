@@ -119,10 +119,11 @@ paths:
       summary: Where the lab measures, with coverage
       tags:
       - Air quality
-      x-status: bound
+      x-status: partial
       x-source:
         kind: file
         url: https://cuny.apievangelist.com/data/air-quality.json
+        note: 'Not on the live API yet: the site and coverage summary is a file, https://cuny.apievangelist.com/data/air-quality.json (NO2) and /data/air-quality-co2.json (CO2)'
       responses:
         '200':
           description: OK
