@@ -98,6 +98,6 @@ These looked promising but blocked automated access or didn't respond:
    - **NYC jail population tracker:** a Streamlit app; **jail admissions by zip code** and **convictions by county:** R Shiny apps. All three compute on the server, so there are no files to bind.
    - **Criminal summons:** no data source on the page.
    - No license or reuse terms are stated anywhere on the site. An API here needs the center to publish its data files and terms, so the next step is a conversation, not code.
-4. **Community media directory.** Turn the Airtable directory into an open API that agencies and advertisers can build on. Not yet assessed.
+4. **Community media directory.** Assessed 2026-12-29 (one request every 30 seconds). The [New York State map](https://nysmap.journalism.cuny.edu) is a SvelteKit app; its outlet records aren't in the page or its bundles, and it loads them from Airtable with credentials built into the app, which an outside API shouldn't use. The two public Airtable links in the app are forms for suggesting outlets, not data. The directory site the app links to (ccm-directory.journalism.cuny.edu) returns 404. No license or reuse terms are stated. Like the justice dashboards, an API here needs the Center for Community Media to publish the directory, for example as a public Airtable view or a CSV.
 
 Each of these would make a strong worked example for the playbook.

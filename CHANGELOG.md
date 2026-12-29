@@ -8,6 +8,7 @@ All notable work on CUNY Exploration, newest first. Dates are absolute. Every en
 - [Which CUNY Colleges Teach Nursing? One Query](/blog/which-cuny-colleges-teach-nursing/)
 
 ### Changed
+- **Research pilot 4 assessed.** The Journalism School's community media maps load their outlet directory from Airtable with credentials built into the app; there's no public file or license, and the directory site the maps link to returns 404. It needs the Center for Community Media to publish the data. Details on the [research data](/research/) page.
 - **Research datasets 2,141, Academic Works 36,017 records**, up from 2,118 and 36,002. Saturday's refresh refused to publish when DataCite briefly returned 1,680 datasets; today's harvest is back to normal and is now live.
 - **The weekly refresh retries before giving up.** A harvest that fails or comes back more than 10% smaller is retried once after 15 minutes. If it's still short, only that source keeps last week's snapshot and the rest publish. Before, one short source blocked every source for the week.
 - **Class sections now carry real status.** The December 24 harvest read Open, Wait List and Closed correctly for all 49,494 sections.
