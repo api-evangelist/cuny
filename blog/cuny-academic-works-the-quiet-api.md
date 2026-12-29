@@ -1,0 +1,15 @@
+Kin Lane · DRAFT · December 29, 2026
+
+CUNY has had a public API for years, and I doubt many people there would call it one. [CUNY Academic Works](https://academicworks.cuny.edu/) is the university's institutional repository, where every college deposits its theses, dissertations, faculty articles, student newspapers and governance minutes. Underneath the website it speaks OAI-PMH, a protocol libraries have used since 2001 to let machines harvest each other's catalogs. You don't need a key or an account. You send `?verb=ListRecords` to `academicworks.cuny.edu/do/oai/` and it starts handing you records.
+
+This morning it answered with 280 sets. Those are the colleges as communities, and inside them the departments, centers, journals and series that each college runs. I harvested every record, 100 at a time over a little more than 350 requests, and got 36,017 of them. When I did the same thing on December 21 the count was 36,002. It's a living repository, growing slowly, and 35,961 of the records point at a full-text file.
+
+What's in it isn't mostly what you'd guess. There are 11,134 articles, 5,309 doctoral dissertations, 3,434 theses, 2,973 student newspaper issues and 2,114 sets of minutes. The minutes are the part I keep coming back to. They're a public record of how CUNY governs itself, and they sit in a scholarly repository where they're far easier for a machine to read than they would be on most college websites.
+
+Every one of the 27 units I track has something in it, but the spread is wide. The Graduate Center has 9,339 records, which makes sense for a doctoral school with a dissertation requirement. Baruch has 4,066, CCNY 3,728, Hunter 2,682, Brooklyn 2,436 and Bronx Community College 2,402. Medgar Evers has 65 and Macaulay 6. Those numbers say more about which libraries and departments have made depositing a habit than about how much scholarship each college produces, so I'd read them as adoption, not output.
+
+Why call this an API when it's really a harvesting protocol? Because it does everything I'd ask of one. It's documented by a standard, it's stable, it's open, and every record carries a persistent URL. What it isn't is easy to *query*. OAI-PMH lets you page through a set but not search inside it, so I've snapshotted the harvest into a CSV at [cuny.apievangelist.com/data/academic-works.csv](https://cuny.apievangelist.com/data/academic-works.csv) and the [NYC API](https://nyc.apievangelist.com/api/) serves it at `/cuny/scholarship` and per college at `/cuny/colleges/<college>/scholarship`. Each record is resolved to a college through the [college key crosswalk](https://cuny.apievangelist.com/commons/).
+
+The lesson I take from Academic Works is that a university usually has more APIs than it thinks it does. They just weren't built by people who call them that. The librarians who chose OAI-PMH did the hard part years ago. All that's left is to tell everyone else it's there.
+
+*Data: CUNY Academic Works OAI-PMH (`ListSets`, `ListRecords`, oai_dc), harvested December 29, 2026 with `scripts/academicworks.py` (280 sets, 36,017 records); college resolution through `data/colleges.json`.*
