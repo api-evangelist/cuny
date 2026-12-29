@@ -1,0 +1,254 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "CCNY Air Quality API",
+  "version": "0.1.0",
+  "description": "Hourly and daily NO2 averages from the Optical Remote Sensing Laboratory (NOAA CESSRST) at The City College of New York: one analyzer on the Administration Building roof, 1-minute readings from 2018-07-26 to 2026-12-04. The archive states no terms, so this API serves averages only; the minute readings stay with the lab. x-status says how each operation is served today. Cite: Optical Remote Sensing Laboratory, NOAA CESSRST, The City College of New York. https://datadb.noaacrest.org/public/ORSL/ (accessed <date>). Averages computed by API Evangelist.",
+  "license": {
+   "name": "CC BY-NC-SA 4.0 (this contract and the computed averages). Readings: the lab's",
+   "url": "https://datadb.noaacrest.org/public/ORSL/Archived_NO2/"
+  }
+ },
+ "servers": [
+  {
+   "url": "https://api.nyc.apievangelist.com/cuny",
+   "description": "Live: averages served by the NYC API with a free key"
+  }
+ ],
+ "security": [
+  {
+   "apiKey": []
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "apiKey": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "x-api-key"
+   }
+  }
+ },
+ "paths": {
+  "/air-quality/no2/hourly": {
+   "get": {
+    "operationId": "listNo2Hourly",
+    "summary": "NO2 hourly averages (mean, min, max ppb)",
+    "tags": [
+     "Air quality"
+    ],
+    "x-status": "bound",
+    "x-source": {
+     "kind": "fruit",
+     "dataset": "fruit.cuny.ccny-orsl-no2-hourly",
+     "url": "https://cuny.apievangelist.com/data/air-quality-no2-hourly.csv",
+     "rows": 46794
+    },
+    "parameters": [
+     {
+      "name": "year",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "month",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "hourUtc",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      }
+     },
+     {
+      "name": "cursor",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "data": {
+           "type": "array",
+           "items": {
+            "$ref": "schemas/no2-hourly.json"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/air-quality/no2/daily": {
+   "get": {
+    "operationId": "listNo2Daily",
+    "summary": "NO2 daily averages by New York local date",
+    "tags": [
+     "Air quality"
+    ],
+    "x-status": "bound",
+    "x-source": {
+     "kind": "fruit",
+     "dataset": "fruit.cuny.ccny-orsl-no2-daily",
+     "url": "https://cuny.apievangelist.com/data/air-quality-no2-daily.csv",
+     "rows": 1962
+    },
+    "parameters": [
+     {
+      "name": "year",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "month",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "date",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      }
+     },
+     {
+      "name": "cursor",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "data": {
+           "type": "array",
+           "items": {
+            "$ref": "schemas/no2-daily.json"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/air-quality/sites": {
+   "get": {
+    "operationId": "listAirQualitySites",
+    "summary": "Where the lab measures, with coverage",
+    "tags": [
+     "Air quality"
+    ],
+    "x-status": "bound",
+    "x-source": {
+     "kind": "file",
+     "url": "https://cuny.apievangelist.com/data/air-quality.json"
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "data": {
+           "type": "array",
+           "items": {
+            "$ref": "schemas/air-quality-site.json"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/air-quality/ozone/daily": {
+   "get": {
+    "operationId": "listOzoneDaily",
+    "summary": "Ozone daily averages",
+    "tags": [
+     "Air quality"
+    ],
+    "x-status": "design",
+    "x-source": {
+     "kind": "none",
+     "note": "The ozone files have no header row and mix formats; waiting on the column definitions in readme_coast_O3.txt"
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/air-quality/co2/hourly": {
+   "get": {
+    "operationId": "listCo2Hourly",
+    "summary": "CO2 and water vapor hourly averages",
+    "tags": [
+     "Air quality"
+    ],
+    "x-status": "design",
+    "x-source": {
+     "kind": "none",
+     "note": "5-second LI-850 files, 50+ MB each; next after NO2"
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ }
+}

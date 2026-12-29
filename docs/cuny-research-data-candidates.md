@@ -106,5 +106,6 @@ These looked promising but blocked automated access or didn't respond:
    - **Ozone** updated September 2026 and the **particle counter** August 2026. The microwave radiometer and smoke folders for 2026 haven't changed since they were created in December 2025, and the ceilometer and lidar "Current" folders since 2023.
    - **Terms:** none stated. The NO2 readme names a contact (Yonghua Wu, CCNY). Unlike NY-uHMT, nothing restricts use, but nothing grants redistribution either.
    - **Shape of an API:** sites and instruments; the latest reading per instrument; hourly and daily aggregates per pollutant; raw files by date range linked rather than copied.
+   - **Built 2026-12-29:** [the CCNY Air Quality API pilot](/pilots/ccny-air/) serves hourly and daily NO2 averages live.
 
 Each of these would make a strong worked example for the playbook.

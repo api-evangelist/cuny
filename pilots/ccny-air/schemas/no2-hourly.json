@@ -1,0 +1,71 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://cuny.apievangelist.com/pilots/ccny-air/schemas/no2-hourly.json",
+ "title": "NO2 hourly average",
+ "description": "Mean, minimum and maximum of the lab's 1-minute NO2 readings in one UTC hour. minutes says how many readings the hour holds (60 is complete).",
+ "type": "object",
+ "properties": {
+  "site": {
+   "type": "string"
+  },
+  "pollutant": {
+   "const": "NO2"
+  },
+  "year": {
+   "type": "string"
+  },
+  "month": {
+   "type": "string",
+   "description": "YYYY-MM, New York local"
+  },
+  "hourUtc": {
+   "type": "string"
+  },
+  "hourLocal": {
+   "type": "string"
+  },
+  "mean": {
+   "type": "string"
+  },
+  "min": {
+   "type": "string"
+  },
+  "max": {
+   "type": "string"
+  },
+  "minutes": {
+   "type": "string"
+  },
+  "unit": {
+   "const": "ppb"
+  },
+  "source": {
+   "type": "string",
+   "format": "uri"
+  },
+  "retrieved": {
+   "type": "string",
+   "format": "date"
+  }
+ },
+ "x-source": {
+  "kind": "html",
+  "url": "https://datadb.noaacrest.org/public/ORSL/Archived_NO2/",
+  "snapshot": "https://cuny.apievangelist.com/data/air-quality-no2-hourly.csv",
+  "map": {
+   "site": "site",
+   "pollutant": "pollutant",
+   "year": "year",
+   "month": "month",
+   "hourUtc": "hourutc",
+   "hourLocal": "hourlocal",
+   "mean": "mean",
+   "min": "min",
+   "max": "max",
+   "minutes": "minutes",
+   "unit": "unit",
+   "source": "source",
+   "retrieved": "retrieved"
+  }
+ }
+}

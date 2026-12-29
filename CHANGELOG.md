@@ -2,7 +2,10 @@
 
 All notable work on CUNY Exploration, newest first. Dates are absolute. Every entry links to what shipped; the full history is the [commit log](https://github.com/api-evangelist/cuny/commits/main). Where this is headed is on the [roadmap](/roadmap/).
 
-## 2026-12-29: A nursing story, fresher research data, and a refresh that retries
+## 2026-12-29: The CCNY air-quality pilot, a nursing story, fresher research data, and a refresh that retries
+
+### Added
+- **The CCNY Air Quality API, the first research pilot served live.** City College's Optical Remote Sensing Lab measures NO2 every minute on the Administration Building roof; `scripts/orsl-no2.py` turns its public files into averages: 46,794 hourly and 1,962 daily rows from July 2018 to December 4, 2026, from 2.8 million readings. Served at `/cuny/air-quality/no2/hourly` and `/cuny/air-quality/no2/daily`, filterable by `year`, `month` and `date` or `hourUtc`, and refreshed weekly. The archive states no terms, so the API serves averages only and links the minute files rather than copying them. A third of the minutes appear in more than one file and are counted once. Ozone and CO2 are design operations for now. [The pilot](/pilots/ccny-air/).
 
 ### Published
 - [Which CUNY Colleges Teach Nursing? One Query](/blog/which-cuny-colleges-teach-nursing/)

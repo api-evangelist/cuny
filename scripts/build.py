@@ -637,6 +637,30 @@ ub = f"""<div class="dhead"><div class="wrap"><span class="eyebrow muted small">
 <p class="small muted" style="margin-top:14px">Cite: NY Urban Hydro-Meteorological Testbed (NY-uHMT) weather station network, NOAA CESSRST, The City College of New York. https://datadb.noaacrest.org/public/uhmt/</p></div></section>"""
 open("pilots/ny-uhmt/index.html", "w").write(page("NY-uHMT Weather Station API · CUNY Exploration", "A design-first API for City College's NYC weather station network, and what assessing it found.", ub, "/pilots/ny-uhmt/"))
 
+# ---------------------------------------------------------------- pilot: CCNY air quality (averages only)
+if os.path.exists("pilots/ccny-air/openapi.json") and os.path.exists("data/air-quality.json"):
+    AQ = json.load(open("data/air-quality.json")); AQA = json.load(open("pilots/ccny-air/openapi.json"))
+    yrows = "".join(f"<tr><td>{y}</td><td>{n}</td></tr>" for y, n in AQ["daysByYear"].items())
+    aorows = "".join(f'<tr><td><code>GET {pth}</code><div class="small muted">{html.escape(o["summary"])}</div></td><td><span class="badge {dict(bound="ok",design="write").get(o["x-status"],"gap")}">{o["x-status"]}</span></td><td class="small">{html.escape(o["x-source"].get("note") or o["x-source"].get("url",""))}</td></tr>'
+        for pth, it in AQA["paths"].items() for m, o in it.items())
+    ab = f"""<div class="dhead"><div class="wrap"><span class="eyebrow muted small">Research pilot · The City College of New York · NOAA CESSRST</span>
+<h1>CCNY Air Quality API</h1><p class="lead muted">The second CUNY research dataset taken through the <a href="{PLAYBOOK}/">APIs for Academic Research</a> playbook, and the first served live: nitrogen dioxide measured every minute on City College's roof since 2018, as hourly and daily averages.</p>
+<div class="stats" style="margin-top:22px"><div class="stat"><b>{AQ['minutes']:,}</b><span>minute readings averaged</span></div><div class="stat"><b>{AQ['hours']:,}</b><span>hours</span></div>
+<div class="stat"><b>{AQ['days']:,}</b><span>days</span></div><div class="stat"><b>{AQ['lastReadingUtc'][:10]}</b><span>latest reading</span></div></div></div></div>
+<section class="plain"><div class="wrap"><div class="callout"><h2>What the assessment found</h2><ul class="muted">
+<li><b>It's current.</b> The lab's <a href="{AQ['source']}">NO2 archive</a> is plain text on a public server, downloaded from the analyzer about monthly. The latest reading is {AQ['lastReadingUtc'][:16].replace('T',' ')} UTC.</li>
+<li><b>One instrument, one place.</b> A {AQ['site']['instrument']} at the {AQ['site']['name']} ({AQ['site']['lat']}, {AQ['site']['lon']}). This is one rooftop, not a citywide network.</li>
+<li><b>Files overlap.</b> {AQ['overlappingMinutes']:,} minutes appear in more than one file, so the harvest keeps one reading per minute. {AQ['outOfRange']:,} readings outside −5 to 500 ppb were dropped as instrument faults.</li>
+<li><b>No terms are stated.</b> Nothing restricts use and nothing grants redistribution, so this API serves averages only, links the minute files rather than copying them, and credits the lab. The archive names {html.escape(AQ['contact'])}.</li>
+<li><b>There are gaps.</b> Days with readings by year are below; completeness on each daily row says how much of the day the analyzer recorded.</li></ul></div></div></section>
+<section><div class="wrap"><div class="section-head"><div class="k">The API</div><h2>Live operations</h2><p class="muted">Contract: <a href="openapi.yaml">openapi.yaml</a> · <a href="openapi.json">openapi.json</a> · averages: <a href="/data/air-quality-no2-daily.csv">daily CSV</a> · <a href="/data/air-quality-no2-hourly.csv">hourly CSV</a> · summary: <a href="/data/air-quality.json">air-quality.json</a></p></div>
+<div class="tablewrap"><table><thead><tr><th>Operation</th><th>Status</th><th>Source</th></tr></thead><tbody>{aorows}</tbody></table></div>
+<pre class="small"><code>curl -H "x-api-key: $KEY" "https://api.nyc.apievangelist.com/cuny/air-quality/no2/daily?month=2026-11"</code></pre></div></section>
+<section><div class="wrap"><div class="section-head"><div class="k">Coverage</div><h2>Days with readings, by year</h2></div>
+<div class="tablewrap" style="max-width:360px"><table><thead><tr><th>Year</th><th>Days</th></tr></thead><tbody>{yrows}</tbody></table></div>
+<p class="small muted" style="margin-top:14px">Cite: Optical Remote Sensing Laboratory, NOAA CESSRST, The City College of New York. {AQ['source']}. Averages computed by API Evangelist, refreshed weekly.</p></div></section>"""
+    open("pilots/ccny-air/index.html", "w").write(page("CCNY Air Quality API · CUNY Exploration", "Hourly and daily NO2 averages from City College's rooftop air-quality lab, served live.", ab, "/pilots/ccny-air/"))
+
 # ---------------------------------------------------------------- blog
 posts = json.load(open("blog/posts.json"))
 items = []
@@ -707,7 +731,7 @@ curl -H "x-api-key: $KEY" "{API}/enrollment-by-level?college=cuny&amp;level=All"
 os.makedirs("api", exist_ok=True)
 open("api/index.html", "w").write(page("The CUNY API · CUNY Exploration", "Read-only CUNY data, live: enrollment, retention, programs, employees, Excelsior awards, research datasets and Academic Works for every college, with a free key.", abody, "/api/"))
 
-urls = ["/", "/api/", "/inventory/", "/research/", "/pilots/ny-uhmt/", "/commons/", "/skills/", "/blog/", "/roadmap/", "/changelog/"] + [f"/{c['slug']}/" for c in manifest["colleges"]] + [f"/blog/{p['slug']}/" for p in posts]
+urls = ["/", "/api/", "/inventory/", "/research/", "/pilots/ny-uhmt/", "/pilots/ccny-air/", "/commons/", "/skills/", "/blog/", "/roadmap/", "/changelog/"] + [f"/{c['slug']}/" for c in manifest["colleges"]] + [f"/blog/{p['slug']}/" for p in posts]
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>" for u in urls) + "</urlset>")
 open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 open("llms.txt", "w").write(f"# CUNY Exploration\n\n> A design-first API for each CUNY college and school, bound to the public sources CUNY already publishes (NY Open Data, Academic Works OAI-PMH, WordPress REST), with shared JSON Schemas and Agent Skills. Sister site to {NYC}.\n\n## Data\n- [Manifest]({SITE}/data/manifest.json): every college, its keys and its operations with sources\n- [Commons]({SITE}/commons/): shared schemas\n\n## Skills\n" + "".join(f"- [{t}]({SITE}/skills/{s}/SKILL.md)\n" for s, t, _, _ in SKILLS) + "\n## APIs\n" + "".join(f"- [{c['name']}]({SITE}/{c['slug']}/openapi.yaml)\n" for c in manifest["colleges"]))

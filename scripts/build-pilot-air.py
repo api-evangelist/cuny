@@ -1,0 +1,69 @@
+"""Build the CCNY air-quality pilot: OpenAPI contract and schemas from data/air-quality.json.
+
+The Optical Remote Sensing Lab (ORSL) archive states no terms, so this pilot serves AVERAGES ONLY:
+hourly and daily NO2 computed by scripts/orsl-no2.py. The minute readings stay with the lab and
+are linked, not copied. Ozone, CO2/H2O and particle counts are design operations for now."""
+import json, os, yaml, pathlib
+os.chdir(pathlib.Path(__file__).resolve().parent.parent)
+D = "pilots/ccny-air"
+A = json.load(open("data/air-quality.json"))
+os.makedirs(f"{D}/schemas", exist_ok=True)
+CITE = ("Optical Remote Sensing Laboratory, NOAA CESSRST, The City College of New York. "
+        "https://datadb.noaacrest.org/public/ORSL/ (accessed <date>). Averages computed by API Evangelist.")
+num = {"type": "number"}
+S = {
+ "air-quality-site": {"title": "Air-quality site", "type": "object",
+   "properties": {"id": {"type": "string"}, "name": {"type": "string"}, "lat": num, "lon": num, "instrument": {"type": "string"},
+                  "resolution": {"type": "string"}, "firstReadingUtc": {"type": "string", "format": "date-time"},
+                  "lastReadingUtc": {"type": "string", "format": "date-time"}}},
+ "no2-hourly": {"title": "NO2 hourly average", "description": "Mean, minimum and maximum of the lab's 1-minute NO2 readings in one UTC hour. minutes says how many readings the hour holds (60 is complete).",
+   "type": "object", "properties": {"site": {"type": "string"}, "pollutant": {"const": "NO2"}, "year": {"type": "string"}, "month": {"type": "string", "description": "YYYY-MM, New York local"},
+     "hourUtc": {"type": "string"}, "hourLocal": {"type": "string"}, "mean": {"type": "string"}, "min": {"type": "string"}, "max": {"type": "string"},
+     "minutes": {"type": "string"}, "unit": {"const": "ppb"}, "source": {"type": "string", "format": "uri"}, "retrieved": {"type": "string", "format": "date"}},
+   "x-source": {"kind": "html", "url": A["source"], "snapshot": "https://cuny.apievangelist.com/data/air-quality-no2-hourly.csv",
+                "map": {k: k.lower() for k in ["site", "pollutant", "year", "month", "hourUtc", "hourLocal", "mean", "min", "max", "minutes", "unit", "source", "retrieved"]}}},
+ "no2-daily": {"title": "NO2 daily average", "description": "Mean, minimum and maximum of the lab's 1-minute NO2 readings on one New York local date. completeness is minutes present / 1440.",
+   "type": "object", "properties": {"site": {"type": "string"}, "pollutant": {"const": "NO2"}, "year": {"type": "string"}, "month": {"type": "string"}, "date": {"type": "string", "format": "date"},
+     "mean": {"type": "string"}, "min": {"type": "string"}, "max": {"type": "string"}, "minutes": {"type": "string"}, "completeness": {"type": "string"},
+     "unit": {"const": "ppb"}, "source": {"type": "string", "format": "uri"}, "retrieved": {"type": "string", "format": "date"}},
+   "x-source": {"kind": "html", "url": A["source"], "snapshot": "https://cuny.apievangelist.com/data/air-quality-no2-daily.csv",
+                "map": {k: k.lower() for k in ["site", "pollutant", "year", "month", "date", "mean", "min", "max", "minutes", "completeness", "unit", "source", "retrieved"]}}},
+}
+for k, v in S.items():
+    json.dump({"$schema": "https://json-schema.org/draft/2020-12/schema", "$id": f"https://cuny.apievangelist.com/{D}/schemas/{k}.json", **v},
+              open(f"{D}/schemas/{k}.json", "w"), indent=1)
+
+LIVE = "https://api.nyc.apievangelist.com/cuny"
+def op(oid, summ, status, src, ref=None, params=()):
+    o = {"operationId": oid, "summary": summ, "tags": ["Air quality"], "x-status": status, "x-source": src}
+    if params:
+        o["parameters"] = [{"name": p, "in": "query", "schema": {"type": "string"}} for p in params] + \
+                          [{"name": "limit", "in": "query", "schema": {"type": "integer", "maximum": 1000}}, {"name": "cursor", "in": "query", "schema": {"type": "string"}}]
+    o["responses"] = {"200": {"description": "OK", **({"content": {"application/json": {"schema": {"type": "object", "properties": {
+        "data": {"type": "array", "items": {"$ref": f"schemas/{ref}.json"}}}}}}} if ref else {})}}
+    return o
+
+api = {"openapi": "3.1.0",
+ "info": {"title": "CCNY Air Quality API", "version": "0.1.0",
+   "description": (f"Hourly and daily NO2 averages from the Optical Remote Sensing Laboratory (NOAA CESSRST) at The City College of New York: one analyzer on the "
+                   f"Administration Building roof, 1-minute readings from {A['firstReadingUtc'][:10]} to {A['lastReadingUtc'][:10]}. The archive states no terms, so "
+                   "this API serves averages only; the minute readings stay with the lab. x-status says how each operation is served today. Cite: " + CITE),
+   "license": {"name": "CC BY-NC-SA 4.0 (this contract and the computed averages). Readings: the lab's", "url": A["source"]}},
+ "servers": [{"url": LIVE, "description": "Live: averages served by the NYC API with a free key"}],
+ "security": [{"apiKey": []}],
+ "components": {"securitySchemes": {"apiKey": {"type": "apiKey", "in": "header", "name": "x-api-key"}}},
+ "paths": {
+  "/air-quality/no2/hourly": {"get": op("listNo2Hourly", "NO2 hourly averages (mean, min, max ppb)", "bound",
+      {"kind": "fruit", "dataset": "fruit.cuny.ccny-orsl-no2-hourly", "url": S["no2-hourly"]["x-source"]["snapshot"], "rows": A["hours"]}, "no2-hourly", ["year", "month", "hourUtc"])},
+  "/air-quality/no2/daily": {"get": op("listNo2Daily", "NO2 daily averages by New York local date", "bound",
+      {"kind": "fruit", "dataset": "fruit.cuny.ccny-orsl-no2-daily", "url": S["no2-daily"]["x-source"]["snapshot"], "rows": A["days"]}, "no2-daily", ["year", "month", "date"])},
+  "/air-quality/sites": {"get": op("listAirQualitySites", "Where the lab measures, with coverage", "bound",
+      {"kind": "file", "url": "https://cuny.apievangelist.com/data/air-quality.json"}, "air-quality-site")},
+  "/air-quality/ozone/daily": {"get": op("listOzoneDaily", "Ozone daily averages", "design",
+      {"kind": "none", "note": "The ozone files have no header row and mix formats; waiting on the column definitions in readme_coast_O3.txt"})},
+  "/air-quality/co2/hourly": {"get": op("listCo2Hourly", "CO2 and water vapor hourly averages", "design",
+      {"kind": "none", "note": "5-second LI-850 files, 50+ MB each; next after NO2"})},
+ }}
+json.dump(api, open(f"{D}/openapi.json", "w"), indent=1)
+open(f"{D}/openapi.yaml", "w").write(yaml.safe_dump(api, sort_keys=False, allow_unicode=True, width=200))
+print(f"{D}: {len(api['paths'])} operations, {sum(1 for p in api['paths'].values() for o in p.values() if o['x-status']=='bound')} bound")

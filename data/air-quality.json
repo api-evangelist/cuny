@@ -1,0 +1,38 @@
+{
+ "retrieved": "2026-12-29",
+ "site": {
+  "id": "ccny-shed",
+  "name": "Shed Lab / NYSDEC site, Administration Building roof, City College of New York",
+  "lat": 40.819732,
+  "lon": -73.948239,
+  "instrument": "Teledyne T500U (CAPS NO2)",
+  "resolution": "1-minute average"
+ },
+ "pollutant": "NO2",
+ "unit": "ppb",
+ "firstReadingUtc": "2018-07-26T19:05:00Z",
+ "lastReadingUtc": "2026-12-04T18:33:00Z",
+ "minutes": 2806726,
+ "hours": 46794,
+ "days": 1962,
+ "daysByYear": {
+  "2018": 30,
+  "2019": 72,
+  "2020": 233,
+  "2021": 365,
+  "2022": 307,
+  "2023": 104,
+  "2024": 302,
+  "2025": 211,
+  "2026": 338
+ },
+ "rows": 46794,
+ "dailyRows": 1962,
+ "files": 38,
+ "overlappingMinutes": 919780,
+ "outOfRange": 105,
+ "source": "https://datadb.noaacrest.org/public/ORSL/Archived_NO2/",
+ "contact": "Yonghua Wu, CCNY (named in the archive's readme_NO2data.txt)",
+ "terms": "None stated by the archive. Averages only are published here; the minute readings stay with the lab.",
+ "note": "Hourly in UTC; daily by New York local date. completeness = minutes present / 1440."
+}

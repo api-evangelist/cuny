@@ -15,8 +15,26 @@ href="https://github.com/api-evangelist/cuny/commits/main">commit
 log</a>. Where this is headed is on the <a
 href="/roadmap/">roadmap</a>.</p>
 <h2
-id="2026-12-29-a-nursing-story-fresher-research-data-and-a-refresh-that-retries">2026-12-29:
-A nursing story, fresher research data, and a refresh that retries</h2>
+id="2026-12-29-the-ccny-air-quality-pilot-a-nursing-story-fresher-research-data-and-a-refresh-that-retries">2026-12-29:
+The CCNY air-quality pilot, a nursing story, fresher research data, and
+a refresh that retries</h2>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong>The CCNY Air Quality API, the first research pilot served
+live.</strong> City College's Optical Remote Sensing Lab measures NO2
+every minute on the Administration Building roof;
+<code>scripts/orsl-no2.py</code> turns its public files into averages:
+46,794 hourly and 1,962 daily rows from July 2018 to December 4, 2026,
+from 2.8 million readings. Served at
+<code>/cuny/air-quality/no2/hourly</code> and
+<code>/cuny/air-quality/no2/daily</code>, filterable by
+<code>year</code>, <code>month</code> and <code>date</code> or
+<code>hourUtc</code>, and refreshed weekly. The archive states no terms,
+so the API serves averages only and links the minute files rather than
+copying them. A third of the minutes appear in more than one file and
+are counted once. Ozone and CO2 are design operations for now. <a
+href="/pilots/ccny-air/">The pilot</a>.</li>
+</ul>
 <h3 id="published">Published</h3>
 <ul>
 <li><a href="/blog/which-cuny-colleges-teach-nursing/">Which CUNY
@@ -53,7 +71,7 @@ sections.</li>
 <h2
 id="2026-12-23-class-schedules-for-26-colleges-three-stories-and-queens-news">2026-12-23:
 Class schedules for 26 colleges, three stories, and Queens news</h2>
-<h3 id="added">Added</h3>
+<h3 id="added-1">Added</h3>
 <ul>
 <li><strong>Class schedules, live.</strong>
 <code>/colleges/{college}/courses</code> for 26 colleges: 49,458 Spring
@@ -102,7 +120,7 @@ Stations That Went Quiet</a></li>
 <h2
 id="2026-12-22-the-oareda-student-data-book-blog-images-and-a-tighter-api-page">2026-12-22:
 The OAREDA Student Data Book, blog images, and a tighter API page</h2>
-<h3 id="added-1">Added</h3>
+<h3 id="added-2">Added</h3>
 <ul>
 <li><strong>OAREDA's Student Data Book, live.</strong> CUNY's Office of
 Applied Research, Evaluation and Data Analytics publishes its Student
@@ -212,7 +230,7 @@ College. Gaps fell from 52 to 34. Four more were added with the Student
 Data Book (Central Office and Macaulay).</li>
 </ul>
 <h2 id="2026-12-21-launch">2026-12-21: Launch</h2>
-<h3 id="added-2">Added</h3>
+<h3 id="added-3">Added</h3>
 <ul>
 <li><strong><a href="/blog/an-api-for-every-cuny-college/">An API for
 every CUNY college</a></strong>: 26 colleges and schools plus the
