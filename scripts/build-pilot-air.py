@@ -1,13 +1,14 @@
 """Build the CCNY air-quality pilot: OpenAPI contract and schemas from data/air-quality.json.
 
 The Optical Remote Sensing Lab (ORSL) archive states no terms, so this pilot serves AVERAGES ONLY:
-hourly and daily NO2 computed by scripts/orsl-no2.py, hourly CO2 by scripts/orsl-co2.py. The minute readings stay with the lab and
-are linked, not copied. Ozone and particle counts are design operations for now."""
+hourly and daily NO2 computed by scripts/orsl-no2.py, hourly CO2 by scripts/orsl-co2.py, hourly and daily ozone by scripts/orsl-o3.py. The minute readings stay with the lab and
+are linked, not copied. Particle counts are design operations for now."""
 import json, os, yaml, pathlib
 os.chdir(pathlib.Path(__file__).resolve().parent.parent)
 D = "pilots/ccny-air"
 A = json.load(open("data/air-quality.json"))
 C = json.load(open("data/air-quality-co2.json")) if os.path.exists("data/air-quality-co2.json") else None
+O = json.load(open("data/air-quality-o3.json")) if os.path.exists("data/air-quality-o3.json") else None
 os.makedirs(f"{D}/schemas", exist_ok=True)
 CITE = ("Optical Remote Sensing Laboratory, NOAA CESSRST, The City College of New York. "
         "https://datadb.noaacrest.org/public/ORSL/ (accessed <date>). Averages computed by API Evangelist.")
@@ -37,7 +38,7 @@ SITE_COLS = ["id", "name", "pollutant", "instrument", "resolution", "lat", "lon"
 import csv
 with open("data/air-quality-sites.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow(SITE_COLS)
-    for X in [A] + ([C] if C else []):
+    for X in [A] + [x for x in (C, O) if x]:
         w.writerow([X["site"]["id"], X["site"]["name"], X["pollutant"], X["site"]["instrument"], X["site"]["resolution"], X["site"]["lat"], X["site"]["lon"],
                     X["unit"], X["firstReadingUtc"], X["lastReadingUtc"], X["hours"], X["source"], X["retrieved"]])
 CO2_COLS = ["site", "pollutant", "year", "month", "hourUtc", "hourLocal", "mean", "min", "max", "h2oMean", "minutes", "unit", "source", "retrieved"]
@@ -49,6 +50,16 @@ if C:
      "source": {"type": "string", "format": "uri"}, "retrieved": {"type": "string", "format": "date"}},
    "x-source": {"kind": "html", "url": C["source"], "snapshot": "https://cuny.apievangelist.com/data/air-quality-co2-hourly.csv",
                 "map": {k: k.lower() for k in CO2_COLS}}}
+O3H = ["site", "pollutant", "year", "month", "hourUtc", "hourLocal", "mean", "min", "max", "minutes", "unit", "source", "retrieved"]
+O3D = ["site", "pollutant", "year", "month", "date", "mean", "maxHour", "max8Hour", "hours", "minutes", "completeness", "unit", "source", "retrieved"]
+if O:
+    st = {"type": "string"}
+    S["o3-hourly"] = {"title": "Ozone hourly average", "description": "Mean, minimum and maximum of the lab's 1-minute ozone readings in one UTC hour. minutes says how many readings the hour holds (60 is complete). Warm season only.",
+       "type": "object", "properties": {**{k: st for k in O3H}, "pollutant": {"const": "O3"}, "unit": {"const": "ppb"}},
+       "x-source": {"kind": "html", "url": O["source"], "snapshot": "https://cuny.apievangelist.com/data/air-quality-o3-hourly.csv", "map": {k: k.lower() for k in O3H}}}
+    S["o3-daily"] = {"title": "Ozone daily summary", "description": "Ozone on one New York local date: mean, highest hourly mean (maxHour), and highest 8-hour average (max8Hour, windows starting that day with at least 6 hours of 45+ minutes; blank when none qualifies), the measure the federal ozone standard uses. Not a regulatory value.",
+       "type": "object", "properties": {**{k: st for k in O3D}, "pollutant": {"const": "O3"}, "unit": {"const": "ppb"}, "date": {"type": "string", "format": "date"}},
+       "x-source": {"kind": "html", "url": O["source"], "snapshot": "https://cuny.apievangelist.com/data/air-quality-o3-daily.csv", "map": {k: k.lower() for k in O3D}}}
 for k, v in S.items():
     json.dump({"$schema": "https://json-schema.org/draft/2020-12/schema", "$id": f"https://cuny.apievangelist.com/{D}/schemas/{k}.json", **v},
               open(f"{D}/schemas/{k}.json", "w"), indent=1)
@@ -64,9 +75,9 @@ def op(oid, summ, status, src, ref=None, params=()):
     return o
 
 api = {"openapi": "3.1.0",
- "info": {"title": "CCNY Air Quality API", "version": "0.2.0",
-   "description": (f"Hourly and daily NO2 averages, and hourly CO2 averages, from the Optical Remote Sensing Laboratory (NOAA CESSRST) at The City College of New York: analyzers on the "
-                   f"Administration Building roof; NO2 1-minute readings from {A['firstReadingUtc'][:10]} to {A['lastReadingUtc'][:10]}" + (f", CO2 readings from {C['firstReadingUtc'][:10]} to {C['lastReadingUtc'][:10]}" if C else "") + ". The archive states no terms, so "
+ "info": {"title": "CCNY Air Quality API", "version": "0.3.0",
+   "description": (f"Hourly and daily NO2 and ozone averages, and hourly CO2 averages, from the Optical Remote Sensing Laboratory (NOAA CESSRST) at The City College of New York: analyzers on the "
+                   f"Administration Building roof; NO2 1-minute readings from {A['firstReadingUtc'][:10]} to {A['lastReadingUtc'][:10]}" + (f", CO2 readings from {C['firstReadingUtc'][:10]} to {C['lastReadingUtc'][:10]}" if C else "") + (f", ozone each warm season from {O['firstReadingUtc'][:10]} to {O['lastReadingUtc'][:10]}" if O else "") + ". The archive states no terms, so "
                    "this API serves averages only; the minute readings stay with the lab. x-status says how each operation is served today. Cite: " + CITE),
    "license": {"name": "CC BY-NC-SA 4.0 (this contract and the computed averages). Readings: the lab's", "url": A["source"]}},
  "servers": [{"url": LIVE, "description": "Live: averages served by the NYC API with a free key"}],
@@ -78,9 +89,13 @@ api = {"openapi": "3.1.0",
   "/air-quality/no2/daily": {"get": op("listNo2Daily", "NO2 daily averages by New York local date", "bound",
       {"kind": "fruit", "dataset": "fruit.cuny.ccny-orsl-no2-daily", "url": S["no2-daily"]["x-source"]["snapshot"], "rows": A["days"]}, "no2-daily", ["year", "month", "date"])},
   "/air-quality/sites": {"get": op("listAirQualitySites", "Where the lab measures and what, with coverage (one row per site and pollutant)", "bound",
-      {"kind": "fruit", "dataset": "fruit.cuny.ccny-orsl-sites", "url": S["air-quality-site"]["x-source"]["snapshot"], "rows": 1 + bool(C)}, "air-quality-site", ["pollutant"])},
-  "/air-quality/ozone/daily": {"get": op("listOzoneDaily", "Ozone daily averages", "design",
-      {"kind": "none", "note": "The ozone files have no header row and mix formats; waiting on the column definitions in readme_coast_O3.txt"})},
+      {"kind": "fruit", "dataset": "fruit.cuny.ccny-orsl-sites", "url": S["air-quality-site"]["x-source"]["snapshot"], "rows": 1 + bool(C) + bool(O)}, "air-quality-site", ["pollutant"])},
+  "/air-quality/ozone/hourly": {"get": op("listOzoneHourly", "Ozone hourly averages (mean, min, max ppb), warm season", "bound",
+      {"kind": "fruit", "dataset": "fruit.cuny.ccny-orsl-o3-hourly", "url": S["o3-hourly"]["x-source"]["snapshot"], "rows": O["hours"]}, "o3-hourly", ["year", "month", "hourUtc"])
+      if O else op("listOzoneHourly", "Ozone hourly averages", "design", {"kind": "none", "note": "harvest pending"})},
+  "/air-quality/ozone/daily": {"get": op("listOzoneDaily", "Ozone daily mean, highest hour and highest 8-hour average", "bound",
+      {"kind": "fruit", "dataset": "fruit.cuny.ccny-orsl-o3-daily", "url": S["o3-daily"]["x-source"]["snapshot"], "rows": O["days"]}, "o3-daily", ["year", "month", "date"])
+      if O else op("listOzoneDaily", "Ozone daily averages", "design", {"kind": "none", "note": "harvest pending"})},
   "/air-quality/co2/hourly": {"get": op("listCo2Hourly", "CO2 and water vapour hourly averages (mean, min, max ppm)", "bound",
       {"kind": "fruit", "dataset": "fruit.cuny.ccny-orsl-co2-hourly", "url": S["co2-hourly"]["x-source"]["snapshot"], "rows": C["hours"]}, "co2-hourly", ["year", "month", "hourUtc"])
       if C else op("listCo2Hourly", "CO2 and water vapour hourly averages", "design", {"kind": "none", "note": "harvest pending"})},

@@ -1,0 +1,73 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://cuny.apievangelist.com/pilots/ccny-air/schemas/o3-daily.json",
+ "title": "Ozone daily summary",
+ "description": "Ozone on one New York local date: mean, highest hourly mean (maxHour), and highest 8-hour average (max8Hour, windows starting that day with at least 6 hours of 45+ minutes; blank when none qualifies), the measure the federal ozone standard uses. Not a regulatory value.",
+ "type": "object",
+ "properties": {
+  "site": {
+   "type": "string"
+  },
+  "pollutant": {
+   "const": "O3"
+  },
+  "year": {
+   "type": "string"
+  },
+  "month": {
+   "type": "string"
+  },
+  "date": {
+   "type": "string",
+   "format": "date"
+  },
+  "mean": {
+   "type": "string"
+  },
+  "maxHour": {
+   "type": "string"
+  },
+  "max8Hour": {
+   "type": "string"
+  },
+  "hours": {
+   "type": "string"
+  },
+  "minutes": {
+   "type": "string"
+  },
+  "completeness": {
+   "type": "string"
+  },
+  "unit": {
+   "const": "ppb"
+  },
+  "source": {
+   "type": "string"
+  },
+  "retrieved": {
+   "type": "string"
+  }
+ },
+ "x-source": {
+  "kind": "html",
+  "url": "https://datadb.noaacrest.org/public/ORSL/Archived_Ozone/",
+  "snapshot": "https://cuny.apievangelist.com/data/air-quality-o3-daily.csv",
+  "map": {
+   "site": "site",
+   "pollutant": "pollutant",
+   "year": "year",
+   "month": "month",
+   "date": "date",
+   "mean": "mean",
+   "maxHour": "maxhour",
+   "max8Hour": "max8hour",
+   "hours": "hours",
+   "minutes": "minutes",
+   "completeness": "completeness",
+   "unit": "unit",
+   "source": "source",
+   "retrieved": "retrieved"
+  }
+ }
+}

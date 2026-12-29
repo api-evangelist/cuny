@@ -2,8 +2,8 @@
  "openapi": "3.1.0",
  "info": {
   "title": "CCNY Air Quality API",
-  "version": "0.2.0",
-  "description": "Hourly and daily NO2 averages, and hourly CO2 averages, from the Optical Remote Sensing Laboratory (NOAA CESSRST) at The City College of New York: analyzers on the Administration Building roof; NO2 1-minute readings from 2018-07-26 to 2026-12-04, CO2 readings from 2022-05-13 to 2026-12-14. The archive states no terms, so this API serves averages only; the minute readings stay with the lab. x-status says how each operation is served today. Cite: Optical Remote Sensing Laboratory, NOAA CESSRST, The City College of New York. https://datadb.noaacrest.org/public/ORSL/ (accessed <date>). Averages computed by API Evangelist.",
+  "version": "0.3.0",
+  "description": "Hourly and daily NO2 and ozone averages, and hourly CO2 averages, from the Optical Remote Sensing Laboratory (NOAA CESSRST) at The City College of New York: analyzers on the Administration Building roof; NO2 1-minute readings from 2018-07-26 to 2026-12-04, CO2 readings from 2022-05-13 to 2026-12-14, ozone each warm season from 2023-05-25 to 2026-09-18. The archive states no terms, so this API serves averages only; the minute readings stay with the lab. x-status says how each operation is served today. Cite: Optical Remote Sensing Laboratory, NOAA CESSRST, The City College of New York. https://datadb.noaacrest.org/public/ORSL/ (accessed <date>). Averages computed by API Evangelist.",
   "license": {
    "name": "CC BY-NC-SA 4.0 (this contract and the computed averages). Readings: the lab's",
    "url": "https://datadb.noaacrest.org/public/ORSL/Archived_NO2/"
@@ -190,7 +190,7 @@
      "kind": "fruit",
      "dataset": "fruit.cuny.ccny-orsl-sites",
      "url": "https://cuny.apievangelist.com/data/air-quality-sites.csv",
-     "rows": 2
+     "rows": 3
     },
     "parameters": [
      {
@@ -238,21 +238,150 @@
     }
    }
   },
-  "/air-quality/ozone/daily": {
+  "/air-quality/ozone/hourly": {
    "get": {
-    "operationId": "listOzoneDaily",
-    "summary": "Ozone daily averages",
+    "operationId": "listOzoneHourly",
+    "summary": "Ozone hourly averages (mean, min, max ppb), warm season",
     "tags": [
      "Air quality"
     ],
-    "x-status": "design",
+    "x-status": "bound",
     "x-source": {
-     "kind": "none",
-     "note": "The ozone files have no header row and mix formats; waiting on the column definitions in readme_coast_O3.txt"
+     "kind": "fruit",
+     "dataset": "fruit.cuny.ccny-orsl-o3-hourly",
+     "url": "https://cuny.apievangelist.com/data/air-quality-o3-hourly.csv",
+     "rows": 7451
     },
+    "parameters": [
+     {
+      "name": "year",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "month",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "hourUtc",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      }
+     },
+     {
+      "name": "cursor",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
     "responses": {
      "200": {
-      "description": "OK"
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "data": {
+           "type": "array",
+           "items": {
+            "$ref": "schemas/o3-hourly.json"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/air-quality/ozone/daily": {
+   "get": {
+    "operationId": "listOzoneDaily",
+    "summary": "Ozone daily mean, highest hour and highest 8-hour average",
+    "tags": [
+     "Air quality"
+    ],
+    "x-status": "bound",
+    "x-source": {
+     "kind": "fruit",
+     "dataset": "fruit.cuny.ccny-orsl-o3-daily",
+     "url": "https://cuny.apievangelist.com/data/air-quality-o3-daily.csv",
+     "rows": 351
+    },
+    "parameters": [
+     {
+      "name": "year",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "month",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "date",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      }
+     },
+     {
+      "name": "cursor",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "data": {
+           "type": "array",
+           "items": {
+            "$ref": "schemas/o3-daily.json"
+           }
+          }
+         }
+        }
+       }
+      }
      }
     }
    }

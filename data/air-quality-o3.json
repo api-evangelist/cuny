@@ -1,0 +1,33 @@
+{
+ "retrieved": "2026-12-29",
+ "site": {
+  "id": "ccny-shed",
+  "name": "Shed Lab, Administration Building roof, City College of New York",
+  "lat": 40.819732,
+  "lon": -73.948239,
+  "instrument": "2B Technologies 202/205 ozone monitor",
+  "resolution": "1-minute average, warm season"
+ },
+ "pollutant": "O3",
+ "unit": "ppb",
+ "firstReadingUtc": "2023-05-25T21:19Z",
+ "lastReadingUtc": "2026-09-18T18:47Z",
+ "minutes": 444571,
+ "hours": 7451,
+ "days": 351,
+ "daysByYear": {
+  "2023": 100,
+  "2024": 94,
+  "2025": 71,
+  "2026": 86
+ },
+ "rows": 7451,
+ "dailyRows": 351,
+ "files": 53,
+ "overlappingMinutes": 57514,
+ "outOfRange": 3,
+ "source": "https://datadb.noaacrest.org/public/ORSL/Archived_Ozone/",
+ "contact": "Yonghua Wu, CCNY (named in the archive's readme_coast_O3.txt)",
+ "terms": "None stated by the archive. Averages only are published here; the minute readings stay with the lab.",
+ "note": "Warm season only (no readings October to March). The files label time EDT and are read as New York local time. Daily max8Hour is the highest 8-hour average among windows starting that day with at least 6 hours of 45+ minutes; blank when no window qualifies."
+}
