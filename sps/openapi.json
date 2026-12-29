@@ -875,7 +875,7 @@
      "dataset": "fruit.cuny.cuny-global-class-search-sections",
      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
      "where": "college = 'sps'",
-     "rows": 703,
+     "rows": 700,
      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
     },
     "parameters": [

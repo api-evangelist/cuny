@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23",
+ "generated": "2026-12-29",
  "colleges": [
   {
    "slug": "baruch",
@@ -155,7 +155,7 @@
       "dataset": "fruit.cuny.cuny-academic-works-records",
       "url": "https://cuny.apievangelist.com/data/academic-works.csv",
       "where": "college = 'baruch'",
-      "rows": 4063,
+      "rows": 4066,
       "note": "Academic Works OAI-PMH (set publication:bb), snapshotted by scripts/academicworks.py"
      },
      "many": true
@@ -415,7 +415,7 @@
       "dataset": "fruit.cuny.cuny-academic-works-records",
       "url": "https://cuny.apievangelist.com/data/academic-works.csv",
       "where": "college = 'brooklyn'",
-      "rows": 2437,
+      "rows": 2436,
       "note": "Academic Works OAI-PMH (set publication:bc), snapshotted by scripts/academicworks.py"
      },
      "many": true
@@ -496,7 +496,7 @@
       "dataset": "fruit.cuny.cuny-global-class-search-sections",
       "url": "https://cuny.apievangelist.com/data/course-sections.csv",
       "where": "college = 'brooklyn'",
-      "rows": 3367,
+      "rows": 3369,
       "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
@@ -675,7 +675,7 @@
       "dataset": "fruit.cuny.cuny-academic-works-records",
       "url": "https://cuny.apievangelist.com/data/academic-works.csv",
       "where": "college = 'ccny'",
-      "rows": 3731,
+      "rows": 3728,
       "note": "Academic Works OAI-PMH (set publication:cc), snapshotted by scripts/academicworks.py"
      },
      "many": true
@@ -756,7 +756,7 @@
       "dataset": "fruit.cuny.cuny-global-class-search-sections",
       "url": "https://cuny.apievangelist.com/data/course-sections.csv",
       "where": "college = 'ccny'",
-      "rows": 3294,
+      "rows": 3300,
       "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
@@ -935,7 +935,7 @@
       "dataset": "fruit.cuny.cuny-academic-works-records",
       "url": "https://cuny.apievangelist.com/data/academic-works.csv",
       "where": "college = 'hunter'",
-      "rows": 2700,
+      "rows": 2682,
       "note": "Academic Works OAI-PMH (set publication:hc), snapshotted by scripts/academicworks.py"
      },
      "many": true
@@ -1196,7 +1196,7 @@
       "dataset": "fruit.cuny.cuny-academic-works-records",
       "url": "https://cuny.apievangelist.com/data/academic-works.csv",
       "where": "college = 'john-jay'",
-      "rows": 1208,
+      "rows": 1210,
       "note": "Academic Works OAI-PMH (set publication:jj), snapshotted by scripts/academicworks.py"
      },
      "many": true
@@ -1456,7 +1456,7 @@
       "dataset": "fruit.cuny.cuny-academic-works-records",
       "url": "https://cuny.apievangelist.com/data/academic-works.csv",
       "where": "college = 'lehman'",
-      "rows": 536,
+      "rows": 547,
       "note": "Academic Works OAI-PMH (set publication:le), snapshotted by scripts/academicworks.py"
      },
      "many": true
@@ -1537,7 +1537,7 @@
       "dataset": "fruit.cuny.cuny-global-class-search-sections",
       "url": "https://cuny.apievangelist.com/data/course-sections.csv",
       "where": "college = 'lehman'",
-      "rows": 3152,
+      "rows": 3156,
       "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
@@ -1716,7 +1716,7 @@
       "dataset": "fruit.cuny.cuny-academic-works-records",
       "url": "https://cuny.apievangelist.com/data/academic-works.csv",
       "where": "college = 'queens'",
-      "rows": 972,
+      "rows": 975,
       "note": "Academic Works OAI-PMH (set publication:qc), snapshotted by scripts/academicworks.py"
      },
      "many": true
@@ -1754,7 +1754,7 @@
       "dataset": "fruit.cuny.cuny-research-datasets-datacite",
       "url": "https://cuny.apievangelist.com/data/research-datasets.csv",
       "where": "';' || colleges || ';' LIKE '%;queens;%'",
-      "rows": 57,
+      "rows": 58,
       "note": "DataCite DOIs whose creators list this college as an affiliation, snapshotted by scripts/datacite.py"
      },
      "many": true
@@ -1983,7 +1983,7 @@
       "dataset": "fruit.cuny.cuny-academic-works-records",
       "url": "https://cuny.apievangelist.com/data/academic-works.csv",
       "where": "college = 'york'",
-      "rows": 277,
+      "rows": 278,
       "note": "Academic Works OAI-PMH (set publication:yc), snapshotted by scripts/academicworks.py"
      },
      "many": true
@@ -2324,7 +2324,7 @@
       "dataset": "fruit.cuny.cuny-global-class-search-sections",
       "url": "https://cuny.apievangelist.com/data/course-sections.csv",
       "where": "college = 'medgar-evers'",
-      "rows": 886,
+      "rows": 876,
       "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
@@ -2534,7 +2534,7 @@
       "dataset": "fruit.cuny.cuny-research-datasets-datacite",
       "url": "https://cuny.apievangelist.com/data/research-datasets.csv",
       "where": "';' || colleges || ';' LIKE '%;city-tech;%'",
-      "rows": 3,
+      "rows": 5,
       "note": "DataCite DOIs whose creators list this college as an affiliation, snapshotted by scripts/datacite.py"
      },
      "many": true
@@ -2585,7 +2585,7 @@
       "dataset": "fruit.cuny.cuny-global-class-search-sections",
       "url": "https://cuny.apievangelist.com/data/course-sections.csv",
       "where": "college = 'city-tech'",
-      "rows": 3405,
+      "rows": 3411,
       "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
@@ -2764,7 +2764,7 @@
       "dataset": "fruit.cuny.cuny-academic-works-records",
       "url": "https://cuny.apievangelist.com/data/academic-works.csv",
       "where": "college = 'csi'",
-      "rows": 456,
+      "rows": 459,
       "note": "Academic Works OAI-PMH (set publication:si), snapshotted by scripts/academicworks.py"
      },
      "many": true
@@ -2845,7 +2845,7 @@
       "dataset": "fruit.cuny.cuny-global-class-search-sections",
       "url": "https://cuny.apievangelist.com/data/course-sections.csv",
       "where": "college = 'csi'",
-      "rows": 1921,
+      "rows": 1918,
       "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
@@ -3025,7 +3025,7 @@
       "dataset": "fruit.cuny.cuny-academic-works-records",
       "url": "https://cuny.apievangelist.com/data/academic-works.csv",
       "where": "college = 'bmcc'",
-      "rows": 345,
+      "rows": 360,
       "note": "Academic Works OAI-PMH (set publication:bm), snapshotted by scripts/academicworks.py"
      },
      "many": true
@@ -3107,7 +3107,7 @@
       "dataset": "fruit.cuny.cuny-global-class-search-sections",
       "url": "https://cuny.apievangelist.com/data/course-sections.csv",
       "where": "college = 'bmcc'",
-      "rows": 3536,
+      "rows": 3538,
       "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
@@ -3286,7 +3286,7 @@
       "dataset": "fruit.cuny.cuny-academic-works-records",
       "url": "https://cuny.apievangelist.com/data/academic-works.csv",
       "where": "college = 'bronx-cc'",
-      "rows": 2403,
+      "rows": 2402,
       "note": "Academic Works OAI-PMH (set publication:bx), snapshotted by scripts/academicworks.py"
      },
      "many": true
@@ -3367,7 +3367,7 @@
       "dataset": "fruit.cuny.cuny-global-class-search-sections",
       "url": "https://cuny.apievangelist.com/data/course-sections.csv",
       "where": "college = 'bronx-cc'",
-      "rows": 1745,
+      "rows": 1748,
       "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
@@ -3546,7 +3546,7 @@
       "dataset": "fruit.cuny.cuny-academic-works-records",
       "url": "https://cuny.apievangelist.com/data/academic-works.csv",
       "where": "college = 'guttman'",
-      "rows": 204,
+      "rows": 205,
       "note": "Academic Works OAI-PMH (set publication:nc), snapshotted by scripts/academicworks.py"
      },
      "many": true
@@ -3803,7 +3803,7 @@
       "dataset": "fruit.cuny.cuny-academic-works-records",
       "url": "https://cuny.apievangelist.com/data/academic-works.csv",
       "where": "college = 'hostos'",
-      "rows": 320,
+      "rows": 321,
       "note": "Academic Works OAI-PMH (set publication:ho), snapshotted by scripts/academicworks.py"
      },
      "many": true
@@ -3880,7 +3880,7 @@
       "dataset": "fruit.cuny.cuny-global-class-search-sections",
       "url": "https://cuny.apievangelist.com/data/course-sections.csv",
       "where": "college = 'hostos'",
-      "rows": 1001,
+      "rows": 1026,
       "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
@@ -4060,7 +4060,7 @@
       "dataset": "fruit.cuny.cuny-academic-works-records",
       "url": "https://cuny.apievangelist.com/data/academic-works.csv",
       "where": "college = 'kingsborough'",
-      "rows": 463,
+      "rows": 466,
       "note": "Academic Works OAI-PMH (set publication:kb), snapshotted by scripts/academicworks.py"
      },
      "many": true
@@ -4402,7 +4402,7 @@
       "dataset": "fruit.cuny.cuny-global-class-search-sections",
       "url": "https://cuny.apievangelist.com/data/course-sections.csv",
       "where": "college = 'laguardia'",
-      "rows": 3134,
+      "rows": 3136,
       "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
@@ -4663,7 +4663,7 @@
       "dataset": "fruit.cuny.cuny-global-class-search-sections",
       "url": "https://cuny.apievangelist.com/data/course-sections.csv",
       "where": "college = 'queensborough'",
-      "rows": 2149,
+      "rows": 2151,
       "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
@@ -4840,7 +4840,7 @@
       "dataset": "fruit.cuny.cuny-academic-works-records",
       "url": "https://cuny.apievangelist.com/data/academic-works.csv",
       "where": "college = 'graduate-center'",
-      "rows": 9329,
+      "rows": 9339,
       "note": "Academic Works OAI-PMH (set publication:gc), snapshotted by scripts/academicworks.py"
      },
      "many": true
@@ -4870,7 +4870,7 @@
       "dataset": "fruit.cuny.cuny-research-datasets-datacite",
       "url": "https://cuny.apievangelist.com/data/research-datasets.csv",
       "where": "';' || colleges || ';' LIKE '%;graduate-center;%'",
-      "rows": 589,
+      "rows": 603,
       "note": "DataCite DOIs whose creators list this college as an affiliation, snapshotted by scripts/datacite.py"
      },
      "many": true
@@ -5591,7 +5591,7 @@
       "dataset": "fruit.cuny.cuny-academic-works-records",
       "url": "https://cuny.apievangelist.com/data/academic-works.csv",
       "where": "college = 'public-health'",
-      "rows": 304,
+      "rows": 299,
       "note": "Academic Works OAI-PMH (set publication:sph), snapshotted by scripts/academicworks.py"
      },
      "many": true
@@ -5922,7 +5922,7 @@
       "dataset": "fruit.cuny.cuny-global-class-search-sections",
       "url": "https://cuny.apievangelist.com/data/course-sections.csv",
       "where": "college = 'sps'",
-      "rows": 703,
+      "rows": 700,
       "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
      },
      "many": true
@@ -6093,7 +6093,7 @@
       "dataset": "fruit.cuny.cuny-academic-works-records",
       "url": "https://cuny.apievangelist.com/data/academic-works.csv",
       "where": "college = 'labor-urban'",
-      "rows": 25,
+      "rows": 27,
       "note": "Academic Works OAI-PMH (set publication:slu), snapshotted by scripts/academicworks.py"
      },
      "many": true
@@ -6564,7 +6564,7 @@
       "dataset": "fruit.cuny.cuny-academic-works-records",
       "url": "https://cuny.apievangelist.com/data/academic-works.csv",
       "where": "college = 'macaulay'",
-      "rows": 5,
+      "rows": 6,
       "note": "Academic Works OAI-PMH (set publication:mhc), snapshotted by scripts/academicworks.py"
      },
      "many": true
@@ -6806,7 +6806,7 @@
       "dataset": "fruit.cuny.cuny-academic-works-records",
       "url": "https://cuny.apievangelist.com/data/academic-works.csv",
       "where": "college = 'central-office'",
-      "rows": 861,
+      "rows": 847,
       "note": "Academic Works OAI-PMH (set publication:al), snapshotted by scripts/academicworks.py"
      },
      "many": true

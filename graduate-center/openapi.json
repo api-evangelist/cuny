@@ -524,7 +524,7 @@
      "dataset": "fruit.cuny.cuny-academic-works-records",
      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
      "where": "college = 'graduate-center'",
-     "rows": 9329,
+     "rows": 9339,
      "note": "Academic Works OAI-PMH (set publication:gc), snapshotted by scripts/academicworks.py"
     },
     "parameters": [
@@ -666,7 +666,7 @@
      "dataset": "fruit.cuny.cuny-research-datasets-datacite",
      "url": "https://cuny.apievangelist.com/data/research-datasets.csv",
      "where": "';' || colleges || ';' LIKE '%;graduate-center;%'",
-     "rows": 589,
+     "rows": 603,
      "note": "DataCite DOIs whose creators list this college as an affiliation, snapshotted by scripts/datacite.py"
     },
     "parameters": [

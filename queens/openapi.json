@@ -527,7 +527,7 @@
      "dataset": "fruit.cuny.cuny-academic-works-records",
      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
      "where": "college = 'queens'",
-     "rows": 972,
+     "rows": 975,
      "note": "Academic Works OAI-PMH (set publication:qc), snapshotted by scripts/academicworks.py"
     },
     "parameters": [
@@ -677,7 +677,7 @@
      "dataset": "fruit.cuny.cuny-research-datasets-datacite",
      "url": "https://cuny.apievangelist.com/data/research-datasets.csv",
      "where": "';' || colleges || ';' LIKE '%;queens;%'",
-     "rows": 57,
+     "rows": 58,
      "note": "DataCite DOIs whose creators list this college as an affiliation, snapshotted by scripts/datacite.py"
     },
     "parameters": [

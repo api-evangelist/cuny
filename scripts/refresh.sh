@@ -3,7 +3,8 @@
 # the NYC API's Sunday 06:00 UTC sync, which re-reads the CSVs when their content changes.
 # Harvests DataCite + Academic Works + OAREDA's Student Data Book, picks up the class sections the
 # Thursday Global Class Search job (net.kinlane.cuny-class-search, ~30 h) left in data/course-sections.*, rebuilds the site, commits ONLY the files it owns, pushes.
-# Refuses to publish a snapshot that shrank by more than 10%: a short harvest is a failure, not news.
+# A harvest that fails or shrinks by more than 10% is retried once after 15 minutes; if it's still short,
+# that source keeps last week's snapshot and the rest publish. A short harvest is a failure, not news.
 set -uo pipefail
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8
@@ -13,15 +14,31 @@ git pull -q --rebase || { echo "pull failed"; exit 1; }
 rows() { python3 -c "import json;print(json.load(open('$1'))['rows'])" 2>/dev/null || echo 0; }
 oldR=$(rows data/research-datasets.json); oldA=$(rows data/academic-works.json); oldO=$(rows data/student-data-book.json)
 mkdir -p /tmp/cuny-refresh; cp data/research-datasets.* data/academic-works.* data/student-data-book.* data/retention-cohorts.csv /tmp/cuny-refresh/
-python3 scripts/datacite.py || { echo "datacite failed"; cp /tmp/cuny-refresh/research-datasets.* data/; exit 1; }
-python3 scripts/academicworks.py || { echo "academic works failed"; cp /tmp/cuny-refresh/academic-works.* data/; exit 1; }
-python3 scripts/oareda.py || { echo "oareda failed: keeping last week's Student Data Book"; cp /tmp/cuny-refresh/student-data-book.* /tmp/cuny-refresh/retention-cohorts.csv data/; }
+# harvest NAME SCRIPT JSON OLDROWS FILES...: run a harvest; if it fails or comes back more than 10% smaller,
+# wait 15 minutes and try once more (a short response from DataCite on 2026-12-26 cost a week of updates).
+# If the retry is short too, keep last week's files for THAT source only and publish the rest.
+harvest() {
+  local name=$1 script=$2 json=$3 old=$4 new; shift 4
+  for try in 1 2; do
+    if python3 "scripts/$script"; then
+      new=$(rows "$json")
+      if [ $((new * 10)) -ge $((old * 9)) ]; then echo "$name $old -> $new"; return 0; fi
+      echo "$name shrank: $old -> $new (try $try)"
+    else
+      echo "$name failed (try $try)"
+    fi
+    [ $try = 1 ] && sleep 900
+  done
+  echo "$name: keeping last week's snapshot"
+  for f in "$@"; do cp "/tmp/cuny-refresh/$(basename "$f")" "$f"; done
+  KEPT="$KEPT $name"
+}
+KEPT=""
+harvest "research datasets" datacite.py data/research-datasets.json "$oldR" data/research-datasets.csv data/research-datasets.json
+harvest "academic works" academicworks.py data/academic-works.json "$oldA" data/academic-works.csv data/academic-works.json
+harvest "student data book" oareda.py data/student-data-book.json "$oldO" data/student-data-book.csv data/student-data-book.json data/retention-cohorts.csv
 newR=$(rows data/research-datasets.json); newA=$(rows data/academic-works.json); newO=$(rows data/student-data-book.json)
-echo "research datasets $oldR -> $newR; academic works $oldA -> $newA; student data book $oldO -> $newO"
-if [ $((newR * 10)) -lt $((oldR * 9)) ] || [ $((newA * 10)) -lt $((oldA * 9)) ] || [ $((newO * 10)) -lt $((oldO * 9)) ]; then
-  echo "a snapshot shrank by more than 10%: restoring the old files, not publishing"
-  cp /tmp/cuny-refresh/* data/; exit 1
-fi
+[ -n "$KEPT" ] && echo "kept last week's:$KEPT"
 # class sections come from the Thursday job; refuse a harvest that shrank by more than 10% vs the committed one
 oldC=$(git show HEAD:data/course-sections.json 2>/dev/null | python3 -c "import json,sys;print(json.load(sys.stdin)['rows'])" 2>/dev/null || echo 0); newC=$(rows data/course-sections.json)
 echo "class sections $oldC -> $newC"

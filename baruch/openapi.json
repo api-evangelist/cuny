@@ -527,7 +527,7 @@
      "dataset": "fruit.cuny.cuny-academic-works-records",
      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
      "where": "college = 'baruch'",
-     "rows": 4063,
+     "rows": 4066,
      "note": "Academic Works OAI-PMH (set publication:bb), snapshotted by scripts/academicworks.py"
     },
     "parameters": [

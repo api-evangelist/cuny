@@ -2,6 +2,13 @@
 
 All notable work on CUNY Exploration, newest first. Dates are absolute. Every entry links to what shipped; the full history is the [commit log](https://github.com/api-evangelist/cuny/commits/main). Where this is headed is on the [roadmap](/roadmap/).
 
+## 2026-12-29: Fresher research data, and a refresh that retries
+
+### Changed
+- **Research datasets 2,141, Academic Works 36,017 records**, up from 2,118 and 36,002. Saturday's refresh refused to publish when DataCite briefly returned 1,680 datasets; today's harvest is back to normal and is now live.
+- **The weekly refresh retries before giving up.** A harvest that fails or comes back more than 10% smaller is retried once after 15 minutes. If it's still short, only that source keeps last week's snapshot and the rest publish. Before, one short source blocked every source for the week.
+- **Class sections now carry real status.** The December 24 harvest read Open, Wait List and Closed correctly for all 49,494 sections.
+
 ## 2026-12-23: Class schedules for 26 colleges, three stories, and Queens news
 
 ### Added

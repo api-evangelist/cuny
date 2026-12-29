@@ -527,7 +527,7 @@
      "dataset": "fruit.cuny.cuny-academic-works-records",
      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
      "where": "college = 'kingsborough'",
-     "rows": 463,
+     "rows": 466,
      "note": "Academic Works OAI-PMH (set publication:kb), snapshotted by scripts/academicworks.py"
     },
     "parameters": [

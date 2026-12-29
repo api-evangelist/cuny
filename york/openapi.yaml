@@ -327,7 +327,7 @@ paths:
         dataset: fruit.cuny.cuny-academic-works-records
         url: https://cuny.apievangelist.com/data/academic-works.csv
         where: college = 'york'
-        rows: 277
+        rows: 278
         note: Academic Works OAI-PMH (set publication:yc), snapshotted by scripts/academicworks.py
       parameters:
       - name: limit

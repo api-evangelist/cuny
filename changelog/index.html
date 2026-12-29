@@ -15,6 +15,24 @@ href="https://github.com/api-evangelist/cuny/commits/main">commit
 log</a>. Where this is headed is on the <a
 href="/roadmap/">roadmap</a>.</p>
 <h2
+id="2026-12-29-fresher-research-data-and-a-refresh-that-retries">2026-12-29:
+Fresher research data, and a refresh that retries</h2>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Research datasets 2,141, Academic Works 36,017
+records</strong>, up from 2,118 and 36,002. Saturday's refresh refused
+to publish when DataCite briefly returned 1,680 datasets; today's
+harvest is back to normal and is now live.</li>
+<li><strong>The weekly refresh retries before giving up.</strong> A
+harvest that fails or comes back more than 10% smaller is retried once
+after 15 minutes. If it's still short, only that source keeps last
+week's snapshot and the rest publish. Before, one short source blocked
+every source for the week.</li>
+<li><strong>Class sections now carry real status.</strong> The December
+24 harvest read Open, Wait List and Closed correctly for all 49,494
+sections.</li>
+</ul>
+<h2
 id="2026-12-23-class-schedules-for-26-colleges-three-stories-and-queens-news">2026-12-23:
 Class schedules for 26 colleges, three stories, and Queens news</h2>
 <h3 id="added">Added</h3>
@@ -38,7 +56,7 @@ class as Open, because the site's status images all say
 <code>alt="Open"</code>; status now comes from the image title, and the
 first pass's 27,680 sections stay blank until Thursday's harvest.</li>
 </ul>
-<h3 id="changed">Changed</h3>
+<h3 id="changed-1">Changed</h3>
 <ul>
 <li><strong>Research pilots 2 and 3 assessed.</strong> CIDR's population
 and climate data on Harvard Dataverse is blocked: Dataverse's API
@@ -110,7 +128,7 @@ Publishes to the State, Not the City</a></li>
 <li><a href="/blog/one-college-five-names/">One College, Five
 Names</a></li>
 </ul>
-<h3 id="changed-1">Changed</h3>
+<h3 id="changed-2">Changed</h3>
 <ul>
 <li><strong>Course schedules are public after all.</strong> CUNY Global
 Class Search lists every college's class sections with no login, so

@@ -669,7 +669,7 @@
      "dataset": "fruit.cuny.cuny-research-datasets-datacite",
      "url": "https://cuny.apievangelist.com/data/research-datasets.csv",
      "where": "';' || colleges || ';' LIKE '%;city-tech;%'",
-     "rows": 3,
+     "rows": 5,
      "note": "DataCite DOIs whose creators list this college as an affiliation, snapshotted by scripts/datacite.py"
     },
     "parameters": [
@@ -888,7 +888,7 @@
      "dataset": "fruit.cuny.cuny-global-class-search-sections",
      "url": "https://cuny.apievangelist.com/data/course-sections.csv",
      "where": "college = 'city-tech'",
-     "rows": 3405,
+     "rows": 3411,
      "note": "CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py"
     },
     "parameters": [

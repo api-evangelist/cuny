@@ -518,7 +518,7 @@
      "dataset": "fruit.cuny.cuny-academic-works-records",
      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
      "where": "college = 'public-health'",
-     "rows": 304,
+     "rows": 299,
      "note": "Academic Works OAI-PMH (set publication:sph), snapshotted by scripts/academicworks.py"
     },
     "parameters": [

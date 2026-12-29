@@ -547,7 +547,7 @@ paths:
         dataset: fruit.cuny.cuny-global-class-search-sections
         url: https://cuny.apievangelist.com/data/course-sections.csv
         where: college = 'medgar-evers'
-        rows: 886
+        rows: 876
         note: CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py
       parameters:
       - name: limit

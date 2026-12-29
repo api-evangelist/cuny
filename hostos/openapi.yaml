@@ -327,7 +327,7 @@ paths:
         dataset: fruit.cuny.cuny-academic-works-records
         url: https://cuny.apievangelist.com/data/academic-works.csv
         where: college = 'hostos'
-        rows: 320
+        rows: 321
         note: Academic Works OAI-PMH (set publication:ho), snapshotted by scripts/academicworks.py
       parameters:
       - name: limit
@@ -544,7 +544,7 @@ paths:
         dataset: fruit.cuny.cuny-global-class-search-sections
         url: https://cuny.apievangelist.com/data/course-sections.csv
         where: college = 'hostos'
-        rows: 1001
+        rows: 1026
         note: CUNY Global Class Search (public HTML on CUNYfirst), harvested weekly by scripts/class-search.py
       parameters:
       - name: limit

@@ -513,7 +513,7 @@
      "dataset": "fruit.cuny.cuny-academic-works-records",
      "url": "https://cuny.apievangelist.com/data/academic-works.csv",
      "where": "college = 'central-office'",
-     "rows": 861,
+     "rows": 847,
      "note": "Academic Works OAI-PMH (set publication:al), snapshotted by scripts/academicworks.py"
     },
     "parameters": [
