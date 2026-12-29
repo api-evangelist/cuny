@@ -1,4 +1,4 @@
-Kin Lane · DRAFT · December 24, 2026
+Kin Lane · December 29, 2026
 
 "Which CUNY colleges teach nursing?" is the question a student actually asks, and it's the one I used to show off the State's program dataset when I launched this site. One query against [City University of New York (CUNY) Programs: Beginning Fall 2008](https://data.ny.gov/d/28gk-bu58) on data.ny.gov, no key, and an answer comes back. I said 48 programs at the time. When I re-ran it this week for this story, the answer was more interesting than the number.
 
@@ -12,6 +12,6 @@ Start with what the name search misses. Nurse practitioners and clinical nurse s
 
 The same dataset says where the students are. In fall 2025 the programs the name search finds enrolled 7,942 students. Borough of Manhattan Community College's AAS in nursing alone had 1,474 of them, and BMCC totals 1,547 with its practical nursing certificate, followed by Lehman at 962, City Tech at 923, LaGuardia at 894 and Staten Island at 744. Most of CUNY's nursing students are working toward an associate degree or an RN-to-BS, not a doctorate.
 
-None of this is a problem with the data, which is careful and well kept. It's a reminder of what an API for a question like this has to do. The query a person types first is a name search, and CIP codes are what a good API should search on, with closed and placeholder programs filtered out. That's what I'm working toward in the [find-a-program Agent Skill](https://cuny.apievangelist.com/skills/) and the per-college `programs` operation on the [NYC API](https://nyc.apievangelist.com/api/), which serve the same rows with a free key. Applying is still something only the CUNY Application can do; no API takes an application.
+None of this is a problem with the data, which is careful and well kept. It's a reminder of what an API for a question like this has to do. The query a person types first is a name search, and CIP codes are what a good API should search on, with closed and placeholder programs filtered out. That's what I'm working toward in the [find-a-program Agent Skill](https://cuny.apievangelist.com/skills/) and the per-college `programs` operation on the [CUNY API](https://cuny.apievangelist.com/api/), which serve the same rows with a free key. Applying is still something only the CUNY Application can do; no API takes an application.
 
 *Data: [CUNY Programs: Beginning Fall 2008](https://data.ny.gov/d/28gk-bu58) (data.ny.gov `28gk-bu58`, rows last updated January 27, 2026), queried by program name and by CIP 2020 codes 51.38 and 51.39, open programs only (`date_closed IS NULL`), enrollment for Fall 2025. College names resolved through the [CUNY college key crosswalk](https://cuny.apievangelist.com/commons/). Measured December 24, 2026.*

@@ -1,4 +1,4 @@
-Kin Lane · DRAFT · December 24, 2026
+Kin Lane · December 29, 2026
 
 New York's Excelsior Scholarship covers tuition at SUNY and CUNY for students under an income cap who keep up a full course load. The State's Higher Education Services Corporation (HESC) publishes where the money goes, college by college and year by year, as [Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017](https://data.ny.gov/d/c7f2-hjqd) on data.ny.gov. Every CUNY college API on this site has a `state-aid` operation bound to it, so I wanted to see what it shows.
 
@@ -10,6 +10,6 @@ The community colleges barely appear. All seven together had 149 recipients in 2
 
 Using the dataset takes some care. HESC identifies colleges by TAP college code and its own names, like "CUNY HERBERT H LEHMAN COLLEGE" and "CUNY COL STATEN ISLAND", so the [college key crosswalk](https://cuny.apievangelist.com/commons/) does the joining. Eight CUNY units have no TAP code and no rows at all: the Law School, the Newmark journalism school, Public Health, Professional Studies, Labor and Urban Studies, Medicine, Macaulay and the Central Office. Code 1420, "CUNY GRAD SCH UNDERGRAD PROG", maps to the Graduate Center in the crosswalk and only shows up in 2024, with 33 recipients. HESC labels its years with a single number, so "2024" is a year label, not a calendar date.
 
-That's the value of putting a dataset like this behind a per-college API: a student, a counselor or an agent can ask what Excelsior looks like at one college without first learning HESC's codes. The `state-aid` operation for each college is live on the [NYC API](https://nyc.apievangelist.com/api/) at `https://api.nyc.apievangelist.com/cuny/colleges/<college>/state-aid`, with a free key, and the raw dataset needs no key at all.
+That's the value of putting a dataset like this behind a per-college API: a student, a counselor or an agent can ask what Excelsior looks like at one college without first learning HESC's codes. The `state-aid` operation for each college is live on the [CUNY API](https://cuny.apievangelist.com/api/) at `https://api.nyc.apievangelist.com/cuny/colleges/<college>/state-aid`, with a free key, and the raw dataset needs no key at all.
 
 *Data: [Excelsior Scholarship Recipients and Dollars by College Code: Beginning 2017](https://data.ny.gov/d/c7f2-hjqd) (HESC, data.ny.gov `c7f2-hjqd`, rows last updated November 4, 2025), CUNY rows by TAP college code (sector groups 1-CUNY SR and 2-CUNY CC), academic years 2017–2024, statewide totals from all sector groups. College names resolved through the [CUNY college key crosswalk](https://cuny.apievangelist.com/commons/). Measured December 24, 2026.*

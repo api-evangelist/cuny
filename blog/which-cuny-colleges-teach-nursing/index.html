@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Which CUNY Colleges Teach Nursing? One Query · CUNY Exploration</title>
+<meta name="description" content="A name search on the State&#x27;s program dataset finds 60 open nursing programs at 14 colleges; searching the federal nursing codes finds 22 more, including the nurse-practitioner programs. Why the answer depends on how you ask."><link rel="canonical" href="https://cuny.apievangelist.com/blog/which-cuny-colleges-teach-nursing/">
+<meta property="og:title" content="Which CUNY Colleges Teach Nursing? One Query · CUNY Exploration"><meta property="og:description" content="A name search on the State&#x27;s program dataset finds 60 open nursing programs at 14 colleges; searching the federal nursing codes finds 22 more, including the nurse-practitioner programs. Why the answer depends on how you ask.">
+<meta property="og:url" content="https://cuny.apievangelist.com/blog/which-cuny-colleges-teach-nursing/"><meta property="og:site_name" content="CUNY Exploration">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%232f5bb7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css"><meta property="og:image" content="https://cuny.apievangelist.com/blog/images/which-cuny-colleges-teach-nursing-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://cuny.apievangelist.com/blog/images/which-cuny-colleges-teach-nursing-card.png"></head><body><div class="nav"><div class="wrap" style="display:flex;align-items:center;gap:14px;height:58px;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto">
+<a class="brand" href="/"><span class="dot"></span>CUNY Exploration</a>
+<a class="link" href="/#colleges">Colleges</a><a class="link" href="/api/">API</a><a class="link" href="/inventory/">API inventory</a>
+<a class="link" href="/research/">Research data</a><a class="link" href="/pilots/ny-uhmt/">Pilot</a><a class="link" href="/commons/">Commons</a>
+<a class="link" href="/skills/">Skills</a><a class="link" href="/blog/">Blog</a><a class="link" href="/roadmap/">Roadmap</a><a class="link" href="/changelog/">Changelog</a>
+<span style="flex:1"></span><a class="link ghost" href="https://nyc.apievangelist.com/">NYC Exploration ↗</a></div></div><div class="dhead"><div class="wrap" style="max-width:760px"><div class="small muted">2026-12-29 · Kin Lane</div><h1>Which CUNY Colleges Teach Nursing? One Query</h1></div></div><section class="plain"><div class="wrap md" style="max-width:760px"><img src="/blog/images/which-cuny-colleges-teach-nursing.svg" alt="Every CUNY college plotted at its real location and linked into a network; the colleges this post names are lit in gold" style="width:100%;border-radius:12px;margin:0 0 1.4em;display:block"><p>Kin Lane · December 29, 2026</p>
+<p>"Which CUNY colleges teach nursing?" is the question a student
+actually asks, and it's the one I used to show off the State's program
+dataset when I launched this site. One query against <a
+href="https://data.ny.gov/d/28gk-bu58">City University of New York
+(CUNY) Programs: Beginning Fall 2008</a> on data.ny.gov, no key, and an
+answer comes back. I said 48 programs at the time. When I re-ran it this
+week for this story, the answer was more interesting than the
+number.</p>
+<p>Here's the call. It asks for every program with "nursing" in its name
+that has no closing date, and groups the rows so each program shows up
+once, because the dataset repeats every program for every term and for
+both enrollment and graduation counts:</p>
+<p><code>https://data.ny.gov/resource/28gk-bu58.json?$where=upper(program_name) like '%NURSING%' AND date_closed IS NULL&amp;$group=college,program_name,award_name,cip_2020_code,tap_eligible,irp_code</code></p>
+<p>It returns 60 rows across 14 colleges and schools. The School of
+Professional Studies has the most with 15, mostly online RN-to-BS and
+master's programs, then Hunter with 11, Staten Island with 6 and Lehman
+with 5. By award there are 22 bachelor's, 12 associate (AAS), 11
+master's, 4 practical nursing certificates, and a handful of advanced
+certificates and doctorates. 52 of the 60 are TAP-eligible. The dataset
+hasn't changed since January, so the 48 I quoted came from a slightly
+different query, and that's the point of this story: the answer depends
+on how you ask.</p>
+<p>Start with what the name search misses. Nurse practitioners and
+clinical nurse specialists don't have "nursing" in their program names,
+so Hunter's Psychiatric-Mental Health Nurse Practitioner, Lehman's
+Family Nurse Practitioner and Staten Island's Adult/Gerontology Nurse
+Practitioner programs never come back. Searching on the federal CIP
+codes for nursing (51.38 for registered nursing and advanced practice,
+51.39 for practical nursing) finds 22 more open programs, among them
+Bronx Community College's Licensed Practical Nurse certificate. The name
+search also lets through two Graduate Center rows labelled "Nursing
+(Terminated)" that have no closing date. And some registered program
+codes appear at two colleges, like the Queensborough and Hunter rows
+that share one, so counting rows isn't quite counting programs.</p>
+<p>The same dataset says where the students are. In fall 2025 the
+programs the name search finds enrolled 7,942 students. Borough of
+Manhattan Community College's AAS in nursing alone had 1,474 of them,
+and BMCC totals 1,547 with its practical nursing certificate, followed
+by Lehman at 962, City Tech at 923, LaGuardia at 894 and Staten Island
+at 744. Most of CUNY's nursing students are working toward an associate
+degree or an RN-to-BS, not a doctorate.</p>
+<p>None of this is a problem with the data, which is careful and well
+kept. It's a reminder of what an API for a question like this has to do.
+The query a person types first is a name search, and CIP codes are what
+a good API should search on, with closed and placeholder programs
+filtered out. That's what I'm working toward in the <a
+href="https://cuny.apievangelist.com/skills/">find-a-program Agent
+Skill</a> and the per-college <code>programs</code> operation on the <a
+href="https://cuny.apievangelist.com/api/">CUNY API</a>, which serve the
+same rows with a free key. Applying is still something only the CUNY
+Application can do; no API takes an application.</p>
+<p><em>Data: <a href="https://data.ny.gov/d/28gk-bu58">CUNY Programs:
+Beginning Fall 2008</a> (data.ny.gov <code>28gk-bu58</code>, rows last
+updated January 27, 2026), queried by program name and by CIP 2020 codes
+51.38 and 51.39, open programs only (<code>date_closed IS NULL</code>),
+enrollment for Fall 2025. College names resolved through the <a
+href="https://cuny.apievangelist.com/commons/">CUNY college key
+crosswalk</a>. Measured December 24, 2026.</em></p>
+</div></section><footer><div class="wrap">A sister site to <a href="https://nyc.apievangelist.com/">NYC Exploration</a>, where CUNY is one of the
+city's agencies (<a href="https://nyc.apievangelist.com/cuny/">its NYC page</a>). The method for turning research into APIs is the
+<a href="https://academic-research.apievangelist.com/">APIs for Academic Research</a> playbook. By <a href="https://apievangelist.com">API Evangelist</a>.
+Content CC BY-NC-SA 4.0. Not affiliated with or endorsed by CUNY. <a href="/roadmap/">Roadmap</a> · <a href="/changelog/">Changelog</a> · <a href="https://github.com/api-evangelist/cuny">Repository</a>.</div></footer></body></html>
