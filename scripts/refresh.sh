@@ -12,8 +12,8 @@ cd /Users/kinlane/Github/new-york/cuny || exit 1
 echo "=== $(date) start"
 git pull -q --rebase || { echo "pull failed"; exit 1; }
 rows() { python3 -c "import json;print(json.load(open('$1'))['rows'])" 2>/dev/null || echo 0; }
-oldR=$(rows data/research-datasets.json); oldA=$(rows data/academic-works.json); oldO=$(rows data/student-data-book.json); oldQ=$(rows data/air-quality.json)
-mkdir -p /tmp/cuny-refresh; cp data/research-datasets.* data/academic-works.* data/student-data-book.* data/retention-cohorts.csv data/air-quality.json data/air-quality-no2-*.csv /tmp/cuny-refresh/ 2>/dev/null
+oldR=$(rows data/research-datasets.json); oldA=$(rows data/academic-works.json); oldO=$(rows data/student-data-book.json); oldQ=$(rows data/air-quality.json); oldC=$(rows data/air-quality-co2.json)
+mkdir -p /tmp/cuny-refresh; cp data/research-datasets.* data/academic-works.* data/student-data-book.* data/retention-cohorts.csv data/air-quality.json data/air-quality-no2-*.csv data/air-quality-co2* /tmp/cuny-refresh/ 2>/dev/null
 # harvest NAME SCRIPT JSON OLDROWS FILES...: run a harvest; if it fails or comes back more than 10% smaller,
 # wait 15 minutes and try once more (a short response from DataCite on 2026-12-26 cost a week of updates).
 # If the retry is short too, keep last week's files for THAT source only and publish the rest.
@@ -37,6 +37,7 @@ KEPT=""
 harvest "research datasets" datacite.py data/research-datasets.json "$oldR" data/research-datasets.csv data/research-datasets.json
 harvest "academic works" academicworks.py data/academic-works.json "$oldA" data/academic-works.csv data/academic-works.json
 harvest "ccny no2" orsl-no2.py data/air-quality.json "$oldQ" data/air-quality.json data/air-quality-no2-hourly.csv data/air-quality-no2-daily.csv
+harvest "ccny co2" orsl-co2.py data/air-quality-co2.json "$oldC" data/air-quality-co2.json data/air-quality-co2-hourly.csv
 harvest "student data book" oareda.py data/student-data-book.json "$oldO" data/student-data-book.csv data/student-data-book.json data/retention-cohorts.csv
 newR=$(rows data/research-datasets.json); newA=$(rows data/academic-works.json); newO=$(rows data/student-data-book.json)
 [ -n "$KEPT" ] && echo "kept last week's:$KEPT"
@@ -47,7 +48,7 @@ if [ "$oldC" -gt 0 ] && [ $((newC * 10)) -lt $((oldC * 9)) ]; then echo "class s
 python3 scripts/build-pilot-air.py || echo "air pilot contract not rebuilt"
 python3 scripts/build.py || exit 1
 git add data/research-datasets.csv data/research-datasets.json data/academic-works.csv data/academic-works.json \
-  data/student-data-book.csv data/student-data-book.json data/retention-cohorts.csv data/course-sections.csv data/course-sections.json data/air-quality.json data/air-quality-no2-hourly.csv data/air-quality-no2-daily.csv pilots/ccny-air data/manifest.json \
+  data/student-data-book.csv data/student-data-book.json data/retention-cohorts.csv data/course-sections.csv data/course-sections.json data/air-quality.json data/air-quality-no2-hourly.csv data/air-quality-no2-daily.csv data/air-quality-co2.json data/air-quality-co2-hourly.csv pilots/ccny-air data/manifest.json \
   index.html api/index.html sitemap.xml llms.txt commons skills */index.html */openapi.yaml */openapi.json 2>/dev/null
 if git diff --cached --quiet; then echo "no change"; exit 0; fi
 git commit -qm "Weekly refresh: research datasets $newR, Academic Works $newA, Student Data Book $newO, class sections $newC" && git push -q && echo "pushed $(git log --oneline -1)"

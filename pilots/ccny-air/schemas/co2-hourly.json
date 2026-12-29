@@ -1,0 +1,76 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://cuny.apievangelist.com/pilots/ccny-air/schemas/co2-hourly.json",
+ "title": "CO2 hourly average",
+ "description": "Mean, minimum and maximum of the lab's CO2 readings (rolled up to minute means) in one UTC hour, with mean water vapour. minutes says how many minutes hold readings (60 is complete). The logger clock carries no time zone and is read as New York local time.",
+ "type": "object",
+ "properties": {
+  "site": {
+   "type": "string"
+  },
+  "pollutant": {
+   "const": "CO2"
+  },
+  "year": {
+   "type": "string"
+  },
+  "month": {
+   "type": "string",
+   "description": "YYYY-MM, New York local"
+  },
+  "hourUtc": {
+   "type": "string"
+  },
+  "hourLocal": {
+   "type": "string"
+  },
+  "mean": {
+   "type": "string"
+  },
+  "min": {
+   "type": "string"
+  },
+  "max": {
+   "type": "string"
+  },
+  "h2oMean": {
+   "type": "string",
+   "description": "water vapour, mmol/mol"
+  },
+  "minutes": {
+   "type": "string"
+  },
+  "unit": {
+   "const": "ppm"
+  },
+  "source": {
+   "type": "string",
+   "format": "uri"
+  },
+  "retrieved": {
+   "type": "string",
+   "format": "date"
+  }
+ },
+ "x-source": {
+  "kind": "html",
+  "url": "https://datadb.noaacrest.org/public/ORSL/Archived_CO2+H2O/",
+  "snapshot": "https://cuny.apievangelist.com/data/air-quality-co2-hourly.csv",
+  "map": {
+   "site": "site",
+   "pollutant": "pollutant",
+   "year": "year",
+   "month": "month",
+   "hourUtc": "hourutc",
+   "hourLocal": "hourlocal",
+   "mean": "mean",
+   "min": "min",
+   "max": "max",
+   "h2oMean": "h2omean",
+   "minutes": "minutes",
+   "unit": "unit",
+   "source": "source",
+   "retrieved": "retrieved"
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "retrieved": "2026-12-29",
+ "site": {
+  "id": "ccny-shed",
+  "name": "Shed Lab, Administration Building roof, City College of New York",
+  "lat": 40.819732,
+  "lon": -73.948239,
+  "instrument": "LI-COR LI-850 CO2/H2O gas analyzer",
+  "resolution": "1 to 30 second readings, averaged here to the hour"
+ },
+ "pollutant": "CO2",
+ "unit": "ppm",
+ "firstReadingUtc": "2022-05-13T19:03Z",
+ "lastReadingUtc": "2026-12-14T17:00Z",
+ "minutes": 1360030,
+ "hours": 22708,
+ "hoursByYear": {
+  "2022": 3696,
+  "2023": 5647,
+  "2024": 7529,
+  "2025": 301,
+  "2026": 5535
+ },
+ "rows": 22708,
+ "files": 48,
+ "overlappingMinutes": 347466,
+ "outOfRange": 23893,
+ "source": "https://datadb.noaacrest.org/public/ORSL/Archived_CO2+H2O/",
+ "contact": "CCNY Optical Remote Sensing Lab (NOAA CESSRST)",
+ "terms": "None stated by the archive. Averages only are published here; the raw readings stay with the lab.",
+ "clock": "local",
+ "note": "The files carry no time zone; the logger clock is read as New York local time, because the daily CO2 cycle peaks in the early morning and bottoms out mid-afternoon local time when read that way. mean/min/max are over minute means; minutes = minutes with readings (of 60). h2oMean is water vapour in mmol/mol.",
+ "caveat": "Uncorrected: values are as the analyzer recorded them. From about May 2024 to mid-2025 they read 20 to 40 ppm lower than the same months in 2022-23 and 2026, with summer minimums below the global background (~420 ppm), which points to calibration drift. The archive does not document a calibration, so treat that period with care."
+}

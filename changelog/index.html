@@ -15,9 +15,9 @@ href="https://github.com/api-evangelist/cuny/commits/main">commit
 log</a>. Where this is headed is on the <a
 href="/roadmap/">roadmap</a>.</p>
 <h2
-id="2026-12-29-the-ccny-air-quality-pilot-a-nursing-story-fresher-research-data-and-a-refresh-that-retries">2026-12-29:
-The CCNY air-quality pilot, a nursing story, fresher research data, and
-a refresh that retries</h2>
+id="2026-12-29-the-ccny-air-quality-pilot-no2-and-co2-a-nursing-story-fresher-research-data-and-a-refresh-that-retries">2026-12-29:
+The CCNY air-quality pilot (NO2 and CO2), a nursing story, fresher
+research data, and a refresh that retries</h2>
 <h3 id="added">Added</h3>
 <ul>
 <li><strong>The CCNY Air Quality API, the first research pilot served
@@ -32,8 +32,20 @@ from 2.8 million readings. Served at
 <code>hourUtc</code>, and refreshed weekly. The archive states no terms,
 so the API serves averages only and links the minute files rather than
 copying them. A third of the minutes appear in more than one file and
-are counted once. Ozone and CO2 are design operations for now. <a
+are counted once. Ozone is a design operation for now. <a
 href="/pilots/ccny-air/">The pilot</a>.</li>
+<li><strong>CO2 hourly averages, live.</strong> The lab's LI-COR LI-850
+on the same roof logs CO2 and water vapour every 1 to 30 seconds;
+<code>scripts/orsl-co2.py</code> turns 48 files (1.8 GB, 1.36 million
+minutes) into 22,708 hourly rows from May 2022 to December 14, 2026,
+served at <code>/cuny/air-quality/co2/hourly</code> with
+<code>year</code>, <code>month</code> and <code>hourUtc</code> filters
+and refreshed weekly. The files carry no time zone; the clock is read as
+New York local time because the daily CO2 peak then falls at 7 am and
+the low at 2 to 3 pm, as expected for a city. The values are
+uncorrected: from about May 2024 to mid-2025 they read 20 to 40 ppm
+below the same months in other years, which points to calibration drift,
+and the page says so. 2025 has only 301 hours.</li>
 </ul>
 <h3 id="published">Published</h3>
 <ul>

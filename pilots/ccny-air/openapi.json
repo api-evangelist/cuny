@@ -2,8 +2,8 @@
  "openapi": "3.1.0",
  "info": {
   "title": "CCNY Air Quality API",
-  "version": "0.1.0",
-  "description": "Hourly and daily NO2 averages from the Optical Remote Sensing Laboratory (NOAA CESSRST) at The City College of New York: one analyzer on the Administration Building roof, 1-minute readings from 2018-07-26 to 2026-12-04. The archive states no terms, so this API serves averages only; the minute readings stay with the lab. x-status says how each operation is served today. Cite: Optical Remote Sensing Laboratory, NOAA CESSRST, The City College of New York. https://datadb.noaacrest.org/public/ORSL/ (accessed <date>). Averages computed by API Evangelist.",
+  "version": "0.2.0",
+  "description": "Hourly and daily NO2 averages, and hourly CO2 averages, from the Optical Remote Sensing Laboratory (NOAA CESSRST) at The City College of New York: analyzers on the Administration Building roof; NO2 1-minute readings from 2018-07-26 to 2026-12-04, CO2 readings from 2022-05-13 to 2026-12-14. The archive states no terms, so this API serves averages only; the minute readings stay with the lab. x-status says how each operation is served today. Cite: Optical Remote Sensing Laboratory, NOAA CESSRST, The City College of New York. https://datadb.noaacrest.org/public/ORSL/ (accessed <date>). Averages computed by API Evangelist.",
   "license": {
    "name": "CC BY-NC-SA 4.0 (this contract and the computed averages). Readings: the lab's",
    "url": "https://datadb.noaacrest.org/public/ORSL/Archived_NO2/"
@@ -234,18 +234,73 @@
   "/air-quality/co2/hourly": {
    "get": {
     "operationId": "listCo2Hourly",
-    "summary": "CO2 and water vapor hourly averages",
+    "summary": "CO2 and water vapour hourly averages (mean, min, max ppm)",
     "tags": [
      "Air quality"
     ],
-    "x-status": "design",
+    "x-status": "bound",
     "x-source": {
-     "kind": "none",
-     "note": "5-second LI-850 files, 50+ MB each; next after NO2"
+     "kind": "fruit",
+     "dataset": "fruit.cuny.ccny-orsl-co2-hourly",
+     "url": "https://cuny.apievangelist.com/data/air-quality-co2-hourly.csv",
+     "rows": 22708
     },
+    "parameters": [
+     {
+      "name": "year",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "month",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "hourUtc",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      }
+     },
+     {
+      "name": "cursor",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
     "responses": {
      "200": {
-      "description": "OK"
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "data": {
+           "type": "array",
+           "items": {
+            "$ref": "schemas/co2-hourly.json"
+           }
+          }
+         }
+        }
+       }
+      }
      }
     }
    }
