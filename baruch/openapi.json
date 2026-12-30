@@ -11,7 +11,7 @@
  },
  "servers": [
   {
-   "url": "https://api.nyc.apievangelist.com/cuny",
+   "url": "https://api.cuny.apievangelist.com",
    "description": "Live for every operation bound to NY Open Data (x-source kind soda) or to a snapshot this site publishes (kind fruit: DataCite, Academic Works, OAREDA Student Data Book), from a weekly mirror. Others: call x-source directly."
   }
  ],

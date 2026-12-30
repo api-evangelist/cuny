@@ -2,7 +2,7 @@
 /**
  * cuny-mcp: an MCP server over the live CUNY API (https://cuny.apievangelist.com/api/).
  *
- * Every tool except resolve_college calls https://api.nyc.apievangelist.com/cuny with the
+ * Every tool except resolve_college calls https://api.cuny.apievangelist.com with the
  * caller's own free key (CUNY_API_KEY or NYC_API_KEY; get one at
  * https://api.nyc.apievangelist.com/keys). Read-only. The plan allows 1 call a second, so
  * calls are spaced at least 1.5s apart and a 429 is retried once. College names resolve offline from data.json,

@@ -61,6 +61,18 @@ day. <code>/air-quality/sites</code> was marked bound but never had a
 live route; it now has one, served from
 <code>data/air-quality-sites.csv</code> (one row per site and pollutant,
 filter by <code>pollutant</code>).</p></li>
+<li><p><strong>CUNY's own API address:
+<code>https://api.cuny.apievangelist.com</code>.</strong> The same live
+routes, keys and limits as <code>api.nyc.apievangelist.com/cuny</code>
+(which keeps working), on a second name for the NYC API's front end: a
+CloudFront Function maps <code>api.cuny/&lt;path&gt;</code> to
+<code>/cuny/&lt;path&gt;</code>, so nothing new runs. Every contract,
+curl example, skill and the MCP server now use it; keys are still issued
+at <code>api.nyc.apievangelist.com/keys</code>. Getting the certificate
+meant moving <code>cuny.apievangelist.com</code> from a CNAME to GitHub
+Pages' A records and adding a CAA record that allows Amazon, because
+GitHub's own CAA record, inherited through the CNAME, excludes
+it.</p></li>
 <li><p><strong>Search and a "how much you can query" chart on the home
 page.</strong> One box searches 477 things on the site: the 27 colleges,
 every operation (by college and route), the pilots, schemas, Agent

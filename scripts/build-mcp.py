@@ -20,7 +20,7 @@ for c in M["colleges"]:
                  "profile": f"/colleges/{c['slug']}" in live,
                  "live": [r for r in RES if f"/colleges/{c['slug']}/{r}" in live],
                  "missing": {r: why.get(r) or "no public source" for r in RES if f"/colleges/{c['slug']}/{r}" not in live}})
-out = {"generated": datetime.date.today().isoformat(), "api": "https://api.nyc.apievangelist.com/cuny",
+out = {"generated": datetime.date.today().isoformat(), "api": "https://api.cuny.apievangelist.com",
        "site": "https://cuny.apievangelist.com", "routes": len(live), "colleges": cols}
 json.dump(out, open(ROOT / "mcp/data.json", "w"), indent=1)
 print(f"{len(cols)} colleges, {len(live)} live routes -> mcp/data.json")

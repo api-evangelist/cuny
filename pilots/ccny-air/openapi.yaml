@@ -10,7 +10,7 @@ info:
     name: 'CC BY-NC-SA 4.0 (this contract and the computed averages). Readings: the lab''s'
     url: https://datadb.noaacrest.org/public/ORSL/Archived_NO2/
 servers:
-- url: https://api.nyc.apievangelist.com/cuny
+- url: https://api.cuny.apievangelist.com
   description: 'Live: averages served by the NYC API with a free key'
 security:
 - apiKey: []

@@ -64,7 +64,7 @@ for k, v in S.items():
     json.dump({"$schema": "https://json-schema.org/draft/2020-12/schema", "$id": f"https://cuny.apievangelist.com/{D}/schemas/{k}.json", **v},
               open(f"{D}/schemas/{k}.json", "w"), indent=1)
 
-LIVE = "https://api.nyc.apievangelist.com/cuny"
+LIVE = "https://api.cuny.apievangelist.com"
 def op(oid, summ, status, src, ref=None, params=()):
     o = {"operationId": oid, "summary": summ, "tags": ["Air quality"], "x-status": status, "x-source": src}
     if params:

@@ -2,7 +2,7 @@
 
 An MCP server over the live [CUNY API](https://cuny.apievangelist.com/api/): enrollment, retention, programs, staffing, Excelsior awards, research datasets and Academic Works for every CUNY college and school. Read-only.
 
-Every tool except `resolve_college` calls `https://api.nyc.apievangelist.com/cuny` with your own key. Keys are free at [api.nyc.apievangelist.com/keys](https://api.nyc.apievangelist.com/keys) (GitHub sign-in; 1 call a second, 1,000 a day). The server spaces its calls to stay inside that limit.
+Every tool except `resolve_college` calls `https://api.cuny.apievangelist.com` with your own key. Keys are free at [api.nyc.apievangelist.com/keys](https://api.nyc.apievangelist.com/keys) (GitHub sign-in; 1 call a second, 1,000 a day). The server spaces its calls to stay inside that limit.
 
 ## Run it
 

@@ -336,7 +336,7 @@ def openapi(c, ops):
             "info": {"title": f"{c['name']} API", "version": "0.1.0",
                      "description": f"Design-first API for {c['name']} (CUNY). Each operation names the public source it is bound to in x-source; x-status is bound (a public source answers), partial, gap (no public source holds it), design (a workflow with no API today) or not-applicable (the operation can't apply to this college; x-source says why).",
                      "license": {"name": "CC BY-NC-SA 4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}},
-            "servers": [{"url": "https://api.nyc.apievangelist.com/cuny", "description": "Live for every operation bound to NY Open Data (x-source kind soda) or to a snapshot this site publishes (kind fruit: DataCite, Academic Works, OAREDA Student Data Book), from a weekly mirror. Others: call x-source directly."}],
+            "servers": [{"url": "https://api.cuny.apievangelist.com", "description": "Live for every operation bound to NY Open Data (x-source kind soda) or to a snapshot this site publishes (kind fruit: DataCite, Academic Works, OAREDA Student Data Book), from a weekly mirror. Others: call x-source directly."}],
             "security": [{"apiKey": []}],
             "components": {"securitySchemes": {"apiKey": {"type": "apiKey", "in": "header", "name": "x-api-key", "description": "A free key from https://api.nyc.apievangelist.com/keys (GitHub sign-in; 1,000 calls a day)."}}},
             "paths": paths}
@@ -399,10 +399,10 @@ for c in manifest["colleges"]:
         b = BADGE[o["status"]]
         s = o["source"]
         if s["kind"] == "soda":
-            src = f'<a href="https://data.ny.gov/d/{s["dataset"]}">NY Open Data {s["dataset"]}</a>' + (f' · {s["rows"]:,} rows' if s.get("rows") else "") + (f' · <b><a href="https://api.nyc.apievangelist.com/cuny{o["path"]}">live</a></b>' if o["status"] == "bound" else "")
+            src = f'<a href="https://data.ny.gov/d/{s["dataset"]}">NY Open Data {s["dataset"]}</a>' + (f' · {s["rows"]:,} rows' if s.get("rows") else "") + (f' · <b><a href="https://api.cuny.apievangelist.com{o["path"]}">live</a></b>' if o["status"] == "bound" else "")
         elif s["kind"] == "fruit":
             label = "Academic Works snapshot" if "academic-works" in s["url"] else "OAREDA Student Data Book snapshot" if "student-data-book" in s["url"] else "DataCite snapshot"
-            src = f'<a href="{s["url"]}">{label}</a>' + (f' · {s["rows"]:,} rows' if s.get("rows") else "") + f' · <b><a href="https://api.nyc.apievangelist.com/cuny{o["path"]}">live</a></b>'
+            src = f'<a href="{s["url"]}">{label}</a>' + (f' · {s["rows"]:,} rows' if s.get("rows") else "") + f' · <b><a href="https://api.cuny.apievangelist.com{o["path"]}">live</a></b>'
         elif s["kind"] == "oai-pmh":
             src = f'<a href="{s["url"]}?verb=ListSets">Academic Works OAI-PMH</a> <code>{s["params"].get("set") or s.get("filter")}</code>'
         elif s["kind"] == "rss":
@@ -426,7 +426,7 @@ for c in manifest["colleges"]:
 <div class="stat"><b>{cnt.get('not-applicable',0)}</b><span>doesn't apply</span></div></div></div></div>
 <section><div class="wrap"><div class="section-head"><div class="k">The API</div><h2>{html.escape(c['name'])} API</h2>
 <p class="muted">Each operation is designed in the shared shape and bound to the public endpoint that already holds the data.
-Every operation bound to NY Open Data, DataCite or Academic Works answers live on the <a href="https://nyc.apievangelist.com/api/">NYC API</a> at <code>https://api.nyc.apievangelist.com/cuny/colleges/…</code>, from a weekly mirror, with a free key. The others link to their source.
+Every operation bound to NY Open Data, DataCite or Academic Works answers live on the <a href="https://nyc.apievangelist.com/api/">NYC API</a> at <code>https://api.cuny.apievangelist.com/colleges/…</code>, from a weekly mirror, with a free key. The others link to their source.
 Contract: <a href="openapi.yaml">openapi.yaml</a> · <a href="openapi.json">openapi.json</a>.</p></div>
 <div class="tablewrap"><table><thead><tr><th>Operation</th><th>Status</th><th>Schema</th><th>Source</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div></div></section>
 <section><div class="wrap"><div class="section-head"><div class="k">Keys</div><h2>One college, many names</h2>
@@ -520,8 +520,8 @@ Records are Dublin Core XML; follow `resumptionToken` to page. Cite each work by
   f"""The NYC API serves them by college, from a snapshot of DataCite (key in the `x-api-key` header, 1 call a second):
 
 ```
-curl -s -H "x-api-key: $KEY" "https://api.nyc.apievangelist.com/cuny/colleges/hunter/research-datasets?limit=25"
-curl -s -H "x-api-key: $KEY" "https://api.nyc.apievangelist.com/cuny/research-datasets?year=2025&publisher=Zenodo"
+curl -s -H "x-api-key: $KEY" "https://api.cuny.apievangelist.com/colleges/hunter/research-datasets?limit=25"
+curl -s -H "x-api-key: $KEY" "https://api.cuny.apievangelist.com/research-datasets?year=2025&publisher=Zenodo"
 ```
 
 The snapshot is also a plain file: {SITE}/data/research-datasets.csv. `college` is the first CUNY unit a creator names; `colleges` lists every one, and `cuny` means only "City University of New York" was given.
@@ -556,7 +556,7 @@ description: {title}. {when}
 
 # {title}
 
-Part of [CUNY Exploration]({SITE}/skills/). Read-only. Calls public CUNY sources directly; no key needed. The NY Open Data parts are also served in the designed shape at `https://api.nyc.apievangelist.com/cuny/colleges/<slug>/<enrollment|retention|programs|employees|state-aid>` with a free key from https://api.nyc.apievangelist.com/keys, sent as `x-api-key`.
+Part of [CUNY Exploration]({SITE}/skills/). Read-only. Calls public CUNY sources directly; no key needed. The NY Open Data parts are also served in the designed shape at `https://api.cuny.apievangelist.com/colleges/<slug>/<enrollment|retention|programs|employees|state-aid>` with a free key from https://api.nyc.apievangelist.com/keys, sent as `x-api-key`.
 
 ## When to use
 
@@ -781,7 +781,7 @@ if os.path.exists("pilots/ccny-air/openapi.json") and os.path.exists("data/air-q
 <li><b>There are gaps.</b> Days with readings by year are below; completeness on each daily row says how much of the day the analyzer recorded.</li>{co2li}{o3li}</ul></div></div></section>
 <section><div class="wrap"><div class="section-head"><div class="k">The API</div><h2>Live operations</h2><p class="muted">Contract: <a href="openapi.yaml">openapi.yaml</a> · <a href="openapi.json">openapi.json</a> · averages: <a href="/data/air-quality-no2-daily.csv">daily CSV</a> · <a href="/data/air-quality-no2-hourly.csv">hourly CSV</a> · <a href="/data/air-quality-co2-hourly.csv">CO2 hourly CSV</a> · ozone <a href="/data/air-quality-o3-daily.csv">daily</a> and <a href="/data/air-quality-o3-hourly.csv">hourly</a> CSV · summary: <a href="/data/air-quality.json">air-quality.json</a></p></div>
 <div class="tablewrap"><table><thead><tr><th>Operation</th><th>Status</th><th>Source</th></tr></thead><tbody>{aorows}</tbody></table></div>
-<pre class="small"><code>curl -H "x-api-key: $KEY" "https://api.nyc.apievangelist.com/cuny/air-quality/no2/daily?month=2026-11"</code></pre></div></section>
+<pre class="small"><code>curl -H "x-api-key: $KEY" "https://api.cuny.apievangelist.com/air-quality/no2/daily?month=2026-11"</code></pre></div></section>
 <section><div class="wrap"><div class="section-head"><div class="k">Coverage</div><h2>Readings by year</h2></div>
 <div class="tablewrap" style="max-width:520px"><table><thead><tr><th>Year</th><th>NO2 days</th><th>CO2 hours</th><th>Ozone days</th></tr></thead><tbody>{yrows}</tbody></table></div>
 <p class="small muted" style="margin-top:14px">Cite: Optical Remote Sensing Laboratory, NOAA CESSRST, The City College of New York. {AQ['source']}. Averages computed by API Evangelist, refreshed weekly.</p></div></section>"""
@@ -804,7 +804,7 @@ open("blog/feed.xml", "w").write(f'<?xml version="1.0"?><rss version="2.0"><chan
 
 # ---------------------------------------------------------------- sitemap, llms.txt
 # /api/: every operation that answers live on the NYC API, grouped by resource
-API = "https://api.nyc.apievangelist.com/cuny"
+API = "https://api.cuny.apievangelist.com"
 live = [(c, o) for c in manifest["colleges"] for o in c["operations"] if o["status"] == "bound" and o["source"]["kind"] in ("soda", "fruit") and o["method"] == "get"]
 groups = collections.OrderedDict()
 for c, o in live:

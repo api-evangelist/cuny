@@ -5,7 +5,7 @@ description: Find research datasets credited to CUNY. Use when someone wants dat
 
 # Find research datasets credited to CUNY
 
-Part of [CUNY Exploration](https://cuny.apievangelist.com/skills/). Read-only. Calls public CUNY sources directly; no key needed. The NY Open Data parts are also served in the designed shape at `https://api.nyc.apievangelist.com/cuny/colleges/<slug>/<enrollment|retention|programs|employees|state-aid>` with a free key from https://api.nyc.apievangelist.com/keys, sent as `x-api-key`.
+Part of [CUNY Exploration](https://cuny.apievangelist.com/skills/). Read-only. Calls public CUNY sources directly; no key needed. The NY Open Data parts are also served in the designed shape at `https://api.cuny.apievangelist.com/colleges/<slug>/<enrollment|retention|programs|employees|state-aid>` with a free key from https://api.nyc.apievangelist.com/keys, sent as `x-api-key`.
 
 ## When to use
 
@@ -16,8 +16,8 @@ Use when someone wants data produced by CUNY researchers, not administrative sta
 The NYC API serves them by college, from a snapshot of DataCite (key in the `x-api-key` header, 1 call a second):
 
 ```
-curl -s -H "x-api-key: $KEY" "https://api.nyc.apievangelist.com/cuny/colleges/hunter/research-datasets?limit=25"
-curl -s -H "x-api-key: $KEY" "https://api.nyc.apievangelist.com/cuny/research-datasets?year=2025&publisher=Zenodo"
+curl -s -H "x-api-key: $KEY" "https://api.cuny.apievangelist.com/colleges/hunter/research-datasets?limit=25"
+curl -s -H "x-api-key: $KEY" "https://api.cuny.apievangelist.com/research-datasets?year=2025&publisher=Zenodo"
 ```
 
 The snapshot is also a plain file: https://cuny.apievangelist.com/data/research-datasets.csv. `college` is the first CUNY unit a creator names; `colleges` lists every one, and `cuny` means only "City University of New York" was given.
