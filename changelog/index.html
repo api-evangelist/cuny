@@ -20,7 +20,7 @@ The CCNY air-quality pilot (NO2, CO2 and ozone), a nursing story,
 fresher research data, and a refresh that retries</h2>
 <h3 id="added">Added</h3>
 <ul>
-<li><strong>The CCNY Air Quality API, the first research pilot served
+<li><p><strong>The CCNY Air Quality API, the first research pilot served
 live.</strong> City College's Optical Remote Sensing Lab measures NO2
 every minute on the Administration Building roof;
 <code>scripts/orsl-no2.py</code> turns its public files into averages:
@@ -32,9 +32,9 @@ from 2.8 million readings. Served at
 <code>hourUtc</code>, and refreshed weekly. The archive states no terms,
 so the API serves averages only and links the minute files rather than
 copying them. A third of the minutes appear in more than one file and
-are counted once. <a href="/pilots/ccny-air/">The pilot</a>.</li>
-<li><strong>Ozone, live.</strong> The lab's 2B Technologies monitor on
-the same roof records ozone every minute each warm season;
+are counted once. <a href="/pilots/ccny-air/">The pilot</a>.</p></li>
+<li><p><strong>Ozone, live.</strong> The lab's 2B Technologies monitor
+on the same roof records ozone every minute each warm season;
 <code>scripts/orsl-o3.py</code> reads the 53 CCNY Shed files (2023–2026;
 the format is the one the archive's readme documents) into 7,451 hourly
 and 351 daily rows, served at
@@ -44,9 +44,9 @@ the highest hour and the highest 8-hour average, the measure the federal
 standard uses (a research reading, not a regulatory one). The clock is
 local: the daily peak falls at 2 to 3 pm. The Long Island, Lamont and
 2020 Aeronomy Lab files are other sites and are left out.
-<code>/air-quality/sites</code> now lists three pollutants.</li>
-<li><strong>CO2 hourly averages, live.</strong> The lab's LI-COR LI-850
-on the same roof logs CO2 and water vapour every 1 to 30 seconds;
+<code>/air-quality/sites</code> now lists three pollutants.</p></li>
+<li><p><strong>CO2 hourly averages, live.</strong> The lab's LI-COR
+LI-850 on the same roof logs CO2 and water vapour every 1 to 30 seconds;
 <code>scripts/orsl-co2.py</code> turns 48 files (1.8 GB, 1.36 million
 minutes) into 22,708 hourly rows from May 2022 to December 14, 2026,
 served at <code>/cuny/air-quality/co2/hourly</code> with
@@ -60,7 +60,15 @@ and the page says so. 2025 has only 301 hours. Verified live the same
 day. <code>/air-quality/sites</code> was marked bound but never had a
 live route; it now has one, served from
 <code>data/air-quality-sites.csv</code> (one row per site and pollutant,
-filter by <code>pollutant</code>).</li>
+filter by <code>pollutant</code>).</p></li>
+<li><p><strong>Search and a "how much you can query" chart on the home
+page.</strong> One box searches 477 things on the site: the 27 colleges,
+every operation (by college and route), the pilots, schemas, Agent
+Skills, the 14 MCP tools, data files and stories, from a small index
+(<code>data/search-index.json</code>) loaded on first use, with
+arrow-key navigation. Below it, one bar per live resource shows how many
+records each serves, 280,183 in all, largest first, with source and
+route on hover and a table view. Both rebuild with the site.</p></li>
 </ul>
 <h3 id="published">Published</h3>
 <ul>

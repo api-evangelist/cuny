@@ -17,6 +17,9 @@ Where CUNY Exploration is headed. Status: 🟢 done · 🟡 in progress · ⚪ p
 ### 🟢 College news
 News answers live for 10 colleges plus the Central Office: seven through WordPress REST posts, Hunter and BMCC through RSS feeds, Queens through its press-release pages (filtered with `search=press release`, checked 2026-12-23), and the Central Office through its custom `news` type. Baruch is the one gap: its news center publishes no feed or API (checked 2026-12-22).
 
+### 🟢 Home page search and data overview
+- 🟢 **Search across the site** and a **chart of how many records each live route serves**, on the home page (shipped 2026-12-29). Next, if wanted: include research dataset titles and Academic Works records in search, which would mean querying the API rather than a static index.
+
 ### 🟡 Stories
 Two stories a weekday from the [story queue](https://github.com/api-evangelist/cuny/blob/main/STORIES.md), each re-measured from the live data the morning it's drafted. Next: CUNY enrollment since 1990 by college (Dec 23), and a first look at all 25 units side by side from the Student Data Book.
 

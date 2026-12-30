@@ -573,6 +573,127 @@ Part of [CUNY Exploration]({SITE}/skills/). Read-only. Calls public CUNY sources
 """
     open(f"skills/{sid}/SKILL.md", "w").write(text)
     sk_cards.append(f'<a class="card" href="/skills/{sid}/SKILL.md"><h3>{title}</h3><div class="dom">{sid}</div><p class="muted small">{html.escape(when)}</p></a>')
+# ---------------------------------------------------------------- home: search + "how much data" chart
+def _rows(p, k="rows"):
+    try: return json.load(open(p)).get(k) or 0
+    except Exception: return 0
+_od = collections.defaultdict(int)
+for _c in manifest["colleges"]:
+    for _k, _v in (_c.get("opendataRows") or {}).items(): _od[_k] += _v or 0
+def _csvrows(p):
+    try: return sum(1 for _ in open(p)) - 1
+    except Exception: return 0
+# (group, label, records, unit, live route, source)
+WEALTH = [
+ ("Academic programs", "Registered programs by college", _od["programs"], "program rows", "/colleges/{college}/programs", "NY Open Data"),
+ ("Courses", "Class sections, current term", _rows("data/course-sections.json"), "sections", "/colleges/{college}/courses", "CUNY Global Class Search"),
+ ("Air quality", "NO2 hourly averages", _rows("data/air-quality.json", "hours"), "hours", "/air-quality/no2/hourly", "CCNY Optical Remote Sensing Lab"),
+ ("Scholarship", "Academic Works records", _rows("data/academic-works.json"), "records", "/colleges/{college}/scholarship", "Academic Works (OAI-PMH)"),
+ ("Air quality", "CO2 hourly averages", _rows("data/air-quality-co2.json", "hours"), "hours", "/air-quality/co2/hourly", "CCNY Optical Remote Sensing Lab"),
+ ("Air quality", "Ozone hourly averages", _rows("data/air-quality-o3.json", "hours"), "hours", "/air-quality/ozone/hourly", "CCNY Optical Remote Sensing Lab"),
+ ("Students", "Enrollment by term", _od["enrollment"], "rows", "/colleges/{college}/enrollment", "NY Open Data"),
+ ("Research", "Research datasets (DataCite)", _rows("data/research-datasets.json"), "datasets", "/research-datasets", "DataCite"),
+ ("Air quality", "NO2 daily averages", _rows("data/air-quality.json", "days"), "days", "/air-quality/no2/daily", "CCNY Optical Remote Sensing Lab"),
+ ("Students", "Retention by cohort, per college", _od["retention"], "rows", "/colleges/{college}/retention", "NY Open Data"),
+ ("Students", "Enrollment and degrees by level", _rows("data/student-data-book.json"), "rows", "/colleges/{college}/enrollment-by-level", "OAREDA Student Data Book"),
+ ("Students", "University-wide retention cohorts", _csvrows("data/retention-cohorts.csv"), "rows", "/retention-cohorts", "OAREDA"),
+ ("Air quality", "Ozone daily summaries", _rows("data/air-quality-o3.json", "days"), "days", "/air-quality/ozone/daily", "CCNY Optical Remote Sensing Lab"),
+ ("Staff", "Employee headcount", _od["headcount"], "rows", "/colleges/{college}/employees", "NY Open Data"),
+]
+WEALTH = sorted([w for w in WEALTH if w[2]], key=lambda w: -w[2])
+_wtot = sum(w[2] for w in WEALTH); _wmax = WEALTH[0][2]
+_bars = "".join(
+    f'<div class="wb" tabindex="0" data-tip="{html.escape(lab)}: {n:,} {unit} · {html.escape(src)} · GET /cuny{html.escape(rt)}">'
+    f'<div class="wl"><span class="wg">{html.escape(g)}</span>{html.escape(lab)}</div>'
+    f'<div class="wt"><div class="wf" style="width:{max(n/_wmax*100, 0.4):.2f}%"></div><span class="wn">{n:,}</span></div></div>'
+    for g, lab, n, unit, rt, src in WEALTH)
+_wtable = "".join(f"<tr><td>{html.escape(g)}</td><td>{html.escape(lab)}</td><td class='num'>{n:,}</td><td>{unit}</td><td><code>/cuny{html.escape(rt)}</code></td><td>{html.escape(src)}</td></tr>" for g, lab, n, unit, rt, src in WEALTH)
+
+# search index: everything a visitor might look for, one small JSON loaded on first focus
+SIDX = []
+def _ix(kind, title, url, text=""):
+    SIDX.append({"k": kind, "t": title, "u": url, "x": text})
+for _c in manifest["colleges"]:
+    _names = " ".join(_c.get("keys", {}).get("openDataNames", []) if isinstance(_c.get("keys"), dict) else [])
+    _ix("College", _c["name"], f"/{_c['slug']}/", f"{_c['type']} {_c['host']} {_c['slug']} {_names}")
+    for _o in _c["operations"]:
+        _ix("Operation", f"{_c['name']}: {_o['summary']}", f"/{_c['slug']}/", f"{_o['method'].upper()} {_o['path']} {_o['operationId']} {_o['status']}")
+for _pd, _pname in [("pilots/ccny-air", "CCNY Air Quality API"), ("pilots/ny-uhmt", "NY-uHMT pilot")]:
+    if os.path.exists(f"{_pd}/openapi.json"):
+        _ix("Pilot", _pname, f"/{_pd}/", json.load(open(f"{_pd}/openapi.json"))["info"].get("description", "")[:300])
+        for _pth, _it in json.load(open(f"{_pd}/openapi.json"))["paths"].items():
+            for _m, _o in _it.items():
+                _ix("Operation", f"{_pname}: {_o.get('summary', _pth)}", f"/{_pd}/", f"{_m.upper()} {_pth} {_o.get('operationId','')} {_o.get('x-status','')}")
+for _k in COMMONS:
+    _ix("Schema", _k, "/commons/", "JSON Schema shared by every college API")
+for _sid, _st, _sw, _ in SKILLS:
+    _ix("Skill", _st, f"/skills/{_sid}/SKILL.md", _sw)
+if os.path.exists("mcp/index.mjs"):
+    _mjs = open("mcp/index.mjs").read()
+    for _n, _d in re.findall(r'name: "([a-z_]+)", description: "([^"]+)"', _mjs) + re.findall(r'^\s+([a-z_]+): \{ res: "[^"]+", desc: "([^"]+)"', _mjs, re.M):
+        _ix("MCP tool", _n, "/api/#mcp", _d)
+for _p in json.load(open("blog/posts.json")):
+    _ix("Story", _p["title"], f"/blog/{_p['slug']}/", _p.get("summary", ""))
+for _f in sorted(os.listdir("data")):
+    if _f.endswith(".csv"):
+        _ix("Data file", _f, f"/data/{_f}", f"{_csvrows('data/' + _f):,} rows")
+for _t, _u, _x in [("API reference", "/api/", "every live route, keys, curl examples, MCP server"), ("API inventory", "/inventory/", "APIs CUNY already publishes: AI Lab, open data, library, WordPress"),
+                   ("Research data", "/research/", "research datasets and the pilot shortlist"), ("Roadmap", "/roadmap/", "what's next"), ("Changelog", "/changelog/", "what shipped"),
+                   ("Commons", "/commons/", "shared JSON Schemas"), ("Agent Skills", "/skills/", "skills for AI agents"), ("Blog", "/blog/", "stories from the data")]:
+    _ix("Page", _t, _u, _x)
+json.dump(SIDX, open("data/search-index.json", "w"), separators=(",", ":"))
+
+HOME_EXTRA = f"""<style>
+.hsearch{{position:relative;max-width:760px;margin:30px 0 0}} .hsearch input{{width:100%;font:inherit;font-size:18px;padding:14px 18px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg-card);color:var(--fg);box-shadow:var(--shadow)}}
+.hsearch input:focus{{outline:2px solid var(--brand);outline-offset:1px}} .sres{{list-style:none;margin:8px 0 0;padding:0;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);max-height:430px;overflow:auto}}
+.sres:empty{{display:none}} .sres li a{{display:flex;gap:12px;align-items:baseline;padding:9px 14px;color:var(--fg);text-decoration:none;border-bottom:1px solid var(--border)}} .sres li a:hover,.sres li a.on{{background:var(--bg-soft)}}
+.sres .sk{{flex:0 0 86px;font-size:12px;color:var(--fg-soft);text-transform:uppercase;letter-spacing:.04em}} .sres .sx{{display:block;font-size:13px;color:var(--fg-soft)}} .sres .more{{padding:9px 14px;font-size:13px;color:var(--fg-soft)}}
+.wealth{{max-width:980px}} .wb{{display:grid;grid-template-columns:minmax(180px,300px) 1fr;gap:14px;align-items:center;padding:5px 0;border-radius:6px}} .wb:hover,.wb:focus{{background:var(--bg-soft);outline:none}}
+.wl{{font-size:14px;text-align:right;line-height:1.25}} .wg{{display:block;font-size:11px;color:var(--fg-soft);text-transform:uppercase;letter-spacing:.05em}}
+.wt{{display:flex;align-items:center;gap:8px;min-width:0}} .wf{{height:14px;background:var(--brand);border-radius:0 4px 4px 0;min-width:2px}} .wn{{font-size:13px;color:var(--fg);font-variant-numeric:tabular-nums;white-space:nowrap}}
+.wtip{{position:fixed;pointer-events:none;z-index:50;background:var(--fg);color:var(--bg);font-size:13px;padding:7px 10px;border-radius:8px;max-width:340px;display:none}}
+@media (max-width:640px){{.wb{{grid-template-columns:1fr}} .wl{{text-align:left}}}}
+</style>
+<section><div class="wrap"><div class="wealth"><div class="section-head"><div class="k">{_wtot:,} records</div><h2>How much you can query</h2>
+<p class="muted">Every bar is a live API route over data CUNY or its labs already publish: {_wtot:,} records across {len(WEALTH)} resources, {len(manifest['colleges'])} colleges and schools. Hover a bar for its source and route; all of it is also one <a href="/api/">API key</a> away.</p></div>
+<div role="img" aria-label="Records available by resource, largest first; table below">{_bars}</div>
+<details style="margin-top:14px"><summary class="small muted">Show as a table</summary><div class="tablewrap"><table><thead><tr><th>Area</th><th>Resource</th><th>Records</th><th>Unit</th><th>Route</th><th>Source</th></tr></thead><tbody>{_wtable}</tbody></table></div></details>
+<p class="small muted">Counts from the snapshots this site was built from; programs, enrollment, retention and headcount are the rows NY Open Data returns for each college.</p></div></div></section>
+<div class="wtip" id="wtip"></div>
+<script>
+(function(){{
+ var tip=document.getElementById('wtip');
+ document.querySelectorAll('.wb').forEach(function(b){{
+  function show(e){{tip.textContent=b.dataset.tip;tip.style.display='block';var r=b.getBoundingClientRect();
+   var x=e&&e.clientX?e.clientX+14:r.left+40, y=e&&e.clientY?e.clientY+14:r.bottom+6; tip.style.left=Math.min(x,innerWidth-tip.offsetWidth-10)+'px'; tip.style.top=y+'px';}}
+  b.addEventListener('mousemove',show); b.addEventListener('focus',show);
+  b.addEventListener('mouseleave',function(){{tip.style.display='none'}}); b.addEventListener('blur',function(){{tip.style.display='none'}});
+ }});
+ var q=document.getElementById('q'), out=document.getElementById('sres'), idx=null, sel=-1;
+ function esc(s){{return s.replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}}
+ function load(){{ if(idx) return Promise.resolve(idx); return fetch('/data/search-index.json').then(function(r){{return r.json()}}).then(function(j){{idx=j.map(function(e){{e.h=(e.t+' '+e.k+' '+e.x).toLowerCase();e.tl=e.t.toLowerCase();return e}});return idx}}) }}
+ var W={{'College':6,'Page':5,'Pilot':5,'Data file':3,'Skill':3,'MCP tool':3,'Story':2,'Schema':2,'Operation':1}};
+ function run(){{
+  var s=q.value.trim().toLowerCase(); sel=-1; if(!s){{out.innerHTML='';return}}
+  load().then(function(ix){{
+   var terms=s.split(/\\s+/), hits=[];
+   ix.forEach(function(e){{ var sc=0; for(var i=0;i<terms.length;i++){{ var t=terms[i]; if(e.h.indexOf(t)<0) return; sc+= e.tl.indexOf(t)>=0 ? 3 : 1; }} hits.push([sc*10+(W[e.k]||1),e]); }});
+   hits.sort(function(a,b){{return b[0]-a[0]}});
+   var top=hits.slice(0,30);
+   out.innerHTML = top.map(function(h){{var e=h[1];return '<li><a href="'+e.u+'"><span class="sk">'+esc(e.k)+'</span><span>'+esc(e.t)+'<span class="sx">'+esc(e.x.slice(0,140))+'</span></span></a></li>'}}).join('')
+     + (hits.length>30?'<li class="more">'+hits.length+' matches; add a word to narrow it</li>':'') + (hits.length?'':'<li class="more">Nothing matches. Try a college, a topic (enrollment, ozone, courses) or a route.</li>');
+  }});
+ }}
+ q.addEventListener('focus',load); q.addEventListener('input',run);
+ q.addEventListener('keydown',function(e){{ var a=out.querySelectorAll('a'); if(!a.length) return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){{e.preventDefault(); if(sel>=0) a[sel].classList.remove('on'); sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length; a[sel].classList.add('on'); a[sel].scrollIntoView({{block:'nearest'}});}}
+  else if(e.key==='Enter'){{ location.href=a[sel>=0?sel:0].href; }} else if(e.key==='Escape'){{ out.innerHTML=''; }} }});
+}})();
+</script>"""
+SEARCH_BOX = """<div class="hsearch"><label for="q" class="small" style="display:block;margin-bottom:6px;opacity:.85">Search colleges, operations, routes, schemas, skills, MCP tools, data files and stories</label>
+<input id="q" type="search" autocomplete="off" placeholder="Try: hunter enrollment, ozone, courses, scholarship, retention" aria-controls="sres"><ul class="sres" id="sres" role="listbox"></ul></div>"""
+body = body.replace('<div class="stats" style="margin-top:34px">', SEARCH_BOX + '<div class="stats" style="margin-top:34px">', 1)
+body = body.replace('<section class="plain"><div class="wrap"><div class="callout"><h2>CUNY is a New York agency', HOME_EXTRA + '<section class="plain"><div class="wrap"><div class="callout"><h2>CUNY is a New York agency', 1)
 body = body.replace(f"<b>7</b><span>Agent Skills", f"<b>{len(SKILLS)+1}</b><span>Agent Skills")
 open("index.html", "w").write(page("CUNY Exploration · API Evangelist", "A design-first API for every CUNY college and school, bound to what CUNY already publishes, with shared schemas and Agent Skills.", body, "/"))
 
