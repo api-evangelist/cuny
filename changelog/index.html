@@ -68,7 +68,10 @@ routes, keys and limits as <code>api.nyc.apievangelist.com/cuny</code>
 CloudFront Function maps <code>api.cuny/&lt;path&gt;</code> to
 <code>/cuny/&lt;path&gt;</code>, so nothing new runs. Every contract,
 curl example, skill and the MCP server now use it; keys are still issued
-at <code>api.nyc.apievangelist.com/keys</code>. Getting the certificate
+at <code>api.nyc.apievangelist.com/keys</code>. Responses on api.cuny
+link back to api.cuny too: <code>links.self</code> and
+<code>links.next</code> drop the <code>/cuny</code> prefix, read from
+the <code>Forwarded</code> host the line adds. Getting the certificate
 meant moving <code>cuny.apievangelist.com</code> from a CNAME to GitHub
 Pages' A records and adding a CAA record that allows Amazon, because
 GitHub's own CAA record, inherited through the CNAME, excludes
